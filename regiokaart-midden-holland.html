@@ -1840,7 +1840,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   body.nieuw #wissel.tekenen{left:auto !important;right:16px;top:12px}
   /* zoom- en centreerknoppen rechtsboven (onder de tekenbalk als die open is); de legenda rechtsonder */
   body.nieuw .leaflet-top.leaflet-left{top:4px;bottom:auto;left:auto;right:4px}
-  body.nieuw:has(#wissel.tekenen) .leaflet-top.leaflet-left{top:60px}
   body.nieuw .leaflet-top.leaflet-left .leaflet-control{margin:8px 8px 0 0;float:right;clear:right}
   body.nieuw .leaflet-top.leaflet-right{top:auto;bottom:22px;right:0}
   body.nieuw .leaflet-top.leaflet-right .leaflet-control{margin:0 12px 0 0}
@@ -1860,6 +1859,70 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   body.nieuw .kaartlegenda .kl-r{gap:9px;padding:2.5px 0;font-variant-numeric:tabular-nums}
   body.nieuw .kaartlegenda .kl-r i{width:22px;height:13px;border-radius:4px;border:0;box-shadow:inset 0 0 0 1px rgba(40,0,50,.07)}
   body.nieuw .kaartlegenda .kl-n{font-size:11px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line);max-width:none}
+  /* ---------- nieuwe huisstijl: naam, tabel, gemeentepagina, kaartverhaal (29-11-2026) ---------- */
+  #nwRail .nw-naam{font:700 11px "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.04em;color:var(--accent);margin:-6px 0 8px;text-transform:uppercase}
+  body.nieuw #wissel.tekenen{right:76px !important}
+  body.nieuw.dataview #map{left:72px;margin-left:0}
+  body.nieuw.dataview #sheet{left:72px}
+  body.nieuw.dataview #nwBuurt{bottom:calc(var(--sheet,44vh) + 16px)}
+  body.nieuw #mTabs [data-t=lagen]{display:none}
+  #gp{position:fixed;left:72px;top:0;right:0;bottom:0;z-index:1400;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,sans-serif;color:var(--ink)}
+  #gp[hidden],#verhaal[hidden]{display:none}
+  .gp-balk{display:flex;align-items:center;gap:14px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line)}
+  .gp-balk h2{margin:0;font:700 20px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
+  .gp-keuze{display:flex;gap:4px;background:var(--soft);border-radius:18px;padding:3px}
+  .gp-keuze button{all:unset;cursor:pointer;font:600 13px Barlow,sans-serif;color:var(--accent);padding:5px 12px;border-radius:15px}
+  .gp-keuze button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .gp-keuze button:focus-visible{outline:2px solid var(--magenta)}
+  #gpDl{margin:0 0 0 auto;font-size:12px} .gp-balk .tk-knop{font-size:20px;width:36px;height:36px}
+  #gpInhoud{flex:1;overflow:auto;padding:22px 26px 40px}
+  #gpInhoud>*{max-width:1180px;margin-left:auto;margin-right:auto}
+  .gp-kop{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:center;background:#fff;border-radius:14px;border-top:6px solid var(--accent);box-shadow:0 1px 4px rgba(40,0,50,.08);padding:18px 24px;margin-bottom:14px}
+  .gp-kaartje .vg-kaartje{width:170px;height:auto;max-height:170px}
+  .gp-kop h2{margin:0 0 4px;font:700 34px/1.05 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
+  .gp-kop p{margin:0 0 12px;color:var(--ink2)}
+  .gp-acties{display:flex;gap:8px;flex-wrap:wrap} .gp-acties .btn{padding:7px 13px;font-size:13px}
+  .gp-tegels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .gp-tegel{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(40,0,50,.08);padding:12px 14px;min-width:0}
+  .gp-tegel b{display:block;font:700 22px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+  .gp-tegel span{display:block;font-size:12.5px;color:var(--ink2);margin:2px 0 4px} .gp-tegel small{font-size:11px;color:var(--muted)}
+  .gp-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .gp-blok{background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(40,0,50,.08);padding:16px 18px;min-width:0}
+  .gp-blok.gp-breed{grid-row:span 2}
+  .gp-blok h3{margin:0 0 10px;font:700 14px "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .gp-blok h3 small{font:500 12px Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:4px}
+  .gp-bw{display:grid;gap:6px;margin-bottom:12px} .gp-bw div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;font-size:13.5px;padding:3px 0;border-bottom:1px solid #f2ebf0} .gp-bw .bw-sc{text-align:right}
+  .gp-trend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gp-trend div{background:var(--soft);border-radius:10px;padding:9px 12px} .gp-trend span{display:block;font-size:12px;color:var(--muted)}
+  .gp-trend b{display:block;font:700 18px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--ink)} .gp-trend b.op{color:var(--accent)} .gp-trend b.neer{color:#b2302a}
+  .gp-trend small{font-size:11px;color:var(--muted)}
+  .gp-groot{font:700 28px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin:0 0 6px} .gp-groot small{display:block;font:500 12.5px Barlow,sans-serif;color:var(--muted);margin-top:4px}
+  .gp-lijn{width:100%;max-width:440px;height:auto;display:block} .gp-as{font:11px Barlow,sans-serif;fill:#7a6f78}
+  .gp-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} .gp-top h4{margin:0 0 4px;font:600 12px Barlow,sans-serif;color:var(--muted)}
+  .gp-top ol{margin:0;padding-left:18px;font-size:13px} .gp-top li{padding:3px 0} .gp-top li>*{vertical-align:top} .gp-top li{display:list-item} .gp-top li b{float:right;margin-left:8px;font-variant-numeric:tabular-nums} .gp-top li button{display:inline-block;max-width:calc(100% - 60px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+  .gp-top li button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px} .gp-top li button:focus-visible{outline:2px solid var(--magenta)}
+  @media (max-width:1100px){ .gp-tegels{grid-template-columns:repeat(3,minmax(0,1fr))} .gp-raster{grid-template-columns:1fr} }
+  .bw-verhaal{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;margin:0 0 16px;padding:16px 22px;border-radius:14px;color:#fff;background:linear-gradient(100deg,var(--accent),#8a2486 55%,var(--magenta));box-shadow:0 4px 16px rgba(91,0,101,.25)}
+  .bw-verhaal:hover{filter:brightness(1.07)} .bw-verhaal:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .bw-verhaal .ic{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:18px}
+  .bw-verhaal b{display:block;font:700 19px "Barlow Semi Condensed",Barlow,sans-serif} .bw-verhaal span{font-size:13.5px;color:#f6dcf0}
+  .bw-verhaal .demo{margin-left:auto;flex:none;font:600 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:10px;padding:3px 9px}
+  #verhaal{position:fixed;inset:0;z-index:1600;background:#fff;font-family:Barlow,sans-serif;color:var(--ink)}
+  .vh-grid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr)}
+  #vhTekst{overflow:auto;border-right:1px solid var(--line);scroll-behavior:smooth}
+  .vh-intro{padding:36px 34px 20px} .vh-intro h2{font:700 34px/1.08 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin:8px 0 10px;text-wrap:balance} .vh-intro p{color:var(--ink2);font-size:15px;line-height:1.55}
+  .vh-demo{display:inline-block;font:600 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta);background:#fbe7f5;border-radius:10px;padding:2px 9px}
+  .vh-hfst{padding:30px 34px 170px;border-top:1px solid var(--line);opacity:.4;transition:opacity .3s}
+  .vh-hfst.actief{opacity:1}
+  .vh-nr{font:600 11.5px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta)}
+  .vh-hfst h3{font:700 27px/1.12 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin:6px 0 8px;text-wrap:balance}
+  .vh-groot{font:700 38px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:#8a2486;margin:6px 0 10px} .vh-hfst p{font-size:15.5px;line-height:1.6;margin:0}
+  .vh-slot{padding:30px 34px 60px;border-top:1px solid var(--line)}
+  .vh-kaartvak{position:relative} #vhKaart{position:absolute;inset:0;background:#f7f3f1}
+  .vh-titel{position:absolute;left:16px;top:16px;z-index:500;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(40,0,50,.16);padding:9px 14px;font:700 16px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
+  .vh-stip{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:500;display:flex;flex-direction:column;gap:9px} .vh-stip i{width:10px;height:10px;border-radius:50%;background:#d9cbd5} .vh-stip i.aan{background:var(--accent)}
+  .vh-sluit{position:absolute;right:14px;top:14px;z-index:500;width:40px;height:40px;font-size:20px;background:#fff;border-radius:50%;box-shadow:0 2px 12px rgba(40,0,50,.16)}
+  @media (prefers-reduced-motion: reduce){ #vhTekst{scroll-behavior:auto} .vh-hfst{transition:none} }
   /* ---------- brede welvaart ---------- */
   #bw{position:fixed;inset:0;z-index:1500;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,system-ui,sans-serif;color:var(--ink)}
   #bw[hidden]{display:none}
@@ -2221,8 +2284,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <button type="button" class="tourknop btnTour" title="Rondleiding" aria-label="Rondleiding">?</button><div class="seg2" role="group" aria-label="Weergave"><button type="button" data-w="paneel" class="aan" aria-pressed="true">Paneel</button><button type="button" data-w="data" aria-pressed="false">Data</button></div><button type="button" id="btnBW" class="tekenknop" title="Brede welvaart: regiothermometer en thermostaat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Brede welvaart</button><button type="button" id="btnVergelijken" class="tekenknop" title="Twee gebieden naast elkaar vergelijken, met grafieken"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijken</button><button type="button" id="btnTekenen" class="tekenknop" aria-pressed="false" title="Tekenen op de kaart: pen, tekst, rechthoek, cirkel en pijl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Tekenen</button><button type="button" id="btn3D" class="tekenknop" title="De buurten als blokken in 3D: hoogte = waarde van het thema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button type="button" id="btnPresenteren" class="tekenknop" title="Presentatie maken en schermvullend tonen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>Presenteren</button><button type="button" id="btnNieuw" class="tekenknop nieuwknop" title="Probeer de nieuwe huisstijl: kaart centraal, menu links">✦ Nieuwe huisstijl</button><div id="tekenBalk" class="tekenbalk" role="toolbar" aria-label="Tekengereedschap" aria-hidden="true"></div></div>
   <nav id="nwRail" hidden aria-label="Hoofdmenu">
     <button type="button" id="nwLogo" class="nw-logo" title="Hele regio in beeld" aria-label="Hele regio in beeld"></button>
+    <span class="nw-naam" aria-hidden="true">Regiokaart</span>
     <button type="button" data-p="themas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Thema's</button>
     <button type="button" data-p="lagen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Lagen</button>
+    <button type="button" id="nwGm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4l7 4v12M16 20v-8l4 2v6M3 20h18"/></svg>Gemeenten</button>
+    <button type="button" id="nwTabel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 15h18M9 5v14"/></svg>Tabel</button>
     <button type="button" id="nwVgl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijk</button>
     <button type="button" id="nwBw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Welvaart</button>
     <button type="button" id="nw3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button>
@@ -2235,6 +2301,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <div id="nwZoek" class="nw-zoek" hidden><div id="nwZoekVak" class="nw-zoekvak"></div><button type="button" id="nwThemaKnop" class="nw-themaknop"></button></div>
   <aside id="nwPaneel" hidden><div class="nw-pkop"><h2 id="nwPaneelTitel"></h2><button type="button" class="tk-knop" id="nwPaneelX" aria-label="Paneel sluiten">✕</button></div><div id="nwPanelen"></div></aside>
   <div id="nwBuurt" hidden></div>
+  <div id="gp" role="dialog" aria-labelledby="gpTitel" hidden>
+    <div class="gp-balk"><h2 id="gpTitel">Gemeenten</h2><div class="gp-keuze" id="gpKeuze" role="group" aria-label="Kies een gemeente"></div><p id="gpDl" class="note" aria-live="polite"></p><button type="button" class="tk-knop" id="gpSluit" aria-label="Gemeentepagina sluiten">✕</button></div>
+    <div id="gpInhoud"></div>
+  </div>
+  <div id="verhaal" role="dialog" aria-labelledby="vhTitel" hidden>
+    <div class="vh-grid"><div id="vhTekst"></div><div class="vh-kaartvak"><div id="vhKaart"></div><div class="vh-titel" id="vhTitel"></div><div class="vh-stip" id="vhStip"></div><button type="button" class="tk-knop vh-sluit" id="vhSluit" aria-label="Kaartverhaal sluiten">✕</button></div></div>
+  </div>
   <div id="presPaneel" role="dialog" aria-labelledby="presKopTitel" hidden>
     <div class="pres-kop"><h3 id="presKopTitel">Presentatie</h3><button type="button" class="tk-knop" id="presSluit" aria-label="Sluiten">✕</button></div>
     <p class="pres-uitleg">Zet de kaart zoals je hem wilt laten zien (thema, lagen, uitsnede, tekeningen) en voeg hem toe als dia. Geef elke dia een titel. Met ▶ toon je ze schermvullend; blader met de pijltjestoetsen, stop met Esc.</p>
@@ -3932,8 +4005,9 @@ function zetWeergave(data, stil){
   dataView=data; document.body.classList.toggle('dataview', data);
   document.querySelectorAll('#wissel .seg2 button[data-w]').forEach(b=>{ const aan=(b.dataset.w==='data')===data; b.classList.toggle('aan',aan); b.setAttribute('aria-pressed',aan); });
   // echte bedieningselementen verhuizen, zodat alles blijft werken zoals in het paneel
+  if(!document.body.classList.contains('nieuw')){
   if(data){ $('mLocPlek').appendChild($('locRow')); $('tabLagen').append($('secAchtergrond'), $('secLagen')); }
-  else { $('theme').after($('locRow')); $('ankerAchtergrond').after($('secAchtergrond')); $('secAchtergrond').after($('secLagen')); }
+  else { $('theme').after($('locRow')); $('ankerAchtergrond').after($('secAchtergrond')); $('secAchtergrond').after($('secLagen')); } }
   if(data){ dvHoogteZet(dvHoogte); dvToon(); } else { document.documentElement.style.removeProperty('--sheet'); }
   // de kaart is nu anders van vorm: zet de hele regio weer in beeld
   map.invalidateSize(); regioInBeeld(false);
@@ -4974,7 +5048,8 @@ function bwThermometer(){
       <p>Elke dimensie krijgt een score van 0 tot 5, vergeleken met ${esc(BW.referentie)}: <b>basis</b>, <b>functioneel</b> of <b>excellent</b>. De thermostaat onderaan laat zien hoe ver de besluiten van de regio per programma zijn. Samen tonen ze elk jaar of beweging in de besluiten terugkomt bij de inwoners.</p>
       <p class="bw-kop-noot">Er is bewust geen totaalcijfer: de weging tussen de dimensies is een bestuurlijke keuze. Bij elke waarde staan de bron en het jaar; ‘Hoe we scoren’ legt de regels uit.</p></div>
     <div class="bw-kop-kaart">${svgKaartje('regio', VGL_A)}<div class="bw-kop-cijfers"><b>${nl0.format(gebiedWaarde('regio', THEMES.find(t=>t.key==='aantal_inwoners'), false))}</b> inwoners<br><b>5</b> gemeenten · <b>${NB}</b> buurten</div></div></div>`;
-  return intro + `<div class="bw-legenda">${BW_TREDEN.map(t=>`<span><i style="background:${BW_KLEUR[t]}"></i>${t[0].toUpperCase()+t.slice(1)} <small>${t==='basis'?'0–2: duidelijk ongunstiger dan gemiddeld':t==='functioneel'?'2–4: rond het gemiddelde':'4–5: duidelijk gunstiger'}</small></span>`).join('')}<span class="bw-ref">Vergeleken met ${esc(BW.referentie)}. Klik op een dimensie voor de onderbouwing.</span></div>
+  const verhaalKnop = `<button type="button" class="bw-verhaal" id="bwVerhaal"><span class="ic" aria-hidden="true">▶</span><span><b>Bekijk het kaartverhaal</b><span>Midden-Holland in vijf kaarten: zo kan de jaarlijkse rapportage voor raad en inwoners eruitzien.</span></span><span class="demo">Demo</span></button>`;
+  return intro + verhaalKnop + `<div class="bw-legenda">${BW_TREDEN.map(t=>`<span><i style="background:${BW_KLEUR[t]}"></i>${t[0].toUpperCase()+t.slice(1)} <small>${t==='basis'?'0–2: duidelijk ongunstiger dan gemiddeld':t==='functioneel'?'2–4: rond het gemiddelde':'4–5: duidelijk gunstiger'}</small></span>`).join('')}<span class="bw-ref">Vergeleken met ${esc(BW.referentie)}. Klik op een dimensie voor de onderbouwing.</span></div>
     <div class="bw-tabelvak"><table class="bw-tabel"><thead><tr><th>Dimensie</th>${kop}<th>Trend</th><th title="Deel van de bedoelde gegevens dat er al is (regio)">Dekking</th></tr></thead><tbody>${rijen}</tbody></table></div>
     <h3 class="bw-h3">Vooruitblik <small>raming en context, geen score</small></h3>
     <div class="bw-tabelvak"><table class="bw-tabel bw-vooruit"><thead><tr><th></th>${kop}<th colspan="2"></th></tr></thead><tbody>
@@ -5023,6 +5098,7 @@ function renderBw(){
   document.querySelectorAll('#bw .bw-tabs button').forEach(b=>{ const aan=b.dataset.tab===bwTab; b.classList.toggle('aan',aan); b.setAttribute('aria-selected',aan); });
   const I=$('bwInhoud');
   I.innerHTML = bwTab==='thermometer' ? bwThermometer() : bwTab==='thermostaat' ? bwThermostaat() : bwUitleg();
+  if($('bwVerhaal')) $('bwVerhaal').onclick=openVerhaal;
   I.querySelectorAll('tr.bw-dim').forEach(r=>{ const kies=()=>{ bwOpen = bwOpen===r.dataset.d ? null : r.dataset.d; renderBw(); };
     r.onclick=kies; r.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); kies(); } }; });
   I.querySelectorAll('.bw-kaart').forEach(b=>b.onclick=e=>{ e.stopPropagation(); sluitBw(); $('theme').value=b.dataset.k; $('theme').dispatchEvent(new Event('change')); if(!$('lyrFill').checked){ $('lyrFill').checked=true; $('lyrFill').dispatchEvent(new Event('change')); } });
@@ -5151,19 +5227,20 @@ function nwBuurt(f){
   kaart.innerHTML=`<div class="nw-bkop"><div><h3>${esc(nameOf(f))}</h3><div class="nw-bsub">${esc(gmOf(f))}${p.wijknaam?' · wijk '+esc(p.wijknaam):''}</div></div><button type="button" class="tk-knop" id="nwBuurtX" aria-label="Sluiten">✕</button></div>
     ${inw!=null&&inw<100?`<div class="popklein">Kleine buurt (${nl0.format(inw)} inwoners): cijfers zijn hier onzeker.</div>`:''}
     ${groot}${vgl}<div class="nw-kern">${kern}</div>
-    <div class="nw-bknop"><button type="button" class="btn" id="nwAlles">Alle cijfers</button><button type="button" class="btn licht" id="nwVglGm">Vergelijk ${esc(GM[g]||'gemeente')}</button></div>
+    <div class="nw-bknop"><button type="button" class="btn" id="nwAlles">Alle cijfers</button><button type="button" class="btn licht" id="nwGmPag">${esc(GM[g]||'Gemeente')}</button><button type="button" class="btn licht" id="nwVglGm">Vergelijk</button></div>
     <div id="nwAllesVak" hidden></div>`;
   kaart.hidden=false;
   $('nwBuurtX').onclick=()=>{ kaart.hidden=true; };
   $('nwAlles').onclick=()=>{ const v=$('nwAllesVak'); v.hidden=!v.hidden; if(!v.hidden) v.innerHTML=popupHtml(f); $('nwAlles').textContent=v.hidden?'Alle cijfers':'Minder'; };
   $('nwVglGm').onclick=()=>{ vglL=g; vglR='regio'; openVgl(); };
+  $('nwGmPag').onclick=()=>openGp(g);
 }
 function zetStijl(aan, stil){
   if(MOBIEL) aan=false;
   if(aan===nwAan) return; nwAan=aan;
   if(aan){ if(dataView) zetWeergave(false, true); if(!$('tour').hidden) tourSluit(false); map.closePopup(); nwBouwPanelen(); nwChip(); }
-  else { nwPaneel(null); $('nwBuurt').hidden=true; nwTerug(); }
-  document.body.classList.toggle('nieuw', aan); $('nwRail').hidden=!aan; $('nwZoek').hidden=!aan;
+  else { if(dataView) zetWeergave(false, true); nwPaneel(null); $('nwBuurt').hidden=true; $('gp').hidden=true; nwTerug(); }
+  document.body.classList.toggle('nieuw', aan); $('nwRail').hidden=!aan; $('nwZoek').hidden=!aan; $('nwTabel').setAttribute('aria-pressed', false);
   setTimeout(()=>{ map.invalidateSize({animate:false}); if(!stil) regioInBeeld(false); }, 30);
   if(!stil) schrijfHash();
 }
@@ -5183,6 +5260,118 @@ $('theme').addEventListener('change', ()=>{ if(nwAan) nwChip(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && nwAan && nwOpen && !window.presActief && $('vgl').hidden && $('bw').hidden && $('d3').hidden) nwPaneel(null); });
 if(MOBIEL) $('btnNieuw').hidden=true;
 
+/* ---------- Gemeentepagina (nieuwe huisstijl, 29-11-2026): één pagina per gemeente ---------- */
+let gpGm='GM0513';
+const GP_VOLG=['GM0513','GM0627','GM1892','GM1901','GM1931'];
+function gpTegel(key, label){
+  const t=THEMES.find(x=>x.key===key); if(!t) return '';
+  const v=gebiedWaarde(gpGm,t,false), r=gebiedWaarde('regio',t,false), n=DATA.ref&&DATA.ref.nl?DATA.ref.nl[key]:null;
+  const vgl = (a,b)=> a==null||b==null ? '' : Math.abs(a-b)/Math.abs(b) < 0.02 ? 'gelijk aan' : a>b ? 'hoger dan' : 'lager dan';
+  return `<div class="gp-tegel"><b>${v==null?'–':t.fmt(v)}</b><span>${esc(label)}</span><small>regio ${r==null?'–':t.fmt(r)} · NL ${n==null?'–':t.fmt(n)}</small></div>`;
+}
+function gpPrognose(){
+  const p=PROG.gm[gpGm]; if(!p) return '';
+  const J=Object.keys(p.p).map(Number).filter(j=>j>=2024).sort((a,b)=>a-b), v=J.map(j=>p.p[j]), lo=Math.min(...v), hi=Math.max(...v);
+  const W=320, H=90, X=j=>8+(j-J[0])/(J[J.length-1]-J[0])*(W-16), Y=x=>H-14-(x-lo)/((hi-lo)||1)*(H-30);
+  const groei=(p.p[2040]/p.p[2024]-1)*100;
+  return `<div class="gp-blok"><h3>Bevolkingsprognose</h3><p class="gp-groot">${teken(groei,nl1v)}%<small>inwoners 2024 → 2040 (${nl0.format(p.p[2024])} → ${nl0.format(p.p[2040])})</small></p>
+    <svg viewBox="0 0 ${W} ${H}" class="gp-lijn" role="img" aria-label="Prognose aantal inwoners 2024 tot 2050"><polyline points="${J.map(j=>X(j).toFixed(1)+','+Y(p.p[j]).toFixed(1)).join(' ')}" fill="none" stroke="#5b0065" stroke-width="2.5"/>
+    ${[2024,2040,2050].map(j=>`<circle cx="${X(j)}" cy="${Y(p.p[j])}" r="3.5" fill="#5b0065"/><text x="${X(j)}" y="${H-1}" text-anchor="${j===2024?'start':j===2050?'end':'middle'}" class="gp-as">${j}</text>`).join('')}</svg>
+    <p class="note">Bron: CBS/PBL Regionale prognose 2023–2050 (raming).</p></div>`;
+}
+function gpTrend(){
+  const I=[['aantal_inwoners','Inwoners','p'],['woningvoorraad','Woningen','p'],['gemiddelde_woningwaarde','WOZ-waarde','p'],['percentage_personen_65_jaar_en_ouder','65-plussers','pp']];
+  return `<div class="gp-blok"><h3>Verandering in vijf jaar (${TJ}–${KJ})</h3><div class="gp-trend">${I.map(([k,l,s])=>{ const v=trendWaarde(gpGm,k), r=trendWaarde(null,k);
+    return `<div><span>${l}</span><b class="${v>0?'op':v<0?'neer':''}">${v==null?'–':(v>0?'▲ ':v<0?'▼ ':'')+teken(v,nl1v)+(s==='pp'?' %-punt':'%')}</b><small>regio ${r==null?'–':teken(r,nl1v)+(s==='pp'?' %-punt':'%')}</small></div>`; }).join('')}</div></div>`;
+}
+function gpWelvaart(){
+  return `<div class="gp-blok gp-breed"><h3>Brede welvaart <small>vergeleken met alle Nederlandse gemeenten</small></h3><div class="gp-bw">${BW.dimensies.map(d=>{ const s=d.per_gebied[gpGm].score;
+    return `<div><span>${esc(d.naam)}</span>${bwVakjes(s)}</div>`; }).join('')}</div><button type="button" class="btn licht" id="gpNaarBw">Naar de thermometer</button></div>`;
+}
+function gpBuurten(){
+  if(!hasTheme()) return `<div class="gp-blok"><h3>Buurten</h3><p class="note">Kies een thema om de buurten van ${esc(GM[gpGm])} te rangschikken.</p></div>`;
+  const t=currentTheme(), r=gmFeats(gpGm).map(f=>({f,v:cleanK(f.properties,t.key),i:clean(f.properties.aantal_inwoners)})).filter(x=>x.v!=null && (x.i==null||x.i>=100)).sort((a,b)=>b.v-a.v);
+  const rij=x=>`<li><button type="button" data-b="${x.f.properties.buurtcode}">${esc(nameOf(x.f))}</button><b>${t.fmt(x.v)}</b></li>`;
+  return `<div class="gp-blok"><h3>Buurten: ${esc(t.label.toLowerCase())}</h3><div class="gp-top"><div><h4>Hoogst</h4><ol>${r.slice(0,4).map(rij).join('')}</ol></div><div><h4>Laagst</h4><ol>${r.slice(-4).reverse().map(rij).join('')}</ol></div></div><p class="note">Buurten met minstens 100 inwoners. Klik op een naam om hem op de kaart te zien.</p></div>`;
+}
+function renderGp(){
+  const naam=GM[gpGm], inw=gebiedWaarde(gpGm, THEMES.find(t=>t.key==='aantal_inwoners'), false);
+  $('gpKeuze').innerHTML=GP_VOLG.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===gpGm}">${esc(GM[g])}</button>`).join('');
+  $('gpInhoud').innerHTML=`<div class="gp-kop"><div class="gp-kaartje">${svgKaartje(gpGm, VGL_A)}</div><div><p class="bw-kicker">Gemeente in Regio Midden-Holland</p><h2>${esc(naam)}</h2>
+      <p>${nl0.format(inw)} inwoners · ${gmFeats(gpGm).length} buurten · cijfers ${KWB_JAREN}</p>
+      <div class="gp-acties"><button type="button" class="btn" id="gpKaart">Bekijk op de kaart</button><button type="button" class="btn licht" id="gpVgl">Vergelijk met de regio</button><button type="button" class="btn licht" id="gpPdf">Gemeenteprofiel (PDF)</button></div></div></div>
+    <div class="gp-tegels">${gpTegel('aantal_inwoners','inwoners')}${gpTegel('gemiddelde_woningwaarde','gemiddelde WOZ-waarde')}${gpTegel('percentage_personen_65_jaar_en_ouder','is 65 jaar of ouder')}${gpTegel('soc_inkomen_inw','inkomen per inwoner')}${gpTegel('ggd_eenzaam','voelt zich eenzaam')}${gpTegel('ggd_gezond','ervaart goede gezondheid')}</div>
+    <div class="gp-raster">${gpWelvaart()}${gpTrend()}${gpPrognose()}${gpBuurten()}</div>`;
+  $('gpKeuze').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ gpGm=b.dataset.g; renderGp(); schrijfHash(); });
+  $('gpKaart').onclick=()=>{ sluitGp(); map.fitBounds(L.geoJSON({type:'FeatureCollection',features:gmFeats(gpGm)}).getBounds(),{padding:[20,20]}); };
+  $('gpVgl').onclick=()=>{ vglL=gpGm; vglR='regio'; openVgl(); };
+  $('gpPdf').onclick=()=>{ $('profGm').value=gpGm; dlTarget='gpDl'; $('btnProfPdf').click(); };
+  $('gpNaarBw').onclick=()=>openBw();
+  $('gpInhoud').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{ const f=buurten.features.find(x=>x.properties.buurtcode===b.dataset.b); sluitGp();
+    map.fitBounds(L.geoJSON(f).getBounds(),{maxZoom:15}); if(nwAan) nwBuurt(f); });
+}
+function openGp(g){ if(g) gpGm=g; nwPaneel(null); $('gp').hidden=false; renderGp(); $('gpInhoud').scrollTop=0; schrijfHash(); }
+function sluitGp(){ $('gp').hidden=true; schrijfHash(); }
+$('gpSluit').onclick=sluitGp;
+$('nwGm').onclick=()=>openGp();
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('gp').hidden && $('vgl').hidden && $('bw').hidden && !window.presActief) sluitGp(); });
+
+/* ---------- Kaartverhaal (demo, 29-11-2026): scrollen door vijf hoofdstukken, de kaart verandert mee ---------- */
+let vhKaart=null, vhLaag=null, vhNu=-1, vhHoofdstukken=[];
+function vhKleuren(key){
+  const t=THEMES.find(x=>x.key===key), v=buurten.features.map(f=>cleanK(f.properties,key)).filter(x=>x!=null).sort((a,b)=>a-b);
+  if(t && t.trend) return x=>x==null?NODATA:x< -3?TR_NEG[0]:x< -1?TR_NEG[1]:x<=1?TR_STAB:x<=6?TR_POS[0]:x<=15?TR_POS[1]:TR_POS[2];
+  const q=[.2,.4,.6,.8].map(p=>v[Math.floor(p*(v.length-1))]);
+  return x=>x==null?NODATA:RAMP[q.filter(c=>x>c).length];
+}
+function vhTekst(){
+  const T=k=>THEMES.find(t=>t.key===k), reg=k=>gebiedWaarde('regio',T(k),false), nl=k=>DATA.ref&&DATA.ref.nl?DATA.ref.nl[k]:null;
+  const top=(k,r=1)=>buurten.features.filter(f=>cleanK(f.properties,k)!=null && (clean(f.properties.aantal_inwoners)||0)>=500).sort((a,b)=>r*(cleanK(b.properties,k)-cleanK(a.properties,k)))[0];
+  const f=(k,v)=>v==null?'–':T(k).fmt(v);
+  const zp=PROG.gm.GM1892, zpg=zp?(zp.p[2040]/zp.p[2024]-1)*100:null, tg=top('tr_aantal_inwoners');
+  return [
+    {k:'tr_aantal_inwoners', g:'GM1892', t:'Een groeiregio', groot:zpg==null?'':teken(zpg,nl1v)+'%', p:`Zuidplas groeit het hardst: volgens de prognose ${teken(zpg,nl1v)}% meer inwoners in 2040. Tussen ${TJ} en ${KJ} groeide ${nameOf(tg)} het snelst (${f('tr_aantal_inwoners',cleanK(tg.properties,'tr_aantal_inwoners'))}).`},
+    {k:'gemiddelde_woningwaarde', t:'Wonen is duur, ook hier', groot:f('gemiddelde_woningwaarde',reg('gemiddelde_woningwaarde')), p:`De gemiddelde woning in de regio is ${f('gemiddelde_woningwaarde',reg('gemiddelde_woningwaarde'))} waard (Nederland ${f('gemiddelde_woningwaarde',nl('gemiddelde_woningwaarde'))}). Het duurst is ${nameOf(top('gemiddelde_woningwaarde'))}.`},
+    {k:'percentage_personen_65_jaar_en_ouder', t:'Iedereen wordt ouder', groot:f('percentage_personen_65_jaar_en_ouder',reg('percentage_personen_65_jaar_en_ouder')), p:`Eén op de vijf inwoners is 65 of ouder. In ${nameOf(top('percentage_personen_65_jaar_en_ouder'))} is dat ${f('percentage_personen_65_jaar_en_ouder',cleanK(top('percentage_personen_65_jaar_en_ouder').properties,'percentage_personen_65_jaar_en_ouder'))}: daar is de vraag naar zorg en passende woningen het grootst.`},
+    {k:'ggd_eenzaam', t:'Minder eenzaam dan gemiddeld', groot:f('ggd_eenzaam',reg('ggd_eenzaam')), p:`${f('ggd_eenzaam',reg('ggd_eenzaam'))} van de volwassenen voelt zich eenzaam, tegen ${f('ggd_eenzaam',nl('ggd_eenzaam'))} in Nederland. Maar het verschilt sterk per buurt: in ${nameOf(top('ggd_eenzaam'))} is het ${f('ggd_eenzaam',cleanK(top('ggd_eenzaam').properties,'ggd_eenzaam'))}.`},
+    {k:'ggd_gezond', t:'Gezond in het Groene Hart', groot:f('ggd_gezond',reg('ggd_gezond')), p:`${f('ggd_gezond',reg('ggd_gezond'))} ervaart de eigen gezondheid als goed (Nederland ${f('ggd_gezond',nl('ggd_gezond'))}). Op de thermometer van brede welvaart scoort de regio op gezondheid ‘${bwTrede(BW.dimensies.find(d=>d.k==='gezondheid').per_gebied.regio.score)}’.`},
+  ];
+}
+function vhToon(i){
+  if(i===vhNu || !vhKaart) return; vhNu=i; const h=vhHoofdstukken[i], kl=vhKleuren(h.k), t=THEMES.find(x=>x.key===h.k);
+  vhLaag.setStyle(f=>({fillColor:kl(cleanK(f.properties,h.k)), fillOpacity:.88, color:'#fff', weight:.7}));
+  $('vhTitel').textContent=t.label+(t.trend?` (${TJ}–${KJ})`:'');
+  document.querySelectorAll('#vhTekst .vh-hfst').forEach(s=>s.classList.toggle('actief', +s.dataset.i===i));
+  document.querySelectorAll('#vhStip i').forEach((s,j)=>s.classList.toggle('aan', j===i));
+  const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const g = h.g ? L.geoJSON({type:'FeatureCollection',features:gmFeats(h.g)}).getBounds() : REGIO_GRENS;
+  vhKaart.flyToBounds(g,{padding:[24,24],animate:anim,duration:.8});
+}
+function openVerhaal(){
+  $('verhaal').hidden=false; vhHoofdstukken=vhTekst(); vhNu=-1;
+  $('vhTekst').innerHTML=`<div class="vh-intro"><span class="vh-demo">Demo · kaartverhaal ${KJ+1}</span><h2>Midden-Holland in vijf kaarten</h2><p>Scroll naar beneden. De kaart verandert met het verhaal mee. Zo kan de jaarlijkse rapportage voor de raad en inwoners eruitzien; de teksten schrijft de regio, de cijfers lopen automatisch mee.</p></div>`
+    + vhHoofdstukken.map((h,i)=>`<section class="vh-hfst" data-i="${i}"><span class="vh-nr">Hoofdstuk ${i+1}</span><h3>${esc(h.t)}</h3><div class="vh-groot">${esc(h.groot)}</div><p>${esc(h.p)}</p></section>`).join('')
+    + `<div class="vh-slot"><p>Einde van het verhaal.</p><button type="button" class="btn" id="vhTerug">Terug naar de thermometer</button></div>`;
+  $('vhStip').innerHTML=vhHoofdstukken.map(()=>'<i></i>').join('');
+  $('vhTerug').onclick=sluitVerhaal;
+  setTimeout(()=>{
+    if(!vhKaart){ vhKaart=L.map('vhKaart',{zoomControl:false, attributionControl:false, preferCanvas:true, scrollWheelZoom:false, zoomSnap:.25});
+      if(window.maplibregl && L.maplibreGL && DATA.regiostijl) L.maplibreGL({style:DATA.regiostijl, interactive:false, attributionControl:false}).addTo(vhKaart);
+      vhLaag=L.geoJSON(buurten,{style:{fillColor:NODATA,fillOpacity:.88,color:'#fff',weight:.7}}).addTo(vhKaart);
+      L.geoJSON(gemeenten,{interactive:false, style:{fill:false,color:'#3b0042',weight:1.8,opacity:.85}}).addTo(vhKaart);
+      vhKaart.fitBounds(REGIO_GRENS,{padding:[24,24]}); }
+    else vhKaart.invalidateSize();
+    const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach(e=>vhToon(+e.target.dataset.i)),{root:$('vhTekst'), rootMargin:'-35% 0px -55% 0px'});
+    $('vhTekst').querySelectorAll('.vh-hfst').forEach(s=>io.observe(s)); vhToon(0); $('vhTekst').scrollTop=0;
+  }, 30);
+}
+function sluitVerhaal(){ $('verhaal').hidden=true; }
+$('vhSluit').onclick=sluitVerhaal;
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('verhaal').hidden){ e.stopImmediatePropagation(); sluitVerhaal(); } }, true);
+
+/* ---------- Tabel in de nieuwe huisstijl: de databalk van de dataweergave (zonder lagen te verhuizen) ---------- */
+$('nwTabel').onclick=()=>{ nwPaneel(null); zetWeergave(!dataView); $('nwTabel').setAttribute('aria-pressed', dataView); };
+
 $('presLogo').src=DATA.logo;
 /* ---------- Deelbare link: thema, lagen, achtergrond en uitsnede staan in het webadres (#...) ---------- */
 const LAAG_IDS = {overzicht:'lyrSnap', fill:'lyrFill', ahn:'lyrAhn', trein:'lyrRail', bus:'lyrOv', vz:'lyrVz', wegen:'lyrRoads', nnn:'lyrNnn', n2k:'lyrN2k', net:'lyrNet', erf:'lyrErf', bouwjaar:'lyrBag', loc:'lyrLoc', klimaat:'lyrKlim', ongevallen:'lyrOng', dijken:'lyrKer', bedrijven:'lyrBedr', energie:'lyrEn', bodem:'lyrBod'};
@@ -5198,6 +5387,7 @@ function stateHash(){
   if(dataView) q.set('weergave','data');
   if(progKeuze) q.set('programma', progKeuze);
   if(nwAan) q.set('stijl','nieuw');
+  if(nwAan && !$('gp').hidden) q.set('gemeente', gpGm);
   if(!$('vgl').hidden) q.set('vergelijk', vglL+'~'+vglR);
   q.set('kaart', `${+map.getZoom().toFixed(2)}/${c.lat.toFixed(5)}/${c.lng.toFixed(5)}`);
   return '#'+q.toString().replace(/%2C/g,',').replace(/%2F/g,'/');
@@ -5208,8 +5398,9 @@ function leesHash(h=location.hash, volledig=false){
   if(volledig){ if(!q.get('thema') && hasTheme()){ $('theme').value=''; $('theme').dispatchEvent(new Event('change')); }
     if(!q.get('achtergrond') && basemap!=='kaart') setBasemap('kaart'); }
   const fire=(id,v)=>{ if($(id).checked!==v){ $(id).checked=v; $(id).dispatchEvent(new Event('change')); } };
-  if(q.get('weergave')==='data' && !volledig) zetWeergave(true, true);
   if(q.get('stijl')==='nieuw' && !volledig) zetStijl(true, true);
+  if(q.get('weergave')==='data' && !volledig) zetWeergave(true, true);
+  if(q.get('gemeente') && GM[q.get('gemeente')] && !volledig && nwAan) setTimeout(()=>openGp(q.get('gemeente')),0);
   if(q.get('vergelijk') && !volledig){ const [l,r]=q.get('vergelijk').split('~'); if(vglInfo(l)&&vglInfo(r)){ vglL=l; vglR=r; setTimeout(openVgl,0); } }
   if(q.get('programma') && PROGRAMMAS.some(x=>x.k===q.get('programma'))){ progKeuze=q.get('programma'); renderProg(); }
   if(q.get('achtergrond')) setBasemap(q.get('achtergrond'));
