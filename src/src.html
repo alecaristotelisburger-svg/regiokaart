@@ -462,6 +462,25 @@
   #nwAllesVak{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
   body.presenteren #nwRail,body.presenteren #nwZoek,body.presenteren #nwPaneel,body.presenteren #nwBuurt{display:none !important}
   body.presenteren.nieuw #map{margin-left:0}
+  /* nieuwe huisstijl: Delen in blokken, Bronnen open, tekenbalk rechtsboven, eigen zoomknoppen */
+  body.nieuw #nwPanelen .nw-inhoud[data-p=delen] section{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;margin:0 0 12px}
+  body.nieuw #nwPanelen .nw-inhoud[data-p=delen] section h2{font-size:13px;margin-bottom:6px}
+  body.nieuw #nwPanelen .nw-inhoud[data-p=delen] .knoprij{display:flex;gap:8px;flex-wrap:wrap}
+  body.nieuw #nwPanelen .nw-inhoud[data-p=delen] .notakaart{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+  body.nieuw #nwPanelen #profGm{width:100%}
+  body.nieuw #nwPanelen #klapBron .klap-in{max-height:none !important}
+  body.nieuw #nwPanelen #klapBron .klap-in::after,body.nieuw #nwPanelen #klapBron .klapmeer,body.nieuw #nwPanelen #klapBron .pijl{display:none}
+  body.nieuw #nwPanelen #klapBron .klapkop{cursor:default;pointer-events:none}
+  body.nieuw #wissel.tekenen{left:auto !important;right:16px;top:12px}
+  body.nieuw:has(#wissel.tekenen) .leaflet-top.leaflet-right{top:66px}
+  body.nieuw .leaflet-top.leaflet-left{top:auto;bottom:30px;left:auto;right:6px}
+  body.nieuw .leaflet-top.leaflet-left .leaflet-control{margin:8px 10px 0 0;float:right;clear:right}
+  body.nieuw .leaflet-control-zoom,body.nieuw .overzichtknop{border:0 !important;border-radius:12px !important;box-shadow:0 2px 10px rgba(40,0,50,.16);overflow:hidden;background:#fff}
+  body.nieuw .leaflet-control-zoom a,body.nieuw .overzichtknop a{width:40px !important;height:40px !important;line-height:40px !important;font:400 22px/40px Barlow,sans-serif !important;color:var(--accent) !important;border:0 !important;border-radius:0 !important;background:#fff}
+  body.nieuw .leaflet-control-zoom a + a{border-top:1px solid var(--line) !important}
+  body.nieuw .leaflet-control-zoom a:hover,body.nieuw .overzichtknop a:hover{background:var(--accent-soft) !important}
+  body.nieuw .leaflet-control-zoom a.leaflet-disabled{color:#cbbcc7 !important;background:#fff}
+  body.nieuw .overzichtknop svg{width:20px;height:20px}
   /* ---------- brede welvaart ---------- */
   #bw{position:fixed;inset:0;z-index:1500;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,system-ui,sans-serif;color:var(--ink)}
   #bw[hidden]{display:none}
@@ -825,7 +844,6 @@
     <button type="button" id="nwLogo" class="nw-logo" title="Hele regio in beeld" aria-label="Hele regio in beeld"></button>
     <button type="button" data-p="themas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Thema's</button>
     <button type="button" data-p="lagen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Lagen</button>
-    <button type="button" data-p="cijfers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Cijfers</button>
     <button type="button" id="nwVgl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijk</button>
     <button type="button" id="nwBw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Welvaart</button>
     <button type="button" id="nw3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button>
@@ -3697,22 +3715,22 @@ let nwAan=false, nwOpen=null; window.nwAanStijl=()=>nwAan; const nwVerplaatst=[]
 function nwVerplaats(el, doel){ if(!el) return; const plek=document.createElement('span'); plek.hidden=true; plek.className='nw-plek'; el.before(plek); nwVerplaatst.push([el,plek]); doel.appendChild(el); }
 function nwTerug(){ while(nwVerplaatst.length){ const [el,plek]=nwVerplaatst.pop(); plek.replaceWith(el); } }
 const NW_PANELEN = {
-  themas:{t:'Thema’s'}, lagen:{t:'Kaartlagen'}, cijfers:{t:'Cijfers van de regio'}, delen:{t:'Delen en downloaden'}, info:{t:'Over de kaart'}};
+  themas:{t:'Thema’s'}, lagen:{t:'Kaartlagen'}, delen:{t:'Delen en downloaden'}, info:{t:'Over de kaart'}};
 function nwBouwPanelen(){
   const P=$('nwPanelen'); P.innerHTML='';
   for(const [k,p] of Object.entries(NW_PANELEN)){ const d=document.createElement('div'); d.className='nw-inhoud'; d.dataset.p=k; d.hidden=true; P.appendChild(d); }
   const vak=k=>P.querySelector(`[data-p=${k}]`);
   // thema's: zoeken + catalogus per onderwerp, daaronder de programma's en de toelichting bij het gekozen thema
-  vak('themas').innerHTML=`<label class="nw-zoekthema"><input type="search" id="nwThemaZoek" placeholder="Zoek een thema, bijv. eenzaam of WOZ" aria-label="Zoek een thema"></label><div id="nwCatalogus"></div><div class="nw-sub">Programma's</div>`;
   nwVerplaats($('secProg'), vak('themas'));
+  vak('themas').insertAdjacentHTML('beforeend', `<div class="nw-sub">Alle thema's</div><label class="nw-zoekthema"><input type="search" id="nwThemaZoek" placeholder="Zoek een thema, bijv. eenzaam of WOZ" aria-label="Zoek een thema"></label><div id="nwCatalogus"></div>`);
   nwVerplaats($('theme').closest('section'), vak('themas'));
   nwVerplaats($('secAchtergrond'), vak('lagen')); nwVerplaats($('secLagen'), vak('lagen'));
-  for(const id of ['cmpChart','klapProg','klapSec']){ const el=$(id); nwVerplaats(id==='cmpChart'? el.closest('section') : el, vak('cijfers')); }
-  const knoppen=document.createElement('div'); knoppen.className='nw-acties';
-  knoppen.innerHTML=`<button type="button" class="btn" id="nwPres">Presenteren</button><button type="button" class="btn licht" id="nwLink">Link naar deze weergave kopiëren</button>`;
+  nwVerplaats($('btnMapPdf').closest('section'), vak('delen'));
+  const knoppen=document.createElement('section'); knoppen.className='nw-deelblok';
+  knoppen.innerHTML=`<h2>Delen en presenteren</h2><p class="note" style="margin:0 0 8px">Stuur een link naar precies deze kaart, of laat hem schermvullend zien in een overleg.</p><div class="knoprij"><button type="button" class="btn" id="nwLink">Link kopiëren</button><button type="button" class="btn licht" id="nwPres">Presenteren</button></div>`;
   vak('delen').appendChild(knoppen);
-  nwVerplaats($('deelStatus'), vak('delen'));
-  nwVerplaats($('btnMapPdf').closest('section'), vak('delen')); nwVerplaats($('btnProfPdf').closest('section'), vak('delen'));
+  nwVerplaats($('deelStatus'), knoppen);
+  nwVerplaats($('btnProfPdf').closest('section'), vak('delen'));
   $('nwPres').onclick=()=>{ nwPaneel(null); $('btnPresenteren').click(); };
   $('nwLink').onclick=()=>$('btnDeel').click();
   vak('info').innerHTML=`<p class="nw-intro">Bodegraven-Reeuwijk, Gouda, Krimpenerwaard, Waddinxveen en Zuidplas. Kies een thema en klik op een buurt voor de kerncijfers.</p>`;
