@@ -1838,15 +1838,28 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   body.nieuw #nwPanelen #klapBron .klap-in::after,body.nieuw #nwPanelen #klapBron .klapmeer,body.nieuw #nwPanelen #klapBron .pijl{display:none}
   body.nieuw #nwPanelen #klapBron .klapkop{cursor:default;pointer-events:none}
   body.nieuw #wissel.tekenen{left:auto !important;right:16px;top:12px}
-  body.nieuw:has(#wissel.tekenen) .leaflet-top.leaflet-right{top:66px}
-  body.nieuw .leaflet-top.leaflet-left{top:auto;bottom:30px;left:auto;right:6px}
-  body.nieuw .leaflet-top.leaflet-left .leaflet-control{margin:8px 10px 0 0;float:right;clear:right}
+  /* zoom- en centreerknoppen rechtsboven (onder de tekenbalk als die open is); de legenda rechtsonder */
+  body.nieuw .leaflet-top.leaflet-left{top:4px;bottom:auto;left:auto;right:4px}
+  body.nieuw:has(#wissel.tekenen) .leaflet-top.leaflet-left{top:60px}
+  body.nieuw .leaflet-top.leaflet-left .leaflet-control{margin:8px 8px 0 0;float:right;clear:right}
+  body.nieuw .leaflet-top.leaflet-right{top:auto;bottom:22px;right:0}
+  body.nieuw .leaflet-top.leaflet-right .leaflet-control{margin:0 12px 0 0}
   body.nieuw .leaflet-control-zoom,body.nieuw .overzichtknop{border:0 !important;border-radius:12px !important;box-shadow:0 2px 10px rgba(40,0,50,.16);overflow:hidden;background:#fff}
-  body.nieuw .leaflet-control-zoom a,body.nieuw .overzichtknop a{width:40px !important;height:40px !important;line-height:40px !important;font:400 22px/40px Barlow,sans-serif !important;color:var(--accent) !important;border:0 !important;border-radius:0 !important;background:#fff}
+  body.nieuw .leaflet-control-zoom a,body.nieuw .overzichtknop a{width:46px !important;height:46px !important;line-height:46px !important;font:400 25px/46px Barlow,sans-serif !important;color:var(--accent) !important;border:0 !important;border-radius:0 !important;background:#fff}
   body.nieuw .leaflet-control-zoom a + a{border-top:1px solid var(--line) !important}
   body.nieuw .leaflet-control-zoom a:hover,body.nieuw .overzichtknop a:hover{background:var(--accent-soft) !important}
   body.nieuw .leaflet-control-zoom a.leaflet-disabled{color:#cbbcc7 !important;background:#fff}
-  body.nieuw .overzichtknop svg{width:20px;height:20px}
+  body.nieuw .overzichtknop svg{width:22px;height:22px}
+  /* legenda in de nieuwe huisstijl: kaartje met zachte schaduw, themanaam als kop, ruimere regels */
+  body.nieuw .kaartlegenda{border-radius:14px;box-shadow:0 4px 18px rgba(40,0,50,.16);max-width:260px;min-width:200px;max-height:46vh;font:12.5px/1.35 Barlow,sans-serif;color:var(--ink)}
+  body.nieuw .kaartlegenda button.kl-kop{padding:10px 14px 4px;font:600 10.5px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  body.nieuw .kaartlegenda.dicht button.kl-kop{padding-bottom:10px}
+  body.nieuw .kaartlegenda .kl-in{padding:0 14px 12px}
+  body.nieuw .kaartlegenda .kl-t{font:700 15px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin:8px 0 6px}
+  body.nieuw .kaartlegenda .kl-t:not(:first-child){border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+  body.nieuw .kaartlegenda .kl-r{gap:9px;padding:2.5px 0;font-variant-numeric:tabular-nums}
+  body.nieuw .kaartlegenda .kl-r i{width:22px;height:13px;border-radius:4px;border:0;box-shadow:inset 0 0 0 1px rgba(40,0,50,.07)}
+  body.nieuw .kaartlegenda .kl-n{font-size:11px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line);max-width:none}
   /* ---------- brede welvaart ---------- */
   #bw{position:fixed;inset:0;z-index:1500;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,system-ui,sans-serif;color:var(--ink)}
   #bw[hidden]{display:none}
