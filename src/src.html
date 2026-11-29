@@ -401,6 +401,9 @@
   /* knoppen bovenaan: tekst op één regel; tijdens het tekenen alleen Tekenen en de tekenbalk (anders past de balk niet) */
   #wissel .tekenknop{white-space:nowrap}
   #wissel.tekenen #btnVergelijken,#wissel.tekenen #btnBW,#wissel.tekenen #btn3D,#wissel.tekenen #btnPresenteren,#wissel.tekenen #btnNieuw{display:none}
+  /* oude weergave: de legenda rechtsboven onder de menubalk, die op laptopschermen tot over de legenda kan lopen */
+  body:not(.nieuw):not(.dataview):not(.presenteren) .leaflet-top.leaflet-right{top:50px}
+  @media (max-width:760px){ body:not(.nieuw) .leaflet-top.leaflet-right{top:0 !important} }
   /* ---------- nieuwe huisstijl (body.nieuw) ---------- */
   #wissel .nieuwknop{border-color:var(--magenta);color:var(--accent);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--accent),var(--magenta),var(--orange)) border-box;border:1.5px solid transparent}
   #wissel .nieuwknop:hover{background:linear-gradient(90deg,#fbeaf5,#fff4ea) padding-box,linear-gradient(90deg,var(--accent),var(--magenta),var(--orange)) border-box}
