@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Test van de nieuwe kaartlagen en thema's (29-11-2026) en het paneel 'Nieuw' in de nieuwe huisstijl.
+Gebruik: .venv/bin/python tests/test_nieuwe_lagen.py   (na scripts/bouw_kaart.py)"""
+import os, sys
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+URL = 'file://' + os.path.join(ROOT, 'regiokaart-midden-holland.html')
+UIT = os.path.join(ROOT, 'tests', 'uit'); os.makedirs(UIT, exist_ok=True)
+fout = []
+def check(naam, ok, extra=''):
+    print(('OK   ' if ok else 'FOUT ') + naam + (f'  ({extra})' if extra else ''))
+    if not ok: fout.append(naam)
+
+LAGEN = ['lyrFund', 'lyrLeef', 'lyrPlan', 'lyrBouw', 'lyrLaad', 'lyrSchool', 'lyrKdv', 'lyrOvV', 'lyrWarmte', 'lyrVk']
+THEMAS = ['pbl_meerkost', 'el_ab', 'el_efg', 'el_geen']
+
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
+    pg = b.new_page(viewport={'width': 1440, 'height': 900})
+    errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto('about:blank'); pg.goto(URL + '#achtergrond=geen'); pg.wait_for_timeout(1500)
+    ids = pg.evaluate('NIEUW_LAGEN.map(n=>n.id)')
+    for l in LAGEN:
+        check(f'laag {l} bestaat', l in ids)
+    check('blok Nieuw bovenaan Kaartlagen', pg.evaluate("document.querySelector('#secLagen h2').nextElementSibling.id==='nieuwLagen'"))
+    check('label Nieuw bij elke nieuwe laag', pg.evaluate("document.querySelectorAll('#nieuwLagen .layer .nieuw-tag').length") == len(LAGEN))
+    for t in THEMAS:
+        v = pg.evaluate(f"(()=>{{const t=THEMES.find(x=>x.key==='{t}'); return t&&t.nieuw ? gebiedWaarde('regio',t,false) : null}})()")
+        check(f'thema {t} met regiowaarde', v is not None, v)
+    v = pg.evaluate("[gebiedWaarde('regio',THEMES.find(x=>x.key==='el_ab'),false), gebiedWaarde('regio',THEMES.find(x=>x.key==='el_efg'),false)]")
+    check('labels A/B + E/F/G samen onder 100%', v[0] + v[1] < 100, v)
+    n = pg.evaluate("[DATA.nieuw.bouw.punten.length, DATA.nieuw.laad.length, DATA.nieuw.school.length, DATA.nieuw.kdv.length, DATA.nieuw.ov.haltes.length, DATA.nieuw.vierkant.cellen.length]")
+    check('aantallen punten redelijk', n[0] > 100 and n[1] > 50 and n[2] > 80 and n[3] > 50 and n[4] > 200 and n[5] > 3000, n)
+    # elke laag aan en uit, met legenda op de kaart en in de export
+    for l in LAGEN:
+        pg.evaluate(f"(()=>{{const i=$('{l}'); i.checked=true; i.dispatchEvent(new Event('change',{{bubbles:true}}));}})()")
+        leg = pg.evaluate("$('kaartLegenda').textContent")
+        exp = pg.evaluate("activeLayers().length")
+        naam = pg.evaluate(f"NIEUW_LAGEN.find(n=>n.id==='{l}').naam")
+        check(f'{l}: legenda en export', exp > 0 and len(leg) > 10, naam)
+        pg.evaluate(f"(()=>{{const i=$('{l}'); i.checked=false; i.dispatchEvent(new Event('change',{{bubbles:true}}));}})()")
+    # link: laag + keuze worden bewaard en teruggelezen
+    pg.evaluate("(()=>{const r=document.querySelector('input[name=funderingmode][value=droogte]'); r.checked=true; r.dispatchEvent(new Event('change'));})()")
+    h = pg.evaluate('stateHash()')
+    check('link bevat fundering en droogte', 'fundering' in h and 'funderingkaart=droogte' in h, h)
+    pg.goto('about:blank'); pg.goto(URL + '#lagen=vierkant,scholen&vierkant=65&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1800)
+    check('link zet vierkanten (65+) en scholen aan', pg.evaluate("$('lyrVk').checked && $('lyrSchool').checked && document.querySelector('input[name=vkmode]:checked').value==='65'"))
+    pg.screenshot(path=os.path.join(UIT, 'nieuw_vierkant.png'))
+    # nieuwe huisstijl: knop en paneel Nieuw
+    pg.goto('about:blank'); pg.goto(URL + '#stijl=nieuw&achtergrond=geen'); pg.wait_for_timeout(1500)
+    check('knop Nieuw in de balk', pg.locator('#nwRail [data-p=nieuw]').is_visible())
+    pg.click('#nwRail [data-p=nieuw]'); pg.wait_for_timeout(300)
+    k = pg.locator('#nwPanelen [data-p=nieuw] .nwn-kaart').count()
+    check('paneel Nieuw toont lagen, thema’s en banen', k == len(LAGEN) + len(THEMAS) + 1, k)
+    pg.click('#nwPanelen [data-p=nieuw] [data-id=lyrLaad]'); pg.wait_for_timeout(200)
+    check('klik zet laag aan', pg.evaluate("$('lyrLaad').checked") and pg.locator('#nwPanelen [data-id=lyrLaad][aria-pressed=true]').count() == 1)
+    pg.click('#nwPanelen [data-p=nieuw] [data-k=el_efg]'); pg.wait_for_timeout(300)
+    check('klik kiest thema', pg.evaluate("$('theme').value") == 'el_efg')
+    pg.screenshot(path=os.path.join(UIT, 'nieuw_paneel.png'))
+    pg.click('#nwRail [data-p=themas]'); pg.wait_for_timeout(300)
+    check('label Nieuw in de themacatalogus', pg.locator('#nwCatalogus .nieuw-tag').count() == len(THEMAS))
+    pg.evaluate("openGp('GM0513')"); pg.wait_for_timeout(400)
+    check('gemeentepagina: banen per sector', pg.locator('#gpBanen .gp-banen span').count() > 10)
+    pg.locator('#gpBanen').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(UIT, 'nieuw_banen.png'))
+    check('geen JavaScript-fouten', not errs, errs[:3])
+    b.close()
+
+print('\n' + ('OK' if not fout else f'{len(fout)} FOUT(EN): ' + ', '.join(fout)))
+sys.exit(1 if fout else 0)
