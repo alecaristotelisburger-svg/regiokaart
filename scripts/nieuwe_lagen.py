@@ -232,7 +232,11 @@ def school():
     def maak():
         rijen = []
         for soort, url in DUO:
-            t = curl(url, timeout=120)
+            b = curl(url, timeout=120, binair=True)
+            try:
+                t = b.decode('utf-8')
+            except UnicodeDecodeError:
+                t = b.decode('cp1252')   # DUO levert Windows-tekens
             if not t.startswith('PROVINCIE'):
                 print('  DUO niet gevonden:', url)
                 continue
