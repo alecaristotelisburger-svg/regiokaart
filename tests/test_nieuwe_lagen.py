@@ -29,6 +29,10 @@ with sync_playwright() as p:
     for l in LAGEN:
         check(f'laag {l} bestaat', l in ids)
     check('blok Nieuw bovenaan Kaartlagen', pg.evaluate("document.querySelector('#secLagen h2').nextElementSibling.id==='nieuwLagen'"))
+    check('blok Nieuw standaard ingeklapt', pg.evaluate("$('nieuwLagenIn').hidden && $('nieuwKop').getAttribute('aria-expanded')==='false'"))
+    pg.click('#nieuwKop'); pg.wait_for_timeout(200)
+    check('blok Nieuw klapt uit', pg.evaluate("!$('nieuwLagenIn').hidden") and pg.locator('#lyrFund').is_visible())
+    pg.click('#nieuwKop')
     check('label Nieuw bij elke nieuwe laag', pg.evaluate("document.querySelectorAll('#nieuwLagen .layer .nieuw-tag').length") == len(LAGEN))
     for t in THEMAS:
         v = pg.evaluate(f"(()=>{{const t=THEMES.find(x=>x.key==='{t}'); return t&&t.nieuw ? gebiedWaarde('regio',t,false) : null}})()")

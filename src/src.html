@@ -499,8 +499,14 @@
   /* ---------- nieuw (29-11-2026): blok Nieuw, labels, paneel Nieuw, banen ---------- */
   .nieuw-tag{display:inline-block;margin-left:6px;font:700 9.5px/1.5 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--magenta);border-radius:8px;padding:0 6px;vertical-align:1px}
   .nieuw-blok{border:1.5px solid #f3c6e6;background:#fdf4fa;border-radius:12px;padding:8px 10px 4px;margin:6px 0 12px}
-  .nieuw-kop{font:600 12px Barlow,sans-serif;color:var(--accent);margin:0 0 4px;display:flex;align-items:center;gap:2px}
-  .nieuw-kop .nieuw-tag{margin:0 6px 0 0}
+  .nieuw-blok{padding:0;margin:6px 0 12px} .nieuw-blok.open{padding-bottom:4px}
+  .nieuw-kop{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:2px;width:100%;padding:8px 10px;font:600 12.5px Barlow,sans-serif;color:var(--accent);border-radius:11px}
+  .nieuw-kop:hover{background:#fbe7f5} .nieuw-kop:focus-visible{outline:2px solid var(--magenta)}
+  .nieuw-kop .nieuw-tag{margin:0 7px 0 0} .nieuw-kt{font-weight:700}
+  .nieuw-aantal{margin-left:8px;font-weight:500;color:var(--muted)} .nieuw-kop .pijl{margin-left:auto;transition:transform .2s}
+  .nieuw-blok.open .nieuw-kop .pijl{transform:rotate(180deg)}
+  #nieuwLagenIn{padding:0 10px}
+  @media (prefers-reduced-motion: reduce){ .nieuw-kop .pijl{transition:none} }
   .nw-chips button .nieuw-tag{font-size:8.5px;margin-left:5px}
   #nwRail .nw-nieuwknop{position:relative} #nwRail .nw-nieuwknop::after{content:"";position:absolute;top:5px;right:15px;width:8px;height:8px;border-radius:50%;background:var(--magenta);box-shadow:0 0 0 2px #fff}
   #nwRail .nw-nieuwknop svg{stroke:var(--magenta)}
@@ -828,7 +834,7 @@
 
     <section id="secLagen">
       <h2 class="kopmetknop">Kaartlagen <button type="button" id="btnAllesUit" class="allesuit" title="Zet alle kaartlagen in één keer uit">Alles uit</button></h2>
-      <div class="nieuw-blok" id="nieuwLagen"><div class="nieuw-kop"><span class="nieuw-tag">Nieuw</span>Erbij gekomen in november 2026</div></div>
+      <div class="nieuw-blok" id="nieuwLagen"><button type="button" class="nieuw-kop" id="nieuwKop" aria-expanded="false" aria-controls="nieuwLagenIn"><span class="nieuw-tag">Nieuw</span><span class="nieuw-kt">Nieuwe kaartlagen</span><span class="nieuw-aantal" id="nieuwAantal"></span><span class="pijl" aria-hidden="true">▾</span></button><div id="nieuwLagenIn" hidden></div></div>
       <div class="layer"><input type="checkbox" id="lyrSnap"><label for="lyrSnap"><span class="t">Regio in één oogopslag</span><span class="d">Overzichtskaart: gemeenten, kernen, water, wegen en spoor, zonder cijfers.</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrAhn"><label for="lyrAhn"><span class="t">Hoogte t.o.v. NAP</span><span class="d">Actueel Hoogtebestand Nederland (AHN), maaiveld. Klik op de kaart voor de hoogte op dat punt.</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrRail"><label for="lyrRail"><span class="t"><span class="sw2" style="background:#f2893a"></span>Treinverbindingen</span><span class="d">7 stations, 5 intercity- en 9 sprinterseries die in de regio stoppen, plus het Nachtnet. Dikte = aantal series op dat stuk spoor (OpenStreetMap).</span></label></div>
@@ -1784,7 +1790,7 @@ const nEsc = x => String(x==null?'':x).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'
 const NIEUW_LAGEN = [];   // {id, naam, kort, bron, leg():html, exp():[], bron2:string}
 const nieuwRij = (id, t, d, kleur) => `<div class="layer"><input type="checkbox" id="${id}"><label for="${id}"><span class="t">${kleur?`<span class="sw2" style="background:${kleur}"></span>`:''}${t}<span class="nieuw-tag">Nieuw</span></span><span class="d" id="${id}D">${d}</span></label></div>`;
 const nieuwPop = (latlng, kleur, titel, sub, rijen, bron) => L.popup({maxWidth:320}).setLatLng(latlng).setContent(`<div class="pop"><h3${kleur?` style="color:${kleur}"`:''}>${nEsc(titel)}</h3><div class="sub">${sub}</div><table>${rijen.filter(r=>r[1]!=null&&r[1]!=='').map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><div class="sub" style="margin-top:6px">Bron: ${bron}</div></div>`).openOn(map);
-const nieuwBlok = $('nieuwLagen');
+const nieuwBlok = $('nieuwLagenIn');
 // -- WMS-groepen met één kaart tegelijk
 const nwWms = {};
 for(const g of [...(NW.wms||[]), ...((DATA.meer||{}).wms||[])]){
@@ -1934,7 +1940,7 @@ if(MR.energie){
        l.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, '#5b0065', 'Postcode '+p.pc, `Kleinverbruik ${E.jaar}`, [['Stroomaansluitingen',p.n!=null?nl0.format(p.n):null],['Stroom per aansluiting',p.e!=null?nl0.format(p.e)+' kWh':null],['Gas per aansluiting',p.g!=null?nl0.format(p.g)+' m³':null],['Netto teruglevering',p.terug!=null?pct1(p.terug):null],['Gasaansluitingen per 100',p.gasaans!=null?nl0.format(p.gasaans):null]], 'Stedin, kleinverbruiksgegevens 2026'); }); }},
     ()=>{ const m=pcMode(), g=kl[m.k]; return `<div class="kl-n" style="margin:0 0 4px">${m.n}</div>`+[4,3,2,1,0].map(i=>`<div class="kl-r"><i style="background:${RAMP[i]}"></i>${i===4?'meer dan '+fmtE(m,g[3]):i===0?'tot '+fmtE(m,g[0]):fmtE(m,g[i-1])+' – '+fmtE(m,g[i])}</div>`).join('')+`<div class="kl-r"><i style="background:${NODATA}"></i>geen cijfer</div>`; },
     ()=>[{c:RAMP[3], l:pcMode().n+' per postcode (Stedin)'}]);
-  $('nieuwLagen').lastElementChild.insertAdjacentHTML('afterend', `<div class="vzcats" id="pcmode">${PM.map((m,i)=>`<label><input type="radio" name="pcmode" value="${m.k}" ${i?'':'checked'}>${m.n}</label>`).join('')}</div>`);
+  nieuwBlok.lastElementChild.insertAdjacentHTML('afterend', `<div class="vzcats" id="pcmode">${PM.map((m,i)=>`<label><input type="radio" name="pcmode" value="${m.k}" ${i?'':'checked'}>${m.n}</label>`).join('')}</div>`);
   const pcSync=()=>{ laag.setStyle(f=>({fillColor:pcKleur(pcMode(), pcMode().f(f.properties))})); updateMapLegend(); };
   document.querySelectorAll('input[name=pcmode]').forEach(r=>r.addEventListener('change', ()=>{ if(!$('lyrPcEn').checked){ $('lyrPcEn').checked=true; $('lyrPcEn').dispatchEvent(new Event('change')); } pcSync(); schrijfHash(); }));
   const n=NIEUW_LAGEN[NIEUW_LAGEN.length-1]; n.par='postcodekaart'; n.mode=()=>pcMode().k; n.zet=v=>{ const r=document.querySelector(`input[name=pcmode][value="${v}"]`); if(r){ r.checked=true; pcSync(); } };
@@ -2056,6 +2062,12 @@ if(PV.winkels){
       onEachFeature:(f,l)=>{ const p=f.properties; l.bindTooltip(`${nEsc(p.n)} (${nEsc(p.t.toLowerCase())})`,{sticky:true,className:'hover-tip'}); l.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, WS[p.h], p.n, nEsc(p.pl), [['Soort',nEsc(p.t)],['Functie',nEsc(p.h)]], 'Provincie Zuid-Holland, winkelgebieden'); }); }},
     Object.entries(WS).map(([n,c])=>nwVlakje(c,.7)+n.toLowerCase()+'</div>').join(''), Object.entries(WS).map(([n,c])=>({c, l:'Winkelgebied: '+n.toLowerCase()})), 'ov');
 }
+// blok 'Nieuw' bij Kaartlagen: standaard ingeklapt (eenvoudiger start), kop toont hoeveel lagen er aan staan
+function nieuwTel(){ const n=NIEUW_LAGEN.filter(x=>$(x.id).checked).length;
+  $('nieuwAantal').textContent = `${NIEUW_LAGEN.length} lagen${n?` · ${n} aan`:''}`; }
+function nieuwKlap(open){ $('nieuwLagenIn').hidden=!open; $('nieuwKop').setAttribute('aria-expanded', open); $('nieuwLagen').classList.toggle('open', open); }
+$('nieuwKop').addEventListener('click', ()=>nieuwKlap($('nieuwLagenIn').hidden));
+nieuwBlok.addEventListener('change', ()=>setTimeout(nieuwTel,0));
 const nieuwLegenda = () => NIEUW_LAGEN.filter(n=>$(n.id).checked).map(n=>n.leg()).join('');
 const nieuwExport = () => NIEUW_LAGEN.filter(n=>$(n.id).checked).flatMap(n=>n.exp());
 const nieuwBronnen = () => NIEUW_LAGEN.filter(n=>$(n.id).checked).map(n=>' '+n.naam+': '+n.bron+'.').join('');
@@ -2323,6 +2335,7 @@ function updateMapLegend(){
   if($('lyrErf').checked) h+=`<div class="kl-t">Erfgoed</div><div class="kl-r"><i style="background:${ERF};border-radius:50%;width:10px"></i>rijksmonument</div><div class="kl-r"><i style="border:2px dashed ${ERF};background:none"></i>beschermd gezicht</div>`;
   h+=nieuwLegenda();
   if($('lyrLoc').checked && currentLoc()) h+=`<div class="kl-r" style="margin-top:6px"><i style="background:${LOC_GEEL};border:2px solid ${LOC_C};border-radius:50%;width:10px"></i>${currentLoc().mv}</div>`;
+  if(typeof nieuwTel==='function' && $('nieuwAantal')) nieuwTel();
   d.style.display = h ? '' : 'none'; d.classList.toggle('dicht', legendaDicht);
   d.innerHTML = h ? `<button class="kl-kop" aria-expanded="${!legendaDicht}">Legenda <span aria-hidden="true">${legendaDicht?'▸':'▾'}</span></button><div class="kl-in">${h}</div>` : '';
   const k=d.querySelector('.kl-kop'); if(k) k.onclick=()=>{ legendaDicht=!legendaDicht; updateMapLegend(); };
