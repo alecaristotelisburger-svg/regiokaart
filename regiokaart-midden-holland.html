@@ -1897,6 +1897,28 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   .gp-banen .w{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
   .gp-bbar{position:relative;height:12px;background:#f3edf1;border-radius:6px} .gp-bbar i{position:absolute;left:0;top:0;bottom:0;background:#bb55ae;border-radius:6px}
   .gp-bbar b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#1d1d1b}
+  /* ---------- Verhalen (30-11-2026) ---------- */
+  #vhKies{position:fixed;left:72px;top:0;right:0;bottom:0;z-index:1400;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,sans-serif;color:var(--ink)}
+  #vhKies[hidden]{display:none}
+  .vk-raster{flex:1;overflow:auto;padding:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:start;max-width:1240px;width:100%;margin:0 auto;box-sizing:border-box}
+  .vk-kaart{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:230px;padding:22px 22px 18px;background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(40,0,50,.08);border-top:7px solid var(--vk);transition:transform .15s,box-shadow .15s}
+  .vk-kaart:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(40,0,50,.14)} .vk-kaart:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+  .vk-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;color:#fff;background:var(--vk);margin-bottom:6px}
+  .vk-kicker{font:600 11px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vk)}
+  .vk-titel{font:700 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
+  .vk-kort{font-size:14px;line-height:1.45;color:var(--ink2);flex:1}
+  .vk-lees{font:600 13px Barlow,sans-serif;color:var(--vk)}
+  @media (max-width:1100px){ .vk-raster{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (prefers-reduced-motion: reduce){ .vk-kaart{transition:none} .vk-kaart:hover{transform:none} }
+  #verhaal .vh-demo{color:var(--vh-kleur,var(--magenta));background:color-mix(in srgb,var(--vh-kleur,#ed56c2) 12%,#fff)}
+  #verhaal .vh-nr{color:var(--vh-kleur,var(--magenta))}
+  .vh-scroll{font-size:13px !important;color:var(--muted) !important;margin-top:14px}
+  .vh-bron{font-size:12px !important;line-height:1.45 !important;color:var(--muted);margin:10px 0 0 !important}
+  .vh-bron a{color:var(--muted)}
+  .vh-link{all:unset;cursor:pointer;display:inline-block;margin-top:12px;font:600 13.5px Barlow,sans-serif;color:var(--accent);border-bottom:1.5px solid var(--accent)}
+  .vh-link:focus-visible{outline:2px solid var(--magenta)}
+  .vh-leg{position:absolute;right:16px;bottom:22px;z-index:500;max-width:270px;padding:10px 14px;max-height:50vh;overflow:auto}
+  .vh-leg[hidden]{display:none}
   /* ---------- nieuwe huisstijl: naam, tabel, gemeentepagina, kaartverhaal (29-11-2026) ---------- */
   #nwRail .nw-naam{font:700 11px "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.04em;color:var(--accent);margin:-6px 0 8px;text-transform:uppercase}
   body.nieuw #wissel.tekenen{right:76px !important}
@@ -2334,6 +2356,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <button type="button" id="nwTabel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 15h18M9 5v14"/></svg>Tabel</button>
     <button type="button" id="nwVgl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijk</button>
     <button type="button" id="nwBw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Welvaart</button>
+    <button type="button" id="nwVerhalen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>Verhalen</button>
     <button type="button" id="nw3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button>
     <button type="button" id="nwTeken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Tekenen</button>
     <button type="button" data-p="delen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/></svg>Delen</button>
@@ -2348,8 +2371,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <div class="gp-balk"><h2 id="gpTitel">Gemeenten</h2><div class="gp-keuze" id="gpKeuze" role="group" aria-label="Kies een gemeente"></div><p id="gpDl" class="note" aria-live="polite"></p><button type="button" class="tk-knop" id="gpSluit" aria-label="Gemeentepagina sluiten">✕</button></div>
     <div id="gpInhoud"></div>
   </div>
+  <div id="vhKies" role="dialog" aria-labelledby="vhKiesTitel" hidden>
+    <div class="gp-balk"><h2 id="vhKiesTitel">Verhalen</h2><p class="note" style="margin:0">Zes kaartverhalen over de opgaven van de regio. Scroll door een verhaal: de kaart verandert mee.</p><button type="button" class="tk-knop" id="vhKiesSluit" aria-label="Verhalen sluiten" style="margin-left:auto">✕</button></div>
+    <div class="vk-raster" id="vhKiesLijst"></div>
+  </div>
   <div id="verhaal" role="dialog" aria-labelledby="vhTitel" hidden>
-    <div class="vh-grid"><div id="vhTekst"></div><div class="vh-kaartvak"><div id="vhKaart"></div><div class="vh-titel" id="vhTitel"></div><div class="vh-stip" id="vhStip"></div><button type="button" class="tk-knop vh-sluit" id="vhSluit" aria-label="Kaartverhaal sluiten">✕</button></div></div>
+    <div class="vh-grid"><div id="vhTekst"></div><div class="vh-kaartvak"><div id="vhKaart"></div><div class="vh-titel" id="vhTitel"></div><div class="vh-stip" id="vhStip"></div><div class="vh-leg kaartlegenda" id="vhLeg" hidden></div><button type="button" class="tk-knop vh-sluit" id="vhSluit" aria-label="Kaartverhaal sluiten">✕</button></div></div>
   </div>
   <div id="presPaneel" role="dialog" aria-labelledby="presKopTitel" hidden>
     <div class="pres-kop"><h3 id="presKopTitel">Presentatie</h3><button type="button" class="tk-knop" id="presSluit" aria-label="Sluiten">✕</button></div>
@@ -5434,7 +5461,7 @@ function renderBw(){
   document.querySelectorAll('#bw .bw-tabs button').forEach(b=>{ const aan=b.dataset.tab===bwTab; b.classList.toggle('aan',aan); b.setAttribute('aria-selected',aan); });
   const I=$('bwInhoud');
   I.innerHTML = bwTab==='thermometer' ? bwThermometer() : bwTab==='thermostaat' ? bwThermostaat() : bwUitleg();
-  if($('bwVerhaal')) $('bwVerhaal').onclick=openVerhaal;
+  if($('bwVerhaal')) $('bwVerhaal').onclick=()=>openVerhaal('demo');
   I.querySelectorAll('tr.bw-dim').forEach(r=>{ const kies=()=>{ bwOpen = bwOpen===r.dataset.d ? null : r.dataset.d; renderBw(); };
     r.onclick=kies; r.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); kies(); } }; });
   I.querySelectorAll('.bw-kaart').forEach(b=>b.onclick=e=>{ e.stopPropagation(); sluitBw(); $('theme').value=b.dataset.k; $('theme').dispatchEvent(new Event('change')); if(!$('lyrFill').checked){ $('lyrFill').checked=true; $('lyrFill').dispatchEvent(new Event('change')); } });
@@ -5587,7 +5614,7 @@ function zetStijl(aan, stil){
   if(MOBIEL) aan=false;
   if(aan===nwAan) return; nwAan=aan;
   if(aan){ if(dataView) zetWeergave(false, true); if(!$('tour').hidden) tourSluit(false); map.closePopup(); nwBouwPanelen(); nwChip(); }
-  else { if(dataView) zetWeergave(false, true); nwPaneel(null); $('nwBuurt').hidden=true; $('gp').hidden=true; nwTerug(); }
+  else { if(dataView) zetWeergave(false, true); nwPaneel(null); $('nwBuurt').hidden=true; $('gp').hidden=true; $('vhKies').hidden=true; nwTerug(); }
   document.body.classList.toggle('nieuw', aan); $('nwRail').hidden=!aan; $('nwZoek').hidden=!aan; $('nwTabel').setAttribute('aria-pressed', false);
   setTimeout(()=>{ map.invalidateSize({animate:false}); if(!stil) regioInBeeld(false); }, 30);
   if(!stil) schrijfHash();
@@ -5718,23 +5745,202 @@ function vhTekst(){
     {k:'ggd_gezond', t:'Gezond in het Groene Hart', groot:f('ggd_gezond',reg('ggd_gezond')), p:`${f('ggd_gezond',reg('ggd_gezond'))} ervaart de eigen gezondheid als goed (Nederland ${f('ggd_gezond',nl('ggd_gezond'))}). Op de thermometer van brede welvaart scoort de regio op gezondheid ‘${bwTrede(BW.dimensies.find(d=>d.k==='gezondheid').per_gebied.regio.score)}’.`},
   ];
 }
+const ZH_WMS_BODEM = 'https://geodata.zuid-holland.nl/geoserver/bodem/wms';
+/* ---------- Verhalen (30-11-2026, nieuwe huisstijl): zes kaartverhalen over opgaven van de regio ----------
+   Elk verhaal: hoofdstukken met tekst en een kaart die meeverandert (een thema per buurt, of een kaartlaag).
+   Getallen uit de data rekenen mee; feiten van buiten staan met hun bron onder het hoofdstuk. */
+const VH_BRON = {
+  wurVeen:['WUR: bodemdaling in veenweidegebieden, metingen 1968–2024','https://edepot.wur.nl/687528'],
+  goudaKader:['Gemeente Gouda: Kaderplan Bodemdaling Binnenstad (2024)','https://lokaleregelgeving.overheid.nl/CVDR723637/1'],
+  goudaStevig:['Gouda Stevige Stad (2019)','https://www.kcaf.nl/wp-content/uploads/2019/06/Folder-Gouda-Stevige-Stad.pdf'],
+  regiodeal:['Provincie Zuid-Holland: regiodeal bodemdaling Groene Hart','https://www.zuid-holland.nl/publish/pages/21132/persbericht_bij_aanvraag_regiodeal_bodemdaling_-_1e_concept_docx.pdf'],
+  goudaNet:['Gemeente Gouda: impactanalyse netcongestie (april 2025)','https://gouda.bestuurlijkeinformatie.nl/Document/View/38501c1c-b721-4523-a56a-b5b7bcd02279'],
+  zuidplasStation:['Solar Magazine: hoogspanningsstation Zuidplaspolder geopend (mei 2026)','https://solarmagazine.nl/nieuws-zonne-energie/i43869/nieuw-hoogspanningsstation-zuidplaspolder-na-8-jaar-geopend-maar-congestie-blijft'],
+  pzhNet:['Provincie Zuid-Holland: stand van zaken netcongestie','https://www.zuid-holland.nl/publish/besluitenattachments/behandelvoorstel-motie-1813-netcongestie-en-stand-van-zaken-handelingskader-moti/bijlage-stand-van-zaken-en-knelpunten-netcongestie.pdf'],
+  acmFlex:['ACM: afspraken over flexibele contracten en congestiemanagement','https://www.acm.nl/nl/publicaties/acm-en-netbeheerders-maken-bindende-afspraken-over-aanbieden-flexibele-contracten-inzet-congestiemanagement-en-beter-netinzicht'],
+  westergouwe:['Klimaatadaptatie Nederland: klimaatadaptieve wijk Westergouwe','https://klimaatadaptatienederland.nl/@295928/klimaatadaptieve-wijk-westergouwe'],
+  middengebied:['Provincie Zuid-Holland: bestuurlijke overeenkomst Middengebied Zuidplaspolder','https://www.zuid-holland.nl/politiek-bestuur/gedeputeerde-staten/besluiten/besluit/bestuurlijke-overeenkomst-ontwikkeling-middengebied-zuidplaspolder'],
+  goudaWarmte:['Gemeente Gouda: Transitievisie Warmte (2021)','https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2021-75095/1/bijlage/exb-2021-75095.pdf'],
+  waddWarmte:['Gemeente Waddinxveen: Transitievisie Warmte (2021)','https://zoek.officielebekendmakingen.nl/gmb-2021-365421.pdf'],
+};
+const vhT = k => THEMES.find(t=>t.key===k);
+const vhReg = k => vhT(k) ? gebiedWaarde('regio', vhT(k), false) : null;
+const vhNL = k => DATA.ref && DATA.ref.nl ? DATA.ref.nl[k] : null;
+const vhF = (k,v) => v==null ? '–' : vhT(k).fmt(v);
+const vhTop = (k,r=1,min=500) => buurten.features.filter(f=>cleanK(f.properties,k)!=null && (clean(f.properties.aantal_inwoners)||0)>=min).sort((a,b)=>r*(cleanK(b.properties,k)-cleanK(a.properties,k)))[0];
+const vhGm = (k,g) => vhT(k) ? gebiedWaarde(g, vhT(k), false) : null;
+// kaartlagen voor in het verhaal (eigen kaart, los van de hoofdkaart)
+const vhWms = (url, laag, legKey, titel, op=.75) => () => ({laag:L.tileLayer.wms(url,{layers:laag, format:'image/png', transparent:true, opacity:op, crossOrigin:'anonymous'}), leg:legHtml(legKey), titel});
+const vhBod = k => DATA.bodem.lagen.find(l=>l.k===k);
+function vhNetLaag(){
+  return {titel:'Ruimte op het stroomnet voor verbruik', laag:L.geoJSON(DATA.net,{style:f=>{ const v=f.properties.af; return {color:'#fff',weight:1,fillColor:v==null?NODATA:NET_C[v],fillOpacity:.72}; }}),
+    leg:[0,1,2,3].map(v=>`<div class="kl-r"><i style="background:${NET_C[v]}"></i>${NET_L[v]}</div>`).join('')};
+}
+function vhNetPlanLaag(){
+  const NB={Stedin:'#7a3fb5', Liander:'#e0607e', TenneT:'#b8327f'}, P=(DATA.prov||{}).netplan||{punten:[],lijnen:{type:'FeatureCollection',features:[]}};
+  const g=L.layerGroup([L.geoJSON(DATA.net,{style:{color:'#fff',weight:.6,fillColor:'#e9e3e7',fillOpacity:.5}}),
+    L.geoJSON(P.lijnen,{style:f=>({color:NB[f.properties.nb],weight:3.5,dashArray:'8 5'})}),
+    ...P.punten.map(([x,y,nb,n,w,j])=>L.marker([y,x],{icon:L.divIcon({className:'np-ster', html:`<span style="background:${NB[nb]}">⚡</span>`, iconSize:[22,22]})}).bindTooltip(`${nb}: ${esc(n||w)}${j?' ('+j+')':''}`,{permanent:false}))]);
+  return {titel:'Geplande uitbreiding van het stroomnet', laag:g, leg:Object.entries(NB).map(([n,c])=>`<div class="kl-r"><i style="background:${c};border-radius:50%;width:12px"></i>${n}</div>`).join('')+'<div class="kl-r"><i style="background:repeating-linear-gradient(90deg,#555 0 5px,transparent 5px 8px);height:3px"></i>geplande kabel</div>'};
+}
+function vhPunten(titel, punten, kleur, r, legTekst){
+  return ()=>({titel, laag:L.layerGroup(punten.map(([x,y])=>L.circleMarker([y,x],{radius:r,color:'#fff',weight:.8,fillColor:kleur,fillOpacity:.9}))), leg:`<div class="kl-r"><i style="background:${kleur};border-radius:50%;width:10px;height:10px"></i>${legTekst}</div>`});
+}
+function vhVlakken(titel, geo, kleur, legTekst, op=.55){
+  return ()=>({titel, laag:L.geoJSON(geo,{style:{color:kleur,weight:1.5,fillColor:kleur,fillOpacity:op}}), leg:`<div class="kl-r"><i style="background:${kleur};opacity:${op+.2}"></i>${legTekst}</div>`});
+}
+function vhBus(){
+  const fq=p=>{ const m=(p.spits||'').match(/(\d+)\s*x/g); return m?Math.max(...m.map(x=>parseInt(x))):1; };
+  return {titel:'Buslijnen: hoe vaker, hoe dikker', laag:L.geoJSON(DATA.buslines,{style:f=>({color:'#c9952b',weight:1.5+fq(f.properties)*1.6,opacity:.85})}).bindTooltip(l=>`Lijn ${l.feature.properties.ref}: ${esc(l.feature.properties.route)}${l.feature.properties.spits?' · spits '+l.feature.properties.spits:''}`,{sticky:true}),
+    leg:'<div class="kl-r"><i style="background:#c9952b;height:3px"></i>1× per uur</div><div class="kl-r"><i style="background:#c9952b;height:7px"></i>4× per uur of vaker</div>'};
+}
+
+const VERHALEN = [
+ {id:'bodemdaling', titel:'Zakkend land', kicker:'Bodem en water', kleur:'#8a5a2b', ic:'⇣',
+  kort:'Het Groene Hart zakt, millimeter voor millimeter. Wat betekent dat voor boeren, huizen en het water?',
+  intro:'Een groot deel van Midden-Holland ligt op veen. Zodra dat veen droog komt te liggen, verteert het en zakt de bodem. Een langzaam proces, maar het raakt bijna alles: het water, de landbouw, wegen en huizen.',
+  hfst:()=>[
+   {t:'Een regio op veen', groot:'veenweide', kaart:()=>{ const b=vhBod('veenweide'); return {titel:b.naam, laag:L.tileLayer.wms(b.wms,{layers:b.laag,format:'image/png',transparent:true,opacity:.7}), leg:legHtml(b.laag)}; },
+    p:'Het veenweidegebied van de provincie beslaat het grootste deel van de Krimpenerwaard, Bodegraven-Reeuwijk en het buitengebied van Gouda. Het groene weidelandschap met sloten is hier ontstaan omdat het veen werd ontwaterd voor de landbouw.', link:'#stijl=nieuw&lagen=bodem&bodemkaart=veenweide'},
+   {t:'Veen dat verdwijnt', groot:'± 7 mm per jaar', kaart:()=>{ const b=vhBod('veenoxidatie'); return {titel:b.naam, laag:L.tileLayer.wms(b.wms,{layers:b.laag,format:'image/png',transparent:true,opacity:.7}), leg:legHtml(b.laag)}; },
+    p:'Komt veen boven het grondwater, dan komt er zuurstof bij en verteert het: veenoxidatie. Daarbij komt ook CO₂ vrij. Langjarige metingen op 29 plekken in het veenweidegebied geven een daling van gemiddeld zo’n 7 millimeter per jaar, met uitschieters van 2 tot ruim 17 millimeter.', bron:[VH_BRON.wurVeen], link:'#stijl=nieuw&lagen=bodem&bodemkaart=veenoxidatie'},
+   {t:'Gemeten vanuit de ruimte', groot:'2019–2023', kaart:vhWms(ZH_WMS_BODEM, 'BB_BODEMBEWEGING_ONDIEP', 'BB_BODEMBEWEGING_ONDIEP', 'Ondiepe bodembeweging (satelliet)', .9),
+    p:'Satellieten meten elke paar dagen de hoogte van gebouwen en weilanden. Rood en oranje is daling, groen is vrijwel stabiel. Zoom op de kaart in op je eigen dorp of wijk om te zien hoe snel het daar gaat.', link:'#stijl=nieuw&lagen=bodembeweging&bodembewegingkaart=ondiep'},
+   {t:'Tot 2050: tientallen centimeters', groot:'2020 → 2050', kaart:vhWms(DATA.klimaat.wms, 'bodemdaling_2020_2050hoog', 'bodemdaling_2020_2050hoog', 'Verwachte bodemdaling 2020–2050'),
+    p:'De Klimaateffectatlas rekent uit hoeveel de bodem tot 2050 nog daalt als we doorgaan zoals nu, bij een warm en droog klimaatscenario. In het veenweidegebied kan dat oplopen tot tientallen centimeters; de kaart laat zien waar.', link:'#stijl=nieuw&lagen=klimaat&klimaatkaart=bodemdaling'},
+   {t:'Huizen op houten palen', groot:'3 mm per jaar', kaart:vhWms(DATA.klimaat.wms, 'risicopaalrot_huidig', 'risicopaalrot_huidig', 'Risico op paalrot (nu)'),
+    p:'Ook de stad zakt. De Goudse binnenstad daalt volgens de gemeente gemiddeld zo’n 3 millimeter per jaar. Veel oude panden staan op houten palen of hebben geen diepe fundering; zakt het grondwater, dan kunnen die palen gaan rotten. Het Kaderplan Bodemdaling Binnenstad (2024) beschrijft hoe Gouda daarmee omgaat.', bron:[VH_BRON.goudaKader, VH_BRON.goudaStevig], link:'#stijl=nieuw&lagen=fundering&funderingkaart=paalrot'},
+   {t:'Wat eraan gedaan wordt', groot:'regiodeal', kaart:()=>{ const b=vhBod('veenweide'); return {titel:b.naam, laag:L.tileLayer.wms(b.wms,{layers:b.laag,format:'image/png',transparent:true,opacity:.45}), leg:legHtml(b.laag)}; },
+    p:'Provincies, waterschappen en gemeenten in het Groene Hart, met de boeren, werken samen in een regiodeal bodemdaling. Het gaat om maatregelen als hogere waterpeilen waar dat kan, proeven met onderwaterdrainage en andere vormen van landbouw. Daling helemaal stoppen kan niet, wel afremmen.', bron:[VH_BRON.regiodeal]},
+  ]},
+ {id:'netcongestie', titel:'Vol stroomnet', kicker:'Energie', kleur:'#c7323c', ic:'⚡',
+  kort:'Bedrijven en nieuwe wijken wachten op stroom. Waarom zit het net vol, en wat wordt eraan gedaan?',
+  intro:'Meer warmtepompen, laadpalen, elektrische bussen en zonnepanelen: we gebruiken en leveren steeds meer stroom. Het stroomnet groeit niet zo snel mee. Dat heet netcongestie, en Midden-Holland zit er middenin.',
+  hfst:()=>{ const F=DATA.net.features.filter(f=>f.properties.af!=null), w=F.filter(f=>f.properties.af===3).length, P=((DATA.prov||{}).netplan||{punten:[]}).punten;
+   return [
+   {t:'Het net zit vol', groot:`${w} van ${F.length}`, kaart:vhNetLaag,
+    p:`Van de ${F.length} voedingsgebieden van het stroomnet in en rond de regio hebben er ${w} geen ruimte meer voor nieuwe grote verbruikers: wie zich nu meldt, komt in een wachtrij. Rood betekent wachtrij, oranje dat de netbeheerder nog naar een oplossing zoekt.`, link:'#stijl=nieuw&lagen=net'},
+   {t:'Gevolgen voor Gouda', groot:'2024', kaart:vhNetLaag,
+    p:'In 2024 kondigden Stedin en TenneT congestie aan op het verbruik. Daardoor konden in heel Gouda geen nieuwe grootverbruikaansluitingen meer worden gemaakt, en bestaande aansluitingen niet worden uitgebreid. Dat raakt bedrijven, scholen en nieuwbouw.', bron:[VH_BRON.goudaNet]},
+   {t:'Nieuw station in de Zuidplaspolder', groot:'mei 2026', kaart:vhNetPlanLaag,
+    p:'Eind mei 2026 openden TenneT, Liander en Stedin samen het hoogspanningsstation Zuidplaspolder bij Zevenhuizen, na ruim acht jaar voorbereiding. Het vergroot de capaciteit voor Zuidplas, Waddinxveen, Lansingerland, Gouda en Zoetermeer flink. Maar de congestie is daarmee niet opgelost.', bron:[VH_BRON.zuidplasStation], link:'#stijl=nieuw&lagen=netuitbreiding,net'},
+   {t:'Wat er nog komt', groot:`${P.length} projecten`, kaart:vhNetPlanLaag,
+    p:`In de investeringsplannen van de netbeheerders staan voor de regio ${P.length} nieuwe of uitgebreide stations, zoals een nieuw station in Reeuwijk (verwacht 2029–2030). Voor het hoogspanningsnet in noordelijk Zuid-Holland rekent TenneT op uitbreidingen tot na 2035.`, bron:[VH_BRON.pzhNet], link:'#stijl=nieuw&lagen=netuitbreiding'},
+   {t:'Slimmer gebruiken in de tussentijd', groot:'flexibel', kaart:vhNetLaag,
+    p:'Tot het net groter is, moet de ruimte slimmer worden verdeeld. Bedrijven kunnen een flexibel contract nemen: minder stroom op drukke momenten, in ruil voor korting of sneller een aansluiting. Ook batterijen en energiehubs op bedrijventerreinen helpen. De ACM en de netbeheerders hebben afgesproken dit fors uit te breiden.', bron:[VH_BRON.acmFlex]},
+  ]; }},
+ {id:'wonen', titel:'Bouwen voor morgen', kicker:'Ruimte en wonen', kleur:'#8f7fd0', ic:'⌂',
+  kort:'De regio groeit. Waar komen de nieuwe woningen, en voor wie?',
+  intro:'Midden-Holland is gewild: tussen Rotterdam, Den Haag en Utrecht, met groen om de hoek. De vraag naar woningen is groot en de regio bouwt. Een verhaal over groei, prijzen en de grote bouwlocaties.',
+  hfst:()=>{ const zp=PROG.gm.GM1892, zpg=zp?(zp.p[2040]/zp.p[2024]-1)*100:null, rg=PROG.regio||null, B=(NW.bouw||{punten:[]}).punten, bg=B.filter(p=>p[2]===0).length, bv=B.filter(p=>p[2]===1).length, tg=vhTop('tr_aantal_inwoners');
+   return [
+   {t:'Een groeiregio', groot:zpg==null?'':teken(zpg,nl1v)+'%', k:'tr_aantal_inwoners',
+    p:`Tussen ${TJ} en ${KJ} groeide het aantal inwoners het snelst in ${nameOf(tg)} (${vhF('tr_aantal_inwoners',cleanK(tg.properties,'tr_aantal_inwoners'))}). Volgens de prognose van CBS en PBL krijgt Zuidplas tot 2040 ${teken(zpg,nl1v)}% meer inwoners, de snelste groei van de vijf gemeenten.`, link:'#stijl=nieuw&thema=tr_aantal_inwoners&lagen=fill'},
+   {t:'Wonen is duur', groot:vhF('gemiddelde_woningwaarde',vhReg('gemiddelde_woningwaarde')), k:'gemiddelde_woningwaarde',
+    p:`De gemiddelde WOZ-waarde in de regio is ${vhF('gemiddelde_woningwaarde',vhReg('gemiddelde_woningwaarde'))}, tegen ${vhF('gemiddelde_woningwaarde',vhNL('gemiddelde_woningwaarde'))} in Nederland. Het duurst wonen is ${nameOf(vhTop('gemiddelde_woningwaarde'))}. Voor starters en mensen met een middeninkomen is de stap naar een koopwoning groot.`, link:'#stijl=nieuw&thema=gemiddelde_woningwaarde&lagen=fill'},
+   {t:'Nu in aanbouw', groot:nl0.format(bg+bv)+' panden', kaart:vhPunten('Bouw gestart of vergunning verleend (BAG)', B, '#e8743b', 3.2, 'nieuwbouw in uitvoering'),
+    p:`Op dit moment is in de regio bij ${nl0.format(bg)} panden de bouw gestart en hebben er ${nl0.format(bv)} een bouwvergunning (Basisregistratie Adressen en Gebouwen). Op de kaart zie je waar het gebeurt: vooral in de nieuwe wijken rond Gouda, Waddinxveen en in de Zuidplaspolder.`, link:'#stijl=nieuw&lagen=nieuwbouw'},
+   {t:'Westergouwe', groot:'4.000 woningen', g:'GM0513', kaart:vhPunten('Bouw gestart of vergunning verleend (BAG)', B, '#e8743b', 3.2, 'nieuwbouw in uitvoering'),
+    p:'Ten zuidwesten van Gouda groeit Westergouwe: een nieuwe wijk met zo’n 4.000 woningen, in fasen tot ongeveer 2034. De wijk ligt in een diepe polder en is klimaatbestendig ontworpen, met veel water en opgehoogde straten.', bron:[VH_BRON.westergouwe]},
+   {t:'Het Middengebied van de Zuidplaspolder', groot:'8.000 woningen', g:'GM1892', kaart:()=>{ const W=(DATA.prov||{}).woonbeleid; return W ? {titel:'Woonbeleid: locaties en afspraken (provincie)', laag:L.geoJSON(W,{style:f=>({color:'#8f7fd0',weight:2,fillColor:'#8f7fd0',fillOpacity:f.properties.s==='Woningbouwlocatie'?.45:.15})}), leg:'<div class="kl-r"><i style="background:#8f7fd0;opacity:.6"></i>woningbouwlocatie</div>'} : {titel:'', laag:L.layerGroup(), leg:''}; },
+    p:'Tussen Zevenhuizen, Moordrecht en Nieuwerkerk is in 2021 afgesproken 8.000 woningen te bouwen, waarvan 4.200 tot en met 2030. Zuidplas noemt het in zijn omgevingsvisie een nieuw ‘vijfde dorp’. Juist hier ligt de bodem het diepst van Nederland, en speelt ook het volle stroomnet.', bron:[VH_BRON.middengebied], link:'#stijl=nieuw&lagen=woonbeleid'},
+  ]; }},
+ {id:'ouder', titel:'Ouder worden in de regio', kicker:'Mens en zorg', kleur:'#e0607e', ic:'♥',
+  kort:'Steeds meer inwoners zijn 65-plus. Waar woont die groep, en wat vraagt dat van zorg en wonen?',
+  intro:'De bevolking vergrijst, ook hier. Dat is goed nieuws (we worden ouder, en langer gezond) maar het vraagt wel iets: passende woningen, zorg dichtbij en buren die naar elkaar omkijken.',
+  hfst:()=>{ const k65='percentage_personen_65_jaar_en_ouder', t65=vhTop(k65);
+   return [
+   {t:'Eén op de vijf', groot:vhF(k65,vhReg(k65)), k:k65,
+    p:`${vhF(k65,vhReg(k65))} van de inwoners is 65 of ouder (Nederland ${vhF(k65,vhNL(k65))}). Het hoogst is het in ${nameOf(t65)}: ${vhF(k65,cleanK(t65.properties,k65))}. In nieuwbouwwijken wonen juist veel jonge gezinnen.`, link:'#stijl=nieuw&thema='+k65+'&lagen=fill'},
+   {t:'Snel ouder geworden', groot:'', k:'tr_percentage_personen_65_jaar_en_ouder',
+    p:`De kaart laat zien hoe het aandeel 65-plussers tussen ${TJ} en ${KJ} veranderde. In veel buurten nam het toe: de babyboomers worden ouder in de buurt waar ze altijd woonden.`, link:'#stijl=nieuw&thema=tr_percentage_personen_65_jaar_en_ouder&lagen=fill'},
+   {t:'Kwetsbaar', groot:vhF('ggd_broos65',vhReg('ggd_broos65')), k:'ggd_broos65',
+    p:`${vhF('ggd_broos65',vhReg('ggd_broos65'))} van de 65-plussers heeft een broze gezondheid: kwetsbaar op lichamelijk, psychisch of sociaal vlak (GGD-schatting). Zij hebben het meest aan zorg en ondersteuning dichtbij huis.`, link:'#stijl=nieuw&thema=ggd_broos65&lagen=fill'},
+   {t:'Dementie', groot:vhF('wzw_dem',vhReg('wzw_dem')), k:'wzw_dem',
+    p:`Volgens de Woonzorgwijzer heeft naar schatting ${vhF('wzw_dem',vhReg('wzw_dem'))} van de inwoners dementie. Dat cijfer volgt de vergrijzing: waar veel ouderen wonen, is de vraag naar geschikte woningen en dagbesteding het grootst.`, link:'#stijl=nieuw&thema=wzw_dem&lagen=fill'},
+   {t:'Samen minder alleen', groot:vhF('ggd_eenzaam',vhReg('ggd_eenzaam')), k:'ggd_eenzaam',
+    p:`${vhF('ggd_eenzaam',vhReg('ggd_eenzaam'))} van de volwassenen voelt zich eenzaam (Nederland ${vhF('ggd_eenzaam',vhNL('ggd_eenzaam'))}). ${vhF('ggd_mantelzorg',vhReg('ggd_mantelzorg'))} geeft mantelzorg en ${vhF('ggd_vrijwilliger',vhReg('ggd_vrijwilliger'))} doet vrijwilligerswerk: die betrokkenheid is een kracht van de regio.`, link:'#stijl=nieuw&thema=ggd_eenzaam&lagen=fill'},
+  ]; }},
+ {id:'bereikbaar', titel:'Hoe kom je er?', kicker:'Bereikbaarheid', kleur:'#f2893a', ic:'➜',
+  kort:'Met de trein ben je snel in de stad, maar in de dorpen ben je op de auto aangewezen. Een verhaal over afstanden.',
+  intro:'Gouda ligt op een kruispunt van spoorlijnen en snelwegen. Maar wie in een dorp in de Krimpenerwaard woont, ervaart de regio heel anders. Hoe bereikbaar zijn banen en steden voor wie geen auto heeft?',
+  hfst:()=>{ const og=vhReg('rt_ov_gouda'), or_=vhReg('rt_ov_rdam'), ou=vhReg('rt_ov_utr'), bo=vhReg('bereik_ov'), ba=vhReg('bereik_auto'), bf=vhReg('bereik_fiets'), slecht=vhTop('rt_ov_gouda',1,200);
+   return [
+   {t:'Naar station Gouda', groot:vhF('rt_ov_gouda',og), k:'rt_ov_gouda',
+    p:`Wie om 9 uur op station Gouda wil zijn, is gemiddeld ${vhF('rt_ov_gouda',og)} onderweg met bus of trein, lopen naar de halte meegerekend. Vanuit ${nameOf(slecht)} duurt het het langst: ${vhF('rt_ov_gouda',cleanK(slecht.properties,'rt_ov_gouda'))}.`, link:'#stijl=nieuw&thema=rt_ov_gouda&lagen=fill'},
+   {t:'De grote steden', groot:`${vhF('rt_ov_rdam',or_)} · ${vhF('rt_ov_utr',ou)}`, k:'rt_ov_rdam',
+    p:`Naar Rotterdam Centraal kost het gemiddeld ${vhF('rt_ov_rdam',or_)}, naar Utrecht Centraal ${vhF('rt_ov_utr',ou)}. Langs het spoor in Gouda, Waddinxveen en Nieuwerkerk is dat veel korter dan in de Krimpenerwaard.`, link:'#stijl=nieuw&thema=rt_ov_rdam&lagen=fill'},
+   {t:'De bus als ruggengraat', groot:`${DATA.buslines.features.length} lijnen`, kaart:vhBus,
+    p:`${DATA.buslines.features.length} buslijnen stoppen in de regio. Rond Gouda rijden veel lijnen meerdere keren per uur; in het buitengebied rijdt de bus vaak één keer per uur, of alleen in de spits. Dat maakt een groot verschil voor wie niet kan of wil autorijden.`, link:'#stijl=nieuw&lagen=bus'},
+   {t:'Banen binnen bereik', groot:ba&&bo?Math.round(ba/bo)+'×':'', k:'bereik_ov',
+    p:`Binnen een halfuur bereik je met de auto gemiddeld ${nl0.format(Math.round(ba/1000)*1000)} banen, met de fiets ${nl0.format(Math.round(bf/100)*100)} en met het OV ${nl0.format(Math.round(bo/100)*100)} (Goudappel, 2023). Met de auto zijn dat er dus zo’n ${Math.round(ba/bo)} keer zoveel als met het OV.`, link:'#stijl=nieuw&thema=bereik_ov&lagen=fill'},
+   {t:'En dus de auto', groot:vhF('personenautos_per_huishouden',vhReg('personenautos_per_huishouden')), k:'personenautos_per_huishouden',
+    p:`Gemiddeld heeft een huishouden in de regio ${vhF('personenautos_per_huishouden',vhReg('personenautos_per_huishouden'))} auto’s (Nederland ${vhF('personenautos_per_huishouden',vhNL('personenautos_per_huishouden'))}). In de dorpen is dat meer dan in Gouda: waar het OV dun is, is de auto geen luxe.`, link:'#stijl=nieuw&thema=personenautos_per_huishouden&lagen=fill'},
+  ]; }},
+ {id:'aardgasvrij', titel:'Van het gas af', kicker:'Warmte', kleur:'#5aa9c9', ic:'♨',
+  kort:'Alle huizen moeten van het aardgas af. Wat is de goedkoopste route per buurt, en wie heeft het moeilijk?',
+  intro:'Bijna alle woningen in de regio worden nog met aardgas verwarmd. De gemeenten hebben in hun transitievisies warmte beschreven hoe dat verandert. Het Planbureau voor de Leefomgeving rekende per buurt uit wat de goedkoopste oplossing is.',
+  hfst:()=>{ const S=(NW.pbl||{}).strategie||{}, tel={}; for(const f of buurten.features){ const s=f.properties.pbl_strat; if(s) tel[s]=(tel[s]||0)+1; }
+   const hy=tel.s4||0, tot=Object.values(tel).reduce((a,b)=>a+b,0), wp=MR.warmte?MR.warmte.postcodes.features.length:0;
+   return [
+   {t:'Nog bijna overal gas', groot:vhF('percentage_aardgasvrije_woningen',vhReg('percentage_aardgasvrije_woningen'))+' aardgasvrij', k:'percentage_aardgasvrije_woningen',
+    p:`Pas ${vhF('percentage_aardgasvrije_woningen',vhReg('percentage_aardgasvrije_woningen'))} van de woningen in de regio is aardgasvrij (Nederland ${vhF('percentage_aardgasvrije_woningen',vhNL('percentage_aardgasvrije_woningen'))}), vooral in nieuwbouwwijken. Gouda wil in 2040 aardgasvrij zijn, Waddinxveen in 2050.`, bron:[VH_BRON.goudaWarmte, VH_BRON.waddWarmte], link:'#stijl=nieuw&thema=percentage_aardgasvrije_woningen&lagen=fill'},
+   {t:'De goedkoopste route', groot:tot?Math.round(hy/tot*100)+'% hybride':'', kaart:()=>{ const WC={s1:'#5aa9c9', s2:'#ef6f5a', s3:'#f6cf5a', s4:'#8f7fd0', Ref:'#c9c0c6'};
+      return {titel:'Goedkoopste warmteoplossing per buurt (PBL)', laag:L.geoJSON(DATA.buurten,{filter:f=>!!f.properties.pbl_strat, style:f=>({color:'#fff',weight:.7,fillColor:WC[f.properties.pbl_strat],fillOpacity:.8})}),
+        leg:['s1','s2','s3','s4'].filter(s=>tel[s]).map(s=>`<div class="kl-r"><i style="background:${WC[s]}"></i>${S[s].toLowerCase()} (${tel[s]})</div>`).join('')}; },
+    p:`Volgens de Startanalyse 2026 van het PBL is in ${hy} van de ${tot} buurten een hybride warmtepomp met klimaatneutraal gas voorlopig het goedkoopst. In een deel van de buurten is een warmtenet goedkoper, in andere een volledig elektrische warmtepomp.`, link:'#stijl=nieuw&lagen=warmte'},
+   {t:'Warmtenetten', groot:wp+' postcodes', kaart:()=>({titel:'Postcodes met een warmtenet', laag:MR.warmte?L.geoJSON(MR.warmte.postcodes,{style:{color:'#f2893a',weight:.6,fillColor:'#f2893a',fillOpacity:.6}}):L.layerGroup(), leg:'<div class="kl-r"><i style="background:#f2893a"></i>postcode met warmtenet</div>'}),
+    p:`In ${wp} postcodegebieden in en rond de regio ligt al een warmtenet. Gouda onderzoekt warmtenetten in onder meer Plaswijck en Kort Haarlem. In het westen van Zuidplas ligt een geplande leiding van het regionale warmtenet in het Oostland.`, bron:[VH_BRON.goudaWarmte], link:'#stijl=nieuw&lagen=warmtenet'},
+   {t:'Slecht geïsoleerd', groot:vhF('el_efg',vhReg('el_efg')), k:'el_efg',
+    p:`${vhF('el_efg',vhReg('el_efg'))} van de woningen met een energielabel heeft label E, F of G. Die huizen zijn duur om te verwarmen en moeten eerst beter geïsoleerd worden. Het hoogst is het in ${nameOf(vhTop('el_efg',1,200))}.`, link:'#stijl=nieuw&thema=el_efg&lagen=fill'},
+   {t:'Wie het moeilijk heeft', groot:vhF('ea_totaal',vhReg('ea_totaal')), k:'ea_totaal',
+    p:`In ${vhF('ea_totaal',vhReg('ea_totaal'))} van de woningen woont een huishouden dat moeite heeft met de energierekening (TNO-definitie van energiearmoede). Juist zij kunnen niet zelf investeren in isolatie of een warmtepomp. Daar ligt een opgave voor gemeenten en corporaties.`, link:'#stijl=nieuw&thema=ea_totaal&lagen=fill'},
+  ]; }},
+];
+let vhId='demo', vhExtra=null, vhLegCache={};
+function vhLegThema(key){
+  const t=THEMES.find(x=>x.key===key); if(!t) return '';
+  if(t.trend) return [[TR_POS[2],'sterke toename'],[TR_POS[0],'toename'],[TR_STAB,'vrijwel gelijk'],[TR_NEG[1],'afname'],[TR_NEG[0],'sterke afname']].map(([c,l])=>`<div class="kl-r"><i style="background:${c}"></i>${l}</div>`).join('');
+  const v=buurten.features.map(f=>cleanK(f.properties,key)).filter(x=>x!=null).sort((a,b)=>a-b); if(!v.length) return '';
+  const q=[.2,.4,.6,.8].map(p=>v[Math.floor(p*(v.length-1))]), gr=[v[0],...q,v[v.length-1]];
+  return [4,3,2,1,0].map(i=>`<div class="kl-r"><i style="background:${RAMP[i]}"></i>${t.fmt(gr[i])} – ${t.fmt(gr[i+1])}</div>`).join('')+`<div class="kl-r"><i style="background:${NODATA}"></i>geen gegevens</div>`;
+}
+const VH_DEMO = {id:'demo', titel:'Midden-Holland in vijf kaarten', kicker:'Demo · kaartverhaal', kleur:'#5b0065',
+  intro:'Scroll naar beneden. De kaart verandert met het verhaal mee. Zo kan de jaarlijkse rapportage voor de raad en inwoners eruitzien; de teksten schrijft de regio, de cijfers lopen automatisch mee.', hfst:()=>vhTekst()};
+const vhVind = id => id==='demo' ? VH_DEMO : VERHALEN.find(v=>v.id===id);
 function vhToon(i){
-  if(i===vhNu || !vhKaart) return; vhNu=i; const h=vhHoofdstukken[i], kl=vhKleuren(h.k), t=THEMES.find(x=>x.key===h.k);
-  vhLaag.setStyle(f=>({fillColor:kl(cleanK(f.properties,h.k)), fillOpacity:.88, color:'#fff', weight:.7}));
-  $('vhTitel').textContent=t.label+(t.trend?` (${TJ}–${KJ})`:'');
+  if(i===vhNu || !vhKaart) return; vhNu=i; const h=vhHoofdstukken[i];
+  if(vhExtra){ vhKaart.removeLayer(vhExtra); vhExtra=null; }
+  let titel='', leg='';
+  if(h.kaart){
+    const k=h.kaart(); vhExtra=k.laag; vhExtra.addTo(vhKaart); titel=k.titel; leg=k.leg;
+    vhLaag.setStyle({fillOpacity:0, color:'#5b0065', weight:.35, opacity:.5});
+  } else {
+    const kl=vhKleuren(h.k), t=THEMES.find(x=>x.key===h.k);
+    vhLaag.setStyle(f=>({fillColor:kl(cleanK(f.properties,h.k)), fillOpacity:.88, color:'#fff', weight:.7, opacity:1}));
+    titel=t.label+(t.trend?` (${TJ}–${KJ})`:''); leg=vhLegThema(h.k);
+  }
+  $('vhTitel').textContent=titel;
+  $('vhLeg').innerHTML=leg; $('vhLeg').hidden=!leg;
   document.querySelectorAll('#vhTekst .vh-hfst').forEach(s=>s.classList.toggle('actief', +s.dataset.i===i));
   document.querySelectorAll('#vhStip i').forEach((s,j)=>s.classList.toggle('aan', j===i));
   const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const g = h.g ? L.geoJSON({type:'FeatureCollection',features:gmFeats(h.g)}).getBounds() : REGIO_GRENS;
   vhKaart.flyToBounds(g,{padding:[24,24],animate:anim,duration:.8});
 }
-function openVerhaal(){
-  $('verhaal').hidden=false; vhHoofdstukken=vhTekst(); vhNu=-1;
-  $('vhTekst').innerHTML=`<div class="vh-intro"><span class="vh-demo">Demo · kaartverhaal ${KJ+1}</span><h2>Midden-Holland in vijf kaarten</h2><p>Scroll naar beneden. De kaart verandert met het verhaal mee. Zo kan de jaarlijkse rapportage voor de raad en inwoners eruitzien; de teksten schrijft de regio, de cijfers lopen automatisch mee.</p></div>`
-    + vhHoofdstukken.map((h,i)=>`<section class="vh-hfst" data-i="${i}"><span class="vh-nr">Hoofdstuk ${i+1}</span><h3>${esc(h.t)}</h3><div class="vh-groot">${esc(h.groot)}</div><p>${esc(h.p)}</p></section>`).join('')
-    + `<div class="vh-slot"><p>Einde van het verhaal.</p><button type="button" class="btn" id="vhTerug">Terug naar de thermometer</button></div>`;
+function openVerhaal(id='demo'){
+  const V=vhVind(id); if(!V) return; vhId=V.id;
+  $('verhaal').hidden=false; $('verhaal').style.setProperty('--vh-kleur', V.kleur||'#5b0065'); vhHoofdstukken=V.hfst(); vhNu=-1;
+  const bron=b=>b&&b.length?`<p class="vh-bron">Bron: ${b.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`:'';
+  const i=VERHALEN.findIndex(v=>v.id===V.id), volgende=i>=0?VERHALEN[(i+1)%VERHALEN.length]:null;
+  $('vhTekst').innerHTML=`<div class="vh-intro"><span class="vh-demo">${esc(V.kicker)}</span><h2>${esc(V.titel)}</h2><p>${esc(V.intro)}</p><p class="vh-scroll">Scroll naar beneden ↓</p></div>`
+    + vhHoofdstukken.map((h,j)=>`<section class="vh-hfst" data-i="${j}"><span class="vh-nr">Hoofdstuk ${j+1}</span><h3>${esc(h.t)}</h3>${h.groot?`<div class="vh-groot">${esc(h.groot)}</div>`:''}<p>${esc(h.p)}</p>${bron(h.bron)}${h.link&&nwAan?`<button type="button" class="vh-link" data-link="${h.link}">Bekijk op de kaart →</button>`:''}</section>`).join('')
+    + (V.id==='demo' ? `<div class="vh-slot"><p>Einde van het verhaal.</p><button type="button" class="btn" id="vhTerug">Terug naar de thermometer</button></div>`
+       : `<div class="vh-slot"><p>Einde van het verhaal. Getallen uit de kaart rekenen automatisch mee; feiten van buiten staan met hun bron bij het hoofdstuk.</p><div class="knoprij"><button type="button" class="btn" id="vhVolgende">Volgend verhaal: ${esc(volgende.titel)}</button><button type="button" class="btn licht" id="vhTerug">Alle verhalen</button></div></div>`);
   $('vhStip').innerHTML=vhHoofdstukken.map(()=>'<i></i>').join('');
   $('vhTerug').onclick=sluitVerhaal;
+  if($('vhVolgende')) $('vhVolgende').onclick=()=>openVerhaal(volgende.id);
+  $('vhTekst').querySelectorAll('[data-link]').forEach(b=>b.onclick=()=>{ const l=b.dataset.link; sluitVerhaal(); $('vhKies').hidden=true; nwPaneel(null); leesHash(l, true); schrijfHash(); });
   setTimeout(()=>{
     if(!vhKaart){ vhKaart=L.map('vhKaart',{zoomControl:false, attributionControl:false, preferCanvas:true, scrollWheelZoom:false, zoomSnap:.25});
       if(window.maplibregl && L.maplibreGL && DATA.regiostijl) L.maplibreGL({style:DATA.regiostijl, interactive:false, attributionControl:false}).addTo(vhKaart);
@@ -5742,13 +5948,24 @@ function openVerhaal(){
       L.geoJSON(gemeenten,{interactive:false, style:{fill:false,color:'#3b0042',weight:1.8,opacity:.85}}).addTo(vhKaart);
       vhKaart.fitBounds(REGIO_GRENS,{padding:[24,24]}); }
     else vhKaart.invalidateSize();
-    const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach(e=>vhToon(+e.target.dataset.i)),{root:$('vhTekst'), rootMargin:'-35% 0px -55% 0px'});
-    $('vhTekst').querySelectorAll('.vh-hfst').forEach(s=>io.observe(s)); vhToon(0); $('vhTekst').scrollTop=0;
+    if(window.vhIO) window.vhIO.disconnect();
+    window.vhIO=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach(e=>vhToon(+e.target.dataset.i)),{root:$('vhTekst'), rootMargin:'-35% 0px -55% 0px'});
+    $('vhTekst').querySelectorAll('.vh-hfst').forEach(s=>window.vhIO.observe(s)); vhToon(0); $('vhTekst').scrollTop=0; schrijfHash();
   }, 30);
 }
-function sluitVerhaal(){ $('verhaal').hidden=true; }
+function sluitVerhaal(){ $('verhaal').hidden=true; if(vhExtra && vhKaart){ vhKaart.removeLayer(vhExtra); vhExtra=null; } schrijfHash(); }
+// overzicht van de verhalen (knop 'Verhalen' in de balk van de nieuwe huisstijl)
+function openVerhalen(){
+  nwPaneel(null); $('gp').hidden=true;
+  $('vhKiesLijst').innerHTML=VERHALEN.map(v=>`<button type="button" class="vk-kaart" data-v="${v.id}" style="--vk:${v.kleur}"><span class="vk-ic" aria-hidden="true">${v.ic}</span><span class="vk-kicker">${esc(v.kicker)}</span><span class="vk-titel">${esc(v.titel)}</span><span class="vk-kort">${esc(v.kort)}</span><span class="vk-lees">Lees het verhaal →</span></button>`).join('');
+  $('vhKiesLijst').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>openVerhaal(b.dataset.v));
+  $('vhKies').hidden=false; schrijfHash();
+}
+function sluitVerhalen(){ $('vhKies').hidden=true; schrijfHash(); }
 $('vhSluit').onclick=sluitVerhaal;
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('verhaal').hidden){ e.stopImmediatePropagation(); sluitVerhaal(); } }, true);
+document.addEventListener('keydown', e=>{ if(e.key!=='Escape') return; if(!$('verhaal').hidden){ e.stopImmediatePropagation(); sluitVerhaal(); } else if(!$('vhKies').hidden){ e.stopImmediatePropagation(); sluitVerhalen(); } }, true);
+$('vhKiesSluit').onclick=sluitVerhalen;
+$('nwVerhalen').onclick=()=>{ if($('vhKies').hidden) openVerhalen(); else sluitVerhalen(); };
 
 /* ---------- Tabel in de nieuwe huisstijl: de databalk van de dataweergave (zonder lagen te verhuizen) ---------- */
 $('nwTabel').onclick=()=>{ nwPaneel(null); zetWeergave(!dataView); $('nwTabel').setAttribute('aria-pressed', dataView); };
@@ -5772,6 +5989,7 @@ function stateHash(){
   if(nwAan) q.set('stijl','nieuw');
   if(nwAan && !$('gp').hidden) q.set('gemeente', gpGm);
   if(!$('vgl').hidden) q.set('vergelijk', vglL+'~'+vglR);
+  if(nwAan && !$('verhaal').hidden && vhId!=='demo') q.set('verhaal', vhId); else if(nwAan && !$('vhKies').hidden) q.set('verhaal', 'alle');
   q.set('kaart', `${+map.getZoom().toFixed(2)}/${c.lat.toFixed(5)}/${c.lng.toFixed(5)}`);
   return '#'+q.toString().replace(/%2C/g,',').replace(/%2F/g,'/');
 }
@@ -5784,6 +6002,7 @@ function leesHash(h=location.hash, volledig=false){
   if(q.get('stijl')==='nieuw' && !volledig) zetStijl(true, true);
   if(q.get('weergave')==='data' && !volledig) zetWeergave(true, true);
   if(q.get('gemeente') && GM[q.get('gemeente')] && !volledig && nwAan) setTimeout(()=>openGp(q.get('gemeente')),0);
+  if(q.get('verhaal') && !volledig && nwAan){ const v=q.get('verhaal'); setTimeout(()=>{ openVerhalen(); if(v!=='alle') openVerhaal(v); },0); }
   if(q.get('vergelijk') && !volledig){ const [l,r]=q.get('vergelijk').split('~'); if(vglInfo(l)&&vglInfo(r)){ vglL=l; vglR=r; setTimeout(openVgl,0); } }
   if(q.get('programma') && PROGRAMMAS.some(x=>x.k===q.get('programma'))){ progKeuze=q.get('programma'); renderProg(); }
   if(q.get('achtergrond')) setBasemap(q.get('achtergrond'));
