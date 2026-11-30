@@ -511,6 +511,7 @@
   .nwn-t{font:600 13.5px/1.25 Barlow,sans-serif;color:var(--accent)} .nwn-d{grid-column:1;font-size:12px;color:var(--ink2)} .nwn-b{grid-column:1;font-size:11px;color:var(--muted)}
   .nwn-s{grid-column:2;grid-row:1/span 3;align-self:center;font:600 11.5px Barlow,sans-serif;color:var(--magenta);white-space:nowrap}
   .nwn-kaart[aria-pressed="true"] .nwn-s{color:var(--accent)}
+  .np-ster span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
   .fk-knoop{background:#fff;border:2px solid #2e7d4f;border-radius:50%;font:700 9.5px/16px Barlow,sans-serif;color:#2e7d4f;text-align:center}
   .gp-tab{width:100%;border-collapse:collapse;font-size:12.5px} .gp-tab th{text-align:right;font:600 11.5px Barlow,sans-serif;color:var(--muted);padding:3px 4px} .gp-tab th:first-child{text-align:left}
   .gp-tab td{padding:3px 4px;border-bottom:1px solid #f2ebf0;text-align:right;font-variant-numeric:tabular-nums} .gp-tab td:first-child{text-align:left}
@@ -831,7 +832,7 @@
       <div class="layer"><input type="checkbox" id="lyrSnap"><label for="lyrSnap"><span class="t">Regio in één oogopslag</span><span class="d">Overzichtskaart: gemeenten, kernen, water, wegen en spoor, zonder cijfers.</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrAhn"><label for="lyrAhn"><span class="t">Hoogte t.o.v. NAP</span><span class="d">Actueel Hoogtebestand Nederland (AHN), maaiveld. Klik op de kaart voor de hoogte op dat punt.</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrRail"><label for="lyrRail"><span class="t"><span class="sw2" style="background:#f2893a"></span>Treinverbindingen</span><span class="d">7 stations, 5 intercity- en 9 sprinterseries die in de regio stoppen, plus het Nachtnet. Dikte = aantal series op dat stuk spoor (OpenStreetMap).</span></label></div>
-      <div class="layer"><input type="checkbox" id="lyrOv"><label for="lyrOv"><span class="t"><span class="sw2" style="background:#efbd4f"></span>Buslijnen en haltes</span><span class="d">23 buslijnen van Qbuzz en U-OV die in de regio stoppen, en ruim 300 haltes. Klik op een lijn of halte om te zien welke lijnen er rijden (OpenStreetMap).</span></label></div>
+      <div class="layer"><input type="checkbox" id="lyrOv"><label for="lyrOv"><span class="t"><span class="sw2" style="background:#efbd4f"></span>Buslijnen en haltes</span><span class="d" id="ovD"></span></label></div>
       <div class="layer"><input type="checkbox" id="lyrRoads"><label for="lyrRoads"><span class="t"><span class="sw2" style="background:#9c7a93"></span>Hoofdwegennet</span><span class="d">Snelwegen (A12, A20), autowegen en provinciale en lokale hoofdwegen, met wegnummer en beheerder (OpenStreetMap). Dikte = wegtype.</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrVz"><label for="lyrVz"><span class="t">Voorzieningen</span><span class="d" id="vzD">Scholen, zorgpunten, sportaccommodaties en maatschappelijke voorzieningen (OpenStreetMap). Kies hieronder welke.</span></label></div>
       <div class="vzcats" id="vzcats">
@@ -915,7 +916,7 @@
         <li>Achtergrondkaart: Kadaster / PDOK · Luchtfoto: Beeldmateriaal Nederland / PDOK</li>
         <li>Natuurnetwerk Nederland: Provincie Zuid-Holland (publiek domein)</li>
         <li>Natura 2000: RVO, via PDOK</li>
-        <li>Wegen, trein- en buslijnen, haltes, voorzieningen: © OpenStreetMap-bijdragers (ODbL)</li>
+        <li>Wegen, treinlijnen, voorzieningen: © OpenStreetMap-bijdragers (ODbL)</li>
         <li>Netcongestie: capaciteitskaart elektriciteitsnet, Netbeheer Nederland (indicatief, momentopname)</li>
         <li>Rijksmonumenten en beschermde gezichten: Rijksdienst voor het Cultureel Erfgoed, via PDOK</li>
         <li>Bouwjaar van gebouwen: Basisregistratie Adressen en Gebouwen (BAG), Kadaster, via PDOK</li>
@@ -928,6 +929,7 @@
         <li>Dijken en waterkeringen: waterschappen (Waterschappen Keringen IMWA), via PDOK</li>
         <li>Nieuw (november 2026): fundering en droogtestress uit de Klimaateffectatlas; lucht, geluid en groen uit de Atlas Leefomgeving (RIVM); bestemmingsplannen uit ruimtelijkeplannen.nl (via PDOK); nieuwbouw in uitvoering uit de BAG (Kadaster, via PDOK); scholen van DUO; kinderopvang uit het Landelijk Register Kinderopvang; laadpalen uit OpenStreetMap; vertrekken per halte uit de dienstregeling van OVapi (GTFS); vierkanten van 100 meter van het CBS (via PDOK); aardgasvrij en energielabels uit de PBL Startanalyse aardgasvrije buurten 2026; banen per sector van het CBS</li>
         <li>Nieuw (eind november 2026): bodembeweging uit satellietmetingen (EGMS, via Provincie Zuid-Holland); bouwlocaties, warmtenetten, warmtebronnen, bodemenergie, fietsdrukte (NDW) en fietstelpunten van de Provincie Zuid-Holland; stroom- en gasverbruik per postcode van Stedin; fietsroutes en toerisme uit OpenStreetMap; OV-reistijd berekend uit de dienstregeling van OVapi; werkloosheid en toeristenbelasting van het CBS; Gezondheidsmonitor Jeugd 2023 van GGD’en en RIVM</li>
+        <li>Provincie Zuid-Holland (november 2026): buslijnen en haltes, bodemkwaliteit en spoedlocaties, investeringsplannen van Stedin, Liander en TenneT, verkeersdrukte (ook Rijkswaterstaat), reizigers per station (NS), kwaliteitskaart, woonbeleid, Monitor Leefomgeving 2026, winkelgebieden, monitor bedrijventerreinen, Woonzorgwijzer, energiearmoede (TNO), sociaal-economische status en kwetsbaarheid bij hitte (Gezond Zuid-Holland), bereikbaarheid (Goudappel)</li>
         <li>Regio in één oogopslag: ligging van kernen uit adressen van voorzieningen (OpenStreetMap) en CBS-buurten; Lek en Hollandse IJssel langs de CBS-gemeentegrenzen, Oude Rijn en Vlist langs de kades van de waterschappen; wegen en spoor uit OpenStreetMap</li>
         <li>Bedrijventerreinen: IBIS, Provincie Zuid-Holland</li>
         <li>Energie (hoogspanning, stations, wind, zon): © OpenStreetMap-bijdragers</li>
@@ -1244,6 +1246,30 @@ if(DATA.ovreis){ const i=THEMES.findIndex(t=>t.key==='rt_vo'), d=DATA.ovreis.dat
   const ovT=(key,naar)=>({g:'Voorzieningen en bereikbaarheid', key, nieuw:true, label:'OV-reistijd naar '+naar, fmt:minuten, agg:{type:'w',w:'aantal_inwoners'}, cmp:null, jaar:+d.slice(0,4),
     note:`Hoeveel minuten voor 9:00 je moet vertrekken om om 9:00 op ${naar} te zijn: lopen naar de halte (tot 1,2 km), bus, tram of trein en overstappen, op een gewone dinsdag (${dag}). Berekend uit de dienstregeling (OVapi, GTFS) vanaf een punt midden in de buurt. Wachttijd thuis telt niet mee. Regio en gemeenten: gemiddelde gewogen naar inwoners.`});
   THEMES.splice(i+1, 0, ovT('rt_ov_gouda','station Gouda'), ovT('rt_ov_rdam','Rotterdam Centraal'), ovT('rt_ov_utr','Utrecht Centraal')); }
+// Provincie Zuid-Holland (30-11-2026, scripts/provincie_lagen.py): Woonzorgwijzer, energiearmoede, SES, hitte, bereikbaarheid (Goudappel)
+if(DATA.prov && DATA.prov.buurt){ for(const f of DATA.buurten.features){ const x=DATA.prov.buurt[f.properties.buurtcode]; if(x) Object.assign(f.properties, x); }
+  const pz=(g,key,label,fmt,agg,jaar,note)=>({g, key, nieuw:true, label, fmt, agg, jaar, cmp:null, note});
+  const W={type:'w',w:'aantal_inwoners'}, wzw=(k,l,wat)=>pz('Zorg en wonen (Woonzorgwijzer)', k, l, pct1, W, 2022, `Geschat aandeel inwoners met ${wat} (Woonzorgwijzer, op basis van huisartsgegevens van Nivel en CBS-kenmerken van de buurt; via Provincie Zuid-Holland). Een modelschatting, geen telling. Regio en gemeenten gewogen naar inwoners.`);
+  const banen=v=>nl0.format(Math.round(v/100)*100)+' banen';
+  const EXTRA5 = {
+    soc_armoede_pct: [
+      pz('Sociaal','ea_totaal','Energiearmoede',pct1,{type:'w',w:'ea_won'},2023,'Aandeel woningen met een energiearm huishouden: een hoge energierekening ten opzichte van het inkomen, of een laag inkomen met hoge energiekosten of een slecht geïsoleerde woning (TNO-definities, via Provincie Zuid-Holland). Buurten met te weinig gegevens hebben geen cijfer.'),
+      pz('Sociaal','ea_lilek','Laag inkomen en slecht geïsoleerde woning',pct1,{type:'w',w:'ea_won'},2023,'Aandeel woningen met een huishouden met een laag inkomen (tot 130% van het sociaal minimum) in een woning met een ongunstig energielabel (TNO, via Provincie Zuid-Holland).'),
+      pz('Sociaal','ses_totaal','Sociaal-economische status (score)',v=>(v>0?'+':'')+v.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2}),W,2024,'Sociaal-economische status van de buurt: een score uit welvaart, opleidingsniveau en arbeidsverleden (CBS SES-WOA, via Gezond Zuid-Holland). 0 is het Nederlandse gemiddelde; positief is gunstiger.'),
+      pz('Sociaal','hitte_minimum','Huishoudens rond het sociaal minimum',pct1,W,2023,'Aandeel huishoudens met een inkomen rond het sociaal minimum; zij zijn kwetsbaarder bij hitte, bijvoorbeeld omdat ze minder kunnen verkoelen (Gezond Zuid-Holland, sociale kwetsbaarheid bij hitte).'),
+      pz('Sociaal','hitte_overgewicht','65-plussers met ernstig overgewicht',pct1,W,2023,'Aandeel 65-plussers met ernstig overgewicht, een risicogroep bij hitte (Gezond Zuid-Holland, sociale kwetsbaarheid bij hitte).')],
+    ggd_broos65: [
+      wzw('wzw_dem','Dementie (schatting)','dementie'), wzw('wzw_lvb','Licht verstandelijke beperking (schatting)','een licht verstandelijke beperking'),
+      wzw('wzw_som','Lichamelijke beperking (schatting)','een lichamelijke (somatische) beperking'), wzw('wzw_zin','Zintuiglijke beperking (schatting)','een zintuiglijke beperking (zien of horen)'),
+      wzw('wzw_psy1','Psychische problemen (schatting)','psychische problemen'), wzw('wzw_psy2','Ernstige psychische problemen (schatting)','ernstige psychische problemen')],
+    rt_ov_utr: [
+      pz('Voorzieningen en bereikbaarheid','bereik_ov','Banen bereikbaar binnen 30 min met het OV',banen,W,2023,'Aantal arbeidsplaatsen dat je vanuit de buurt binnen 30 minuten bereikt met het openbaar vervoer (inclusief lopen), ochtendspits 2023 (Goudappel, Bereikbaarheidsanalyses Provincie Zuid-Holland).'),
+      pz('Voorzieningen en bereikbaarheid','bereik_fiets','Banen bereikbaar binnen 30 min met de fiets',banen,W,2023,'Aantal arbeidsplaatsen dat je vanuit de buurt binnen 30 minuten fietsen bereikt (Goudappel, 2023).'),
+      pz('Voorzieningen en bereikbaarheid','bereik_auto','Banen bereikbaar binnen 30 min met de auto',banen,W,2023,'Aantal arbeidsplaatsen dat je vanuit de buurt binnen 30 minuten met de auto bereikt, met files in de ochtendspits (Goudappel, 2023).'),
+      pz('Voorzieningen en bereikbaarheid','bereik_ov_tr','Verandering banen per OV (2019–2023)',v=>(v>0?'+':'')+nl1.format(v)+'%',W,2023,'Hoeveel meer of minder banen je binnen 30 minuten met het OV bereikt in 2023 ten opzichte van 2019, in procenten (Goudappel). Een daling komt meestal door een minder frequente dienstregeling.')],
+  };
+  for(const [na, items] of Object.entries(EXTRA5)){ const i=THEMES.findIndex(t=>t.key===na); THEMES.splice(i<0?THEMES.length:i+1, 0, ...items); }
+}
 if(DATA.ref) for(const d of [DATA.gezondheid, DATA.politie, DATA.statline, DATA.bwextra]){ Object.assign(DATA.ref.zh, d.ref.zh); Object.assign(DATA.ref.nl, d.ref.nl); }
 
 // verandering voor een gemeente (code 'GM0513') of de hele regio (null): huidig jaar uit de buurten, basisjaar uit trend.json
@@ -1586,15 +1612,16 @@ function busPopup(latlng, onlyIfHits){
     if(near) hits.push(p); });
   if(onlyIfHits && !hits.length) return false;
   hits.sort((a,b)=>a.ref.length-b.ref.length || a.ref.localeCompare(b.ref));
-  L.popup({maxWidth:340}).setLatLng(latlng).setContent(`<div class="pop"><h3>${hits.length} ${hits.length===1?'buslijn':'buslijnen'} hier</h3><table>${hits.map(p=>`<tr><td><b>Lijn ${p.ref}</b> ${p.route}<br><span style="color:#857a89;font-size:11.5px">${p.op.replace(';',' / ')}${p.brand?' · '+p.brand:''} · stopt in ${p.gms}</span></td></tr>`).join('')}</table></div>`).openOn(map);
+  L.popup({maxWidth:340}).setLatLng(latlng).setContent(`<div class="pop"><h3>${hits.length} ${hits.length===1?'buslijn':'buslijnen'} hier</h3><table>${hits.map(p=>`<tr><td><b>Lijn ${p.ref}</b> ${p.route}<br><span style="color:#857a89;font-size:11.5px">${p.op.replace(';',' / ')}${p.brand?' · '+p.brand:''}${p.spits?' · spits '+p.spits:''}${p.dal?', dal '+p.dal:''} · stopt in ${p.gms}</span></td></tr>`).join('')}</table></div>`).openOn(map);
   return true;
 }
 const busStops = L.geoJSON(DATA.busstops, {pane:'ov', pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:3.5,color:BUS_RAND,weight:1.5,fillColor:BUS,fillOpacity:1}),
   onEachFeature:(f,l)=>{ const p=f.properties;
-    l.bindTooltip('Bushalte · lijn '+p.lijnen.join(', '),{className:'hover-tip'});
-    l.on('click',e=>{ e.originalEvent._buurt=true; L.popup().setLatLng(e.latlng).setContent(`<div class="pop"><h3>Bushalte</h3><div class="sub">${p.gm}</div><table><tr><td>Lijnen</td><td>${p.lijnen.join(', ')}</td></tr></table></div>`).openOn(map); }); }});
+    l.bindTooltip((p.naam||'Bushalte')+' · lijn '+p.lijnen.join(', '),{className:'hover-tip'});
+    l.on('click',e=>{ e.originalEvent._buurt=true; L.popup().setLatLng(e.latlng).setContent(`<div class="pop"><h3>${p.naam?'Halte '+p.naam:'Bushalte'}</h3><div class="sub">${p.gm}</div><table><tr><td>Lijnen</td><td>${p.lijnen.join(', ')}</td></tr></table></div>`).openOn(map); }); }});
 const busLayer = L.layerGroup([busLines, busStops]);
 $('lyrOv').addEventListener('change', e=>{ if(e.target.checked) busLayer.addTo(map); else map.removeLayer(busLayer); });
+{ const ops=[...new Set(DATA.buslines.features.flatMap(f=>(f.properties.op||'').split(/;\s*/)).filter(Boolean))]; $('ovD').textContent=`${DATA.buslines.features.length} buslijnen (${ops.join(', ')}) die in de regio stoppen, en ${nl0.format(DATA.busstops.features.length)} haltes. Klik op een lijn voor de route en hoe vaak hij rijdt (Provincie Zuid-Holland, OV-lijnen en -haltes${DATA.prov&&DATA.prov.ov?', stand '+DATA.prov.ov.stand.split('-').reverse().map(Number).join('-'):''}).`; }
 const NNN_COL = {'bestaande en nieuwe natuur':'#8cc49a','ecologische verbinding':'#b9dc93','prioritaire nieuwe natuur':'#5ea476','waternatuurgebied':'#7cc0bb','blijvend agrarisch gebied binnen Natura2000-gebied':'#cfd8a0'};
 const nnnType = p => (p.type||'').replace('NatuurNetwerk Nederland: ','');
 const nnnLayer = L.geoJSON(DATA.nnn, {pane:'nature', style:f=>({color:'#4e8a5c',weight:0.8,fillColor:NNN_COL[nnnType(f.properties)]||'#8cc49a',fillOpacity:.6}),
@@ -1950,6 +1977,85 @@ if(MR.toerisme){
       return m; },
     aan.map(i=>nwStip(TC[i])+T.soorten[i].toLowerCase()+'</div>').join(''), aan.map(i=>({c:TC[i], l:T.soorten[i]+' (OSM)'})));
 }
+// ---- Provincie Zuid-Holland (30-11-2026, scripts/provincie_lagen.py → DATA.prov) ----
+const PV = DATA.prov || {};
+if(PV.bodem){
+  const BK={'mogelijk niet geschikt voor functie':'#e39a8a','altijd onderzoek nodig om functiegeschiktheid te bepalen':'#f6d58a'}, bk=f=>BK[f]||'#cfe3c4';
+  const delen=[L.geoJSON(PV.bodem.diffuus,{pane:'nature', style:f=>({color:'#fff', weight:.5, fillColor:bk(f.properties.f), fillOpacity:.5}),
+      onEachFeature:(f,l)=>{ const p=f.properties; l.bindTooltip(p.f?p.f[0].toUpperCase()+p.f.slice(1):'Geen bijzonderheden',{sticky:true,className:'hover-tip'});
+        l.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, bk(p.f), 'Bodemkwaliteit (diffuus)', nEsc(p.z), [['Bodem',p.g?nEsc(p.g):null],['Geschikt voor gebruik',p.f?nEsc(p.f):'geen bijzonderheden']], 'Provincie Zuid-Holland, bodemkwaliteitskaart landelijk gebied'); }); }}),
+    ...PV.bodem.spoed.map(([x,y,n,r,san,af,od])=>{ const m=L.circleMarker([y,x],{pane:'ov',radius:7,color:'#fff',weight:2,fillColor:'#1d1d1b',fillOpacity:.95});
+      m.bindTooltip('Spoedlocatie: '+nEsc(n),{className:'hover-tip'});
+      m.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, '#1d1d1b', n, 'Spoedlocatie bodemverontreiniging', [['Risico voor',r||null],['Sanering gestart',san],['Afgehandeld',af],['Omgevingsdienst',od]], 'Provincie Zuid-Holland'); }); return m; })];
+  nieuwVlak('lyrBodKw', 'Bodemkwaliteit', `Diffuse bodemkwaliteit in het landelijk gebied (waar de grond zonder onderzoek mogelijk niet geschikt is voor elk gebruik, zoals wonen met tuin of landbouw, of waar altijd onderzoek nodig is) en ${PV.bodem.spoed.length} spoedlocaties met ernstige bodemverontreiniging (Provincie Zuid-Holland). Voor een precieze locatie blijft onderzoek bij de omgevingsdienst nodig.`, 'Provincie Zuid-Holland', BK['mogelijk niet geschikt voor functie'], delen, {},
+    nwVlakje(BK['mogelijk niet geschikt voor functie'],.6)+'mogelijk niet geschikt voor elke functie</div>'+nwVlakje(BK['altijd onderzoek nodig om functiegeschiktheid te bepalen'],.6)+'altijd onderzoek nodig</div>'+nwVlakje('#cfe3c4',.6)+'geen bijzonderheden</div>'+nwStip('#1d1d1b',6)+'spoedlocatie</div>',
+    [{c:'#e39a8a', l:'Bodem mogelijk niet geschikt voor functie'},{c:'#f6d58a', l:'Bodem: altijd onderzoek nodig'},{c:'#1d1d1b', l:'Spoedlocatie bodemverontreiniging'}]);
+}
+if(PV.netplan){
+  const NB={Stedin:'#7a3fb5', Liander:'#e0607e', TenneT:'#b8327f'};
+  nieuwVlak('lyrNetPlan', 'Uitbreiding van het stroomnet', `Geplande nieuwe en uitgebreide stations en kabels van Stedin, Liander en TenneT, uit hun investeringsplannen (via Provincie Zuid-Holland). Past naast de laag Netcongestie.`, 'Stedin, Liander, TenneT (investeringsplannen)', NB.Stedin,
+    [L.geoJSON(PV.netplan.lijnen,{pane:'ov', style:f=>({color:NB[f.properties.nb], weight:3.5, dashArray:'8 5'}), onEachFeature:(f,l)=>{ l.bindTooltip(`${f.properties.nb}: ${nEsc(f.properties.n)}${f.properties.j?' ('+f.properties.j+')':''}`,{sticky:true,className:'hover-tip'}); }}),
+     ...PV.netplan.punten.map(([x,y,nb,n,w,j])=>{ const m=L.marker([y,x],{pane:'ov', icon:L.divIcon({className:'np-ster', html:`<span style="background:${NB[nb]}">⚡</span>`, iconSize:[22,22]})});
+       m.bindTooltip(`${nb}: ${nEsc(n||w)}`,{className:'hover-tip'});
+       m.on('click',e=>{ nieuwPop(e.latlng, NB[nb], n||w, nb+' · investeringsplan', [['Wat',nEsc(w)],['Klaar (verwacht)',j||null]], 'Investeringsplannen netbeheerders, via Provincie Zuid-Holland'); }); return m; })], {},
+    Object.entries(NB).map(([n,c])=>`<div class="kl-r"><i style="background:${c};border-radius:50%;width:12px;height:12px"></i>${n}</div>`).join('')+nwLijntje('#555',3,1)+'geplande kabel</div>', Object.entries(NB).map(([n,c])=>({c, l:'Uitbreiding stroomnet: '+n})));
+}
+if(PV.verkeer){
+  const VK=[[5000,'#e6d6c9',2],[10000,'#d9a37a',3],[20000,'#c46a3a',4],[50000,'#8a3a1a',5.5],[1e9,'#4a1c0a',7]], vk=v=>VK.find(d=>v<d[0]), vl=['tot 5.000','5.000 – 10.000','10.000 – 20.000','20.000 – 50.000','meer dan 50.000'];
+  nieuwVlak('lyrVerkDruk', 'Drukte op de weg', `Motorvoertuigen per werkdag op provinciale wegen (telpunten van de provincie, nieuwste jaar) en rijkswegen (Rijkswaterstaat, 2024).`, 'Provincie Zuid-Holland en Rijkswaterstaat', '#c46a3a',
+    PV.verkeer, {pane:'ov', style:f=>({color:vk(f.properties.v)[1], weight:vk(f.properties.v)[2], opacity:.95}),
+      onEachFeature:(f,l)=>{ const p=f.properties; l.bindTooltip(`${nEsc(p.w)}: ${nl0.format(p.v)} voertuigen per werkdag (${p.j})`,{sticky:true,className:'hover-tip'});
+        l.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, vk(p.v)[1], p.w||'Weg', nEsc(p.n), [['Voertuigen per werkdag',nl0.format(p.v)],['Jaar',p.j],['Beheerder',p.b]], p.b==='provincie'?'Provincie Zuid-Holland, verkeerstellingen':'Rijkswaterstaat, via Provincie Zuid-Holland'); }); }},
+    VK.map((d,i)=>nwLijntje(d[1],Math.ceil(d[2]))+vl[i]+'</div>').join(''), VK.map((d,i)=>({c:d[1], l:'Voertuigen per werkdag: '+vl[i]})), 'ov');
+}
+if(PV.stations && PV.stations.length){
+  const laatst=s=>{ const j=Object.keys(s[4]).map(Number).sort(); return [j[j.length-1], s[4][j[j.length-1]]]; };
+  nieuwPunten('lyrReiz', 'Reizigers per station', `In- en uitstappers per gemiddelde werkdag op de ${PV.stations.length} treinstations in de regio (NS, via Provincie Zuid-Holland). Klik voor de ontwikkeling sinds 2013.`, 'NS, via Provincie Zuid-Holland', RAIL_C, PV.stations,
+    s=>{ const [x,y,naam,type,reeks]=s, [j,v]=laatst(s); const m=L.circleMarker([y,x],{pane:'ov',radius:Math.max(6,Math.min(26,Math.sqrt(v)/5)),color:'#7a4b00',weight:1.5,fillColor:RAIL_C,fillOpacity:.75});
+      m.bindTooltip(`${nEsc(naam)}: ${nl0.format(v)} reizigers per werkdag (${j})`,{className:'hover-tip'});
+      m.on('click',e=>{ e.originalEvent._buurt=true; const js=Object.keys(reeks).map(Number).sort(), mx=Math.max(...js.map(k=>reeks[k]));
+        const svg=`<svg viewBox="0 0 220 60" width="220" height="60">${js.map((k,i)=>`<rect x="${i*(220/js.length)+1}" y="${56-reeks[k]/mx*50}" width="${220/js.length-2}" height="${reeks[k]/mx*50}" fill="${k===2020||k===2021?'#f6c79a':RAIL_C}"><title>${k}: ${nl0.format(reeks[k])}</title></rect>`).join('')}</svg><div class="sub">${js[0]} – ${js[js.length-1]}</div>`;
+        L.popup({maxWidth:260}).setLatLng(e.latlng).setContent(`<div class="pop"><h3 style="color:${RAIL_C}">Station ${nEsc(naam)}</h3><div class="sub">${nl0.format(v)} in- en uitstappers per werkdag (${j})</div>${svg}<div class="sub" style="margin-top:6px">Bron: NS, via Provincie Zuid-Holland</div></div>`).openOn(map); });
+      return m; },
+    nwStip(RAIL_C,8)+'station (grootte = reizigers)</div>', [{c:RAIL_C, l:'Reizigers per station (NS)'}]);
+}
+if(PV.kwaliteit){
+  const KL={'Veenweidelandschap':'#cfe3b4','Plassenlandschap':'#b9dcea','Droogmakerij (veen)':'#e6e2b0','Droogmakerij (klei)':'#efe0c0','Sierteelt op veen':'#d8c7e6','Steden':'#e8d0d6','Glaslandschap':'#d7dde2','Buitendijks (natuur)landschap':'#bfe0cf','Water':'#c6dff2'};
+  const LK={Dijklint:'#8a5a2b', Ervenlint:'#b07a3d', Veenlint:'#6e8a3a', 'Boezem-/vaartlint':'#3d7fa0'};
+  const K=PV.kwaliteit, land=[...new Set(K.landschap.features.map(f=>f.properties.l))];
+  nieuwVlak('lyrKwal', 'Kwaliteitskaart (landschap en erfgoed)', 'De provinciale kwaliteitskaart: landschapstypen, historische kernen, stedelijke centra, bebouwingslinten en dijken en kades. De basis voor ruimtelijke kwaliteit bij nieuwe plannen.', 'Provincie Zuid-Holland', KL.Veenweidelandschap,
+    [L.geoJSON(K.landschap,{pane:'nature', style:f=>({color:'#fff', weight:.5, fillColor:KL[f.properties.l]||'#ddd', fillOpacity:.65}), onEachFeature:(f,l)=>{ l.bindTooltip(nEsc(f.properties.l),{sticky:true,className:'hover-tip'}); }}),
+     L.geoJSON(K.kernen,{pane:'nature', style:f=>({color:'#7a2a5a', weight:2, dashArray:f.properties.l==='Historische kern'?null:'5 4', fillColor:'#b0477f', fillOpacity:.25}), onEachFeature:(f,l)=>{ l.bindTooltip(f.properties.l,{sticky:true,className:'hover-tip'}); }}),
+     L.geoJSON(K.lijnen,{pane:'ov', style:f=>f.properties.s==='lint'?{color:LK[f.properties.l]||'#8a5a2b', weight:3.5, opacity:.9}:{color:'#5c6b7a', weight:1.6, opacity:.8}, onEachFeature:(f,l)=>{ l.bindTooltip(nEsc(f.properties.l),{sticky:true,className:'hover-tip'}); }})], {},
+    land.map(n=>nwVlakje(KL[n]||'#ddd',.9)+n.toLowerCase()+'</div>').join('')+nwVlakje('#b0477f',.4)+'historische kern</div>'+Object.entries(LK).map(([n,c])=>nwLijntje(c,3)+n.toLowerCase()+'</div>').join('')+nwLijntje('#5c6b7a',2)+'dijk of kade</div>',
+    [...land.map(n=>({c:KL[n]||'#ddd', l:'Landschap: '+n})),{c:'#b0477f', l:'Historische kern'},{c:'#8a5a2b', l:'Bebouwingslinten'},{c:'#5c6b7a', l:'Dijken en kades'}]);
+}
+if(PV.woonbeleid && PV.woonbeleid.features.length){
+  const WK={'Woningbouwlocatie':'#8f7fd0','Bedrijventerreinlocatie':'#e0a040','Bestuurlijke afspraken wonen':'#e0607e','Andere stedelijke ontwikkeling':'#5aa9c9'}, soorten=[...new Set(PV.woonbeleid.features.map(f=>f.properties.s))];
+  nieuwVlak('lyrWoonBel', 'Woonbeleid: locaties en afspraken', 'Woningbouwlocaties, bedrijventerreinlocaties en gebieden met bestuurlijke afspraken over wonen uit het provinciale programma (omgevingsbeleid, herziening 2025).', 'Provincie Zuid-Holland', WK.Woningbouwlocatie,
+    PV.woonbeleid, {style:f=>({color:WK[f.properties.s]||'#888', weight:2, fillColor:WK[f.properties.s]||'#888', fillOpacity:.3}), onEachFeature:(f,l)=>{ l.bindTooltip(nEsc(f.properties.s),{sticky:true,className:'hover-tip'}); }},
+    soorten.map(s=>nwVlakje(WK[s]||'#888',.5)+s.toLowerCase()+'</div>').join(''), soorten.map(s=>({c:WK[s]||'#888', l:s+' (provincie)'})));
+}
+if(PV.molo){
+  const MK={'Geen knelpunten':'#cfe8d2','Wisselende knelpunten':'#f2c14e','Veel knelpunten':'#c7323c','Geen data':'#e9eaec'}, MM=[['leefbaarheid','Leefbaarheid'],['nabijheid','Nabijheid van voorzieningen']];
+  nieuwBlok.insertAdjacentHTML('beforeend', nieuwRij('lyrMolo', 'Knelpunten in de leefomgeving (2026)', 'Waar de leefbaarheid of de nabijheid van voorzieningen knelpunten geeft, per buurt, uit de Monitor Leefomgeving 2026 van de provincie. Een indeling in drie klassen; de cijfers van de Leefbaarometer staan bij de thema’s. Kies hieronder één kaart.') + `<div class="vzcats" id="molomode">${MM.map(([k,n],i)=>`<label><input type="radio" name="molomode" value="${k}" ${i?'':'checked'}>${n}</label>`).join('')}</div>`);
+  const mode=()=>(document.querySelector('input[name=molomode]:checked')||{}).value||'leefbaarheid';
+  const lagen={}; for(const [k,n] of MM) lagen[k]=L.geoJSON(PV.molo[k],{pane:'nature', style:f=>({color:'#fff', weight:.6, fillColor:MK[f.properties.k]||'#eee', fillOpacity:.75}),
+    onEachFeature:(f,l)=>{ l.bindTooltip(`${nEsc(f.properties.n)}: ${(f.properties.k||'').toLowerCase()}`,{sticky:true,className:'hover-tip'}); }});
+  const sync=()=>{ const on=$('lyrMolo').checked; for(const k in lagen){ if(on && k===mode()){ lagen[k].addTo(map); if($('lyrFill').checked){ $('lyrFill').checked=false; buurtLayer && buurtLayer.setStyle(styleBuurt); } } else map.removeLayer(lagen[k]); } updateMapLegend(); };
+  $('lyrMolo').addEventListener('change', sync);
+  document.querySelectorAll('input[name=molomode]').forEach(r=>r.addEventListener('change', ()=>{ if(!$('lyrMolo').checked) $('lyrMolo').checked=true; sync(); schrijfHash(); }));
+  NIEUW_LAGEN.push({id:'lyrMolo', naam:'Knelpunten in de leefomgeving (2026)', kort:'Leefbaarheid · nabijheid van voorzieningen', bron:'Provincie Zuid-Holland (Monitor Leefomgeving 2026)', par:'knelpunten', mode, zet:v=>{ const r=document.querySelector(`input[name=molomode][value="${v}"]`); if(r) r.checked=true; },
+    leg:()=>`<div class="kl-t">${MM.find(m=>m[0]===mode())[1]} (2026)</div>${['Geen knelpunten','Wisselende knelpunten','Veel knelpunten'].map(k=>nwVlakje(MK[k],.9)+k.toLowerCase()+'</div>').join('')}`,
+    exp:()=>['Geen knelpunten','Wisselende knelpunten','Veel knelpunten'].map(k=>({c:MK[k], l:MM.find(m=>m[0]===mode())[1]+': '+k.toLowerCase()}))});
+}
+if(PV.winkels){
+  const WS={Centraal:'#e0607e', Ondersteunend:'#f19bb0', Overig:'#c9a0b0'};
+  nieuwVlak('lyrWinkel', 'Winkelgebieden', `${PV.winkels.features.length} winkelgebieden: centrale winkelgebieden (binnensteden en dorpscentra) en ondersteunende wijk- en buurtcentra (Provincie Zuid-Holland).`, 'Provincie Zuid-Holland', WS.Centraal,
+    PV.winkels, {pane:'ov', style:f=>({color:WS[f.properties.h]||'#c9a0b0', weight:1.5, fillColor:WS[f.properties.h]||'#c9a0b0', fillOpacity:.55}),
+      onEachFeature:(f,l)=>{ const p=f.properties; l.bindTooltip(`${nEsc(p.n)} (${nEsc(p.t.toLowerCase())})`,{sticky:true,className:'hover-tip'}); l.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, WS[p.h], p.n, nEsc(p.pl), [['Soort',nEsc(p.t)],['Functie',nEsc(p.h)]], 'Provincie Zuid-Holland, winkelgebieden'); }); }},
+    Object.entries(WS).map(([n,c])=>nwVlakje(c,.7)+n.toLowerCase()+'</div>').join(''), Object.entries(WS).map(([n,c])=>({c, l:'Winkelgebied: '+n.toLowerCase()})), 'ov');
+}
 const nieuwLegenda = () => NIEUW_LAGEN.filter(n=>$(n.id).checked).map(n=>n.leg()).join('');
 const nieuwExport = () => NIEUW_LAGEN.filter(n=>$(n.id).checked).flatMap(n=>n.exp());
 const nieuwBronnen = () => NIEUW_LAGEN.filter(n=>$(n.id).checked).map(n=>' '+n.naam+': '+n.bron+'.').join('');
@@ -1970,6 +2076,7 @@ $('lyrOng').addEventListener('change', e=>{ if(e.target.checked) ongLayer.addTo(
 const BEDR_VOL='#b3a9b6', BEDR_RUIMTE='#8f7fd0';
 const bedrKleur = p => p.uitg>0 ? BEDR_RUIMTE : BEDR_VOL;
 const ha = v => nl1.format(v)+' ha';
+if(DATA.prov && DATA.prov.bedrijven) DATA.bedrijventerreinen.features.forEach((f,i)=>Object.assign(f.properties, DATA.prov.bedrijven.terreinen[i]||{}));
 const bedrLayer = L.geoJSON(DATA.bedrijventerreinen, {pane:'nature', style:f=>({color:bedrKleur(f.properties), weight:1.5, fillColor:bedrKleur(f.properties), fillOpacity:.38}),
   onEachFeature:(f,l)=>{ const p=f.properties;
     l.on('mouseover',e=>{ l.setStyle({weight:3}); l.bindTooltip(`${p.n} (${p.gm})`,{sticky:true,className:'hover-tip'}).openTooltip(e.latlng); });
@@ -1979,7 +2086,7 @@ const bedrLayer = L.geoJSON(DATA.bedrijventerreinen, {pane:'nature', style:f=>({
         r('Bruto oppervlakte', p.bruto?ha(p.bruto):'–')}${r('Netto (uitgeefbaar terrein)', p.netto?ha(p.netto):'–')}${
         r('Nog uit te geven', p.uitg>0?ha(p.uitg)+(p.direct>0?` (${ha(p.direct)} direct)`:''):'niets, terrein is vol')}${
         r('Max. milieucategorie', p.milieu||'')}${r('In gebruik sinds', p.start||'')}${r('Verouderd', p.verouderd?'ja':'')}${
-        r('Transformatie', p.transf>0?ha(p.transf):'')}${r('Parkmanagement', p.pm?'ja':'')}</table><div class="sub" style="margin-top:6px">Bron: IBIS ${p.jaar}, Provincie Zuid-Holland</div></div>`).openOn(map); }); }});
+        r('Transformatie', p.transf>0?ha(p.transf):'')}${r('Parkmanagement', p.pm?'ja':'')}${r('Banen (werkzame personen)', p.wp?nl0.format(p.wp):'')}${r('Soort terrein', p.type||'')}${r('Grootste topsector', p.top||'')}${r('Leegstand (vloeroppervlak)', p.leeg!=null?p.leeg+'%'+(p.leeg_peil?' ('+p.leeg_peil.slice(-4)+')':''):'')}${r('Gem. WOZ-waarde per object', p.woz?'€ '+nl0.format(p.woz*1000)+(p.woz_j?' ('+p.woz_j+')':''):'')}${r('Organisatie ondernemers', p.org&&p.org!=='Geen'?p.org:(p.org?'geen':''))}${r('Groen en bomen', p.groen!=null?nl1.format(p.groen)+'% groen, '+nl1.format(p.bomen||0)+'% bomen':'')}${r('Aan water / spoor', p.water||p.spoor?(p.water==='ja'?'water':'')+(p.water==='ja'&&p.spoor&&p.spoor!=='geen spoor'?', ':'')+(p.spoor&&p.spoor!=='geen spoor'?'spoor':'')||'nee':'')}</table><div class="sub" style="margin-top:6px">Bron: IBIS ${p.jaar}, Provincie Zuid-Holland${p.leeg!=null||p.woz?' (leegstand en WOZ: provinciale monitor)':''}</div></div>`).openOn(map); }); }});
 { const F=DATA.bedrijventerreinen.features, s=k=>F.reduce((a,f)=>a+(f.properties[k]||0),0), ruimte=F.filter(f=>f.properties.uitg>0).length;
   $('bedrD').textContent = `${F.length} bedrijventerreinen, samen ${nl0.format(s('bruto'))} ha bruto. ${ruimte} terreinen hebben nog grond uit te geven (${nl0.format(s('uitg'))} ha), de rest is vol.`; }
 $('lyrBedr').addEventListener('change', e=>{ if(e.target.checked) bedrLayer.addTo(map); else map.removeLayer(bedrLayer); });
@@ -2428,7 +2535,8 @@ function kaartBronnen(){
     + (themed() && currentTheme().key.startsWith('pol_') ? ` Veiligheid: politie ${POL_J} (via CBS).` : '')
     + (themed() && currentTheme().key.startsWith('sl_') ? ' CBS StatLine 2024.' : '')
     + nieuwBronnen() + (themed() && (currentTheme().key.startsWith('pbl_')||currentTheme().key.startsWith('el_')) ? ' Aardgasvrij en energielabels: PBL Startanalyse aardgasvrije buurten 2026.' : '')
-    + (themed() && currentTheme().key.startsWith('rt_ov_') ? ' OV-reistijd: dienstregeling OVapi (GTFS).' : '');
+    + (themed() && currentTheme().key.startsWith('rt_ov_') ? ' OV-reistijd: dienstregeling OVapi (GTFS).' : '')
+    + (themed() && /^(wzw|ea|ses|hitte|bereik)_/.test(currentTheme().key) ? ' Provincie Zuid-Holland (Woonzorgwijzer, TNO energiearmoede, Gezond Zuid-Holland, Goudappel).' : '');
 }
 /* ---------- Kaart als PNG: kop, kaart met legenda erop, bronnen eronder ---------- */
 async function exportMapPng(){
@@ -4309,7 +4417,7 @@ $('nwTabel').onclick=()=>{ nwPaneel(null); zetWeergave(!dataView); $('nwTabel').
 
 $('presLogo').src=DATA.logo;
 /* ---------- Deelbare link: thema, lagen, achtergrond en uitsnede staan in het webadres (#...) ---------- */
-const LAAG_IDS = {overzicht:'lyrSnap', fill:'lyrFill', ahn:'lyrAhn', trein:'lyrRail', bus:'lyrOv', vz:'lyrVz', wegen:'lyrRoads', nnn:'lyrNnn', n2k:'lyrN2k', net:'lyrNet', erf:'lyrErf', bouwjaar:'lyrBag', loc:'lyrLoc', klimaat:'lyrKlim', ongevallen:'lyrOng', dijken:'lyrKer', bedrijven:'lyrBedr', energie:'lyrEn', bodem:'lyrBod', fundering:'lyrFund', leefomgeving:'lyrLeef', plannen:'lyrPlan', nieuwbouw:'lyrBouw', laadpalen:'lyrLaad', scholen:'lyrSchool', kinderopvang:'lyrKdv', ovvertrek:'lyrOvV', warmte:'lyrWarmte', vierkant:'lyrVk', bodembeweging:'lyrBodBew', woningbouw:'lyrWonBouw', postcode:'lyrPcEn', warmtenet:'lyrWarmNet', fiets:'lyrFiets', fietsdrukte:'lyrFietsDruk', toerisme:'lyrToer'};
+const LAAG_IDS = {overzicht:'lyrSnap', fill:'lyrFill', ahn:'lyrAhn', trein:'lyrRail', bus:'lyrOv', vz:'lyrVz', wegen:'lyrRoads', nnn:'lyrNnn', n2k:'lyrN2k', net:'lyrNet', erf:'lyrErf', bouwjaar:'lyrBag', loc:'lyrLoc', klimaat:'lyrKlim', ongevallen:'lyrOng', dijken:'lyrKer', bedrijven:'lyrBedr', energie:'lyrEn', bodem:'lyrBod', fundering:'lyrFund', leefomgeving:'lyrLeef', plannen:'lyrPlan', nieuwbouw:'lyrBouw', laadpalen:'lyrLaad', scholen:'lyrSchool', kinderopvang:'lyrKdv', ovvertrek:'lyrOvV', warmte:'lyrWarmte', vierkant:'lyrVk', bodembeweging:'lyrBodBew', woningbouw:'lyrWonBouw', postcode:'lyrPcEn', warmtenet:'lyrWarmNet', fiets:'lyrFiets', fietsdrukte:'lyrFietsDruk', toerisme:'lyrToer', bodemkwaliteit:'lyrBodKw', netuitbreiding:'lyrNetPlan', verkeersdrukte:'lyrVerkDruk', reizigers:'lyrReiz', kwaliteitskaart:'lyrKwal', woonbeleid:'lyrWoonBel', knelpunten:'lyrMolo', winkels:'lyrWinkel'};
 for(const [k,id] of Object.entries(LAAG_IDS)) if(!$(id)) delete LAAG_IDS[k];
 let hashKlaar=false, hashTimer=null;
 function stateHash(){
