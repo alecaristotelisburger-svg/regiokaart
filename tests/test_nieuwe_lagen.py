@@ -12,8 +12,9 @@ def check(naam, ok, extra=''):
     print(('OK   ' if ok else 'FOUT ') + naam + (f'  ({extra})' if extra else ''))
     if not ok: fout.append(naam)
 
-LAGEN = ['lyrFund', 'lyrLeef', 'lyrPlan', 'lyrBouw', 'lyrLaad', 'lyrSchool', 'lyrKdv', 'lyrOvV', 'lyrWarmte', 'lyrVk']
-THEMAS = ['pbl_meerkost', 'el_ab', 'el_efg', 'el_geen']
+LAGEN = ['lyrFund', 'lyrLeef', 'lyrPlan', 'lyrBodBew', 'lyrBouw', 'lyrLaad', 'lyrSchool', 'lyrKdv', 'lyrOvV', 'lyrWarmte', 'lyrVk',
+         'lyrWonBouw', 'lyrPcEn', 'lyrWarmNet', 'lyrFiets', 'lyrFietsDruk', 'lyrToer']
+THEMAS = ['pbl_meerkost', 'el_ab', 'el_efg', 'el_geen', 'rt_ov_gouda', 'rt_ov_rdam', 'rt_ov_utr']
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
@@ -45,6 +46,11 @@ with sync_playwright() as p:
     pg.evaluate("(()=>{const r=document.querySelector('input[name=funderingmode][value=droogte]'); r.checked=true; r.dispatchEvent(new Event('change'));})()")
     h = pg.evaluate('stateHash()')
     check('link bevat fundering en droogte', 'fundering' in h and 'funderingkaart=droogte' in h, h)
+    v = pg.evaluate("['rt_ov_gouda','rt_ov_rdam','rt_ov_utr'].map(k=>gebiedWaarde('regio',THEMES.find(t=>t.key===k),false))")
+    check('OV-reistijd: Gouda sneller dan Rotterdam en Utrecht, alles tussen 15 en 120 min', 15 < v[0] < v[1] < 120 and 15 < v[2] < 120, v)
+    pg.goto('about:blank'); pg.goto(URL + '#lagen=postcode,warmtenet,fietsdrukte&postcodekaart=g&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1500)
+    check('link zet postcode (gas), warmtenet en fietsdrukte aan', pg.evaluate("$('lyrPcEn').checked && $('lyrWarmNet').checked && $('lyrFietsDruk').checked && document.querySelector('input[name=pcmode]:checked').value==='g'"))
+    pg.screenshot(path=os.path.join(UIT, 'nieuw_energie.png'))
     pg.goto('about:blank'); pg.goto(URL + '#lagen=vierkant,scholen&vierkant=65&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1800)
     check('link zet vierkanten (65+) en scholen aan', pg.evaluate("$('lyrVk').checked && $('lyrSchool').checked && document.querySelector('input[name=vkmode]:checked').value==='65'"))
     pg.screenshot(path=os.path.join(UIT, 'nieuw_vierkant.png'))
@@ -53,7 +59,7 @@ with sync_playwright() as p:
     check('knop Nieuw in de balk', pg.locator('#nwRail [data-p=nieuw]').is_visible())
     pg.click('#nwRail [data-p=nieuw]'); pg.wait_for_timeout(300)
     k = pg.locator('#nwPanelen [data-p=nieuw] .nwn-kaart').count()
-    check('paneel Nieuw toont lagen, thema’s en banen', k == len(LAGEN) + len(THEMAS) + 1, k)
+    check('paneel Nieuw toont lagen, thema’s en banen', k == len(LAGEN) + len(THEMAS) + 3, k)
     pg.click('#nwPanelen [data-p=nieuw] [data-id=lyrLaad]'); pg.wait_for_timeout(200)
     check('klik zet laag aan', pg.evaluate("$('lyrLaad').checked") and pg.locator('#nwPanelen [data-id=lyrLaad][aria-pressed=true]').count() == 1)
     pg.click('#nwPanelen [data-p=nieuw] [data-k=el_efg]'); pg.wait_for_timeout(300)
@@ -63,6 +69,9 @@ with sync_playwright() as p:
     check('label Nieuw in de themacatalogus', pg.locator('#nwCatalogus .nieuw-tag').count() == len(THEMAS))
     pg.evaluate("openGp('GM0513')"); pg.wait_for_timeout(400)
     check('gemeentepagina: banen per sector', pg.locator('#gpBanen .gp-banen span').count() > 10)
+    check('gemeentepagina: jongeren (GGD)', pg.locator('#gpJeugd tbody tr').count() >= 10)
+    check('gemeentepagina: werkloosheid en toeristenbelasting', 'werkloosheid' in pg.locator('#gpWerk').inner_text() and 'Toeristenbelasting' in pg.locator('#gpWerk').inner_text())
+    pg.locator('#gpJeugd').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(UIT, 'nieuw_jeugd.png'))
     pg.locator('#gpBanen').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(UIT, 'nieuw_banen.png'))
     check('geen JavaScript-fouten', not errs, errs[:3])
     b.close()
