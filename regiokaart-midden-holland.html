@@ -1897,6 +1897,54 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   .gp-banen .w{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
   .gp-bbar{position:relative;height:12px;background:#f3edf1;border-radius:6px} .gp-bbar i{position:absolute;left:0;top:0;bottom:0;background:#bb55ae;border-radius:6px}
   .gp-bbar b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#1d1d1b}
+  /* ---------- Mijn kaartlagen (30-11-2026) ---------- */
+  .ml-knoppen{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px} .ml-knoppen .btn{display:inline-flex;align-items:center;gap:6px}
+  .ml-file{cursor:pointer}
+  .ml-laag{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:9px;background:#fff}
+  .ml-laag.bew{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .ml-kop{display:flex;align-items:center;gap:10px} .ml-lic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+  .ml-tit{flex:1;min-width:0} .ml-tit b{display:block;font:600 14px Barlow,sans-serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ml-tit small{font-size:12px;color:var(--muted)}
+  .ml-oog{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;color:var(--accent)} .ml-oog[aria-pressed="false"]{color:#c9bcc6} .ml-oog:hover{background:var(--soft)} .ml-oog:focus-visible{outline:2px solid var(--magenta)}
+  .ml-acties{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;padding-top:8px;border-top:1px solid #f3eef2}
+  .ml-acties button{all:unset;cursor:pointer;font:600 12.5px Barlow,sans-serif;color:var(--accent)} .ml-acties button:hover{text-decoration:underline} .ml-acties button:focus-visible{outline:2px solid var(--magenta)}
+  .ml-acties [data-a=weg]{color:#b2302a}
+  .ml-leeg{border:1.5px dashed #e0d3dd;border-radius:12px;padding:16px;font-size:13px;color:var(--muted);text-align:center}
+  .ml-stijl{margin-top:10px;padding-top:10px;border-top:1px solid #f3eef2}
+  .ml-veld{display:block;font:600 12px Barlow,sans-serif;color:var(--ink2);margin-bottom:10px}
+  .ml-veld input[type=text],.ml-veld input[type=url],.ml-veld textarea,.ml-veld select{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1.5px solid #ddd2da;border-radius:9px;padding:7px 9px;font:400 13.5px Barlow,sans-serif;color:var(--ink);background:#fff}
+  .ml-veld input:focus,.ml-veld textarea:focus,.ml-veld select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #f3e0f0}
+  .ml-check{display:flex;gap:7px;align-items:center;font-size:13px}
+  .ml-seg{display:flex;gap:4px;margin-top:4px;background:var(--soft);border-radius:16px;padding:3px} .ml-seg button{all:unset;cursor:pointer;flex:1;text-align:center;font:600 12px Barlow,sans-serif;color:var(--accent);padding:5px 4px;border-radius:13px} .ml-seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .ml-kleuren{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px} .ml-kleuren button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ddd} .ml-kleuren button[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--accent)}
+  .ml-kleuren .ml-kauto{width:auto;padding:0 8px;border-radius:12px;font:600 11px/24px Barlow,sans-serif;color:var(--ink2);background:var(--soft)}
+  .ml-kleuren button:focus-visible,.ml-icons button:focus-visible,.ml-seg button:focus-visible{outline:2px solid var(--magenta)}
+  .ml-icons{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:4px} .ml-icons button{all:unset;cursor:pointer;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink2);background:var(--soft)} .ml-icons button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .ml-pin{position:relative;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(30,0,40,.35);box-sizing:border-box;display:grid;place-items:center}
+  .ml-pin span{transform:rotate(45deg);display:grid}
+  .leaflet-tooltip.ml-label{background:#fff;border:0;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.2);font:600 12px Barlow,sans-serif;color:var(--ink);padding:2px 7px} .leaflet-tooltip.ml-label::before{display:none}
+  .ml-tekenen{cursor:crosshair !important} .ml-tekenen .leaflet-interactive{cursor:pointer}
+  .ml-balk{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:1250;display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(40,0,50,.16);padding:6px 8px;font-family:Barlow,sans-serif}
+  .ml-balk[hidden]{display:none}
+  .ml-bnaam{font:500 12px/1.2 Barlow,sans-serif;color:var(--ink2);padding:0 6px;max-width:170px} .ml-bnaam b{display:block;color:var(--accent);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ml-sep{width:1px;align-self:stretch;background:var(--line);margin:2px 2px}
+  .ml-balk [data-t]{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font:600 10.5px Barlow,sans-serif;color:var(--muted);padding:5px 9px;border-radius:9px;min-width:46px}
+  .ml-balk [data-t] svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ml-balk [data-t][aria-pressed="true"]{background:var(--accent);color:#fff} .ml-balk [data-t]:focus-visible{outline:2px solid var(--magenta)}
+  .ml-afmaken{all:unset;cursor:pointer;font:600 12px Barlow,sans-serif;color:#fff;background:var(--magenta);border-radius:9px;padding:6px 10px}
+  .ml-hint{font-size:12px;color:var(--muted);max-width:230px;line-height:1.25}
+  .ml-form{position:fixed;right:16px;top:76px;width:340px;max-height:calc(100vh - 100px);overflow:auto;z-index:1250;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(40,0,50,.22);padding:16px 18px;font-family:Barlow,sans-serif;box-sizing:border-box}
+  .ml-form[hidden]{display:none}
+  .ml-fkop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px} .ml-fkop b{font:700 18px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
+  .ml-fknop{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+  .ml-props{font-size:12px;margin:0 0 10px} .ml-props summary{cursor:pointer;font-weight:600;color:var(--ink2)} .ml-props td{padding:2px 6px;border-bottom:1px solid #f3eef2}
+  .ml-import{position:fixed;inset:0;z-index:1700;background:rgba(40,10,45,.38);display:grid;place-items:center;font-family:Barlow,sans-serif}
+  .ml-import[hidden]{display:none}
+  .ml-impkaart{background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(40,0,50,.3);width:min(860px,calc(100vw - 40px));max-height:calc(100vh - 60px);overflow:auto;padding:20px 24px;box-sizing:border-box}
+  .ml-impkaart textarea{width:100%;box-sizing:border-box;border:1.5px solid #ddd2da;border-radius:10px;padding:10px;font:13px/1.4 ui-monospace,Menlo,monospace}
+  .ml-stap{font:600 14px Barlow,sans-serif;color:var(--accent);margin:0 0 10px} .ml-stap b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;margin-right:6px}
+  .ml-tabelvak{overflow:auto;max-height:180px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px} .ml-tabelvak table{border-collapse:collapse;font-size:12.5px;width:100%} .ml-tabelvak th{position:sticky;top:0;background:var(--soft);text-align:left;padding:5px 8px;font-weight:600;white-space:nowrap} .ml-tabelvak td{padding:4px 8px;border-top:1px solid #f3eef2;white-space:nowrap}
+  .ml-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px} .ml-raster [hidden]{display:none}
+  .ml-fout{color:#b2302a;font-size:13px;font-weight:600}
   /* ---------- Verhalen (30-11-2026) ---------- */
   #vhKies{position:fixed;left:72px;top:0;right:0;bottom:0;z-index:1400;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,sans-serif;color:var(--ink)}
   #vhKies[hidden]{display:none}
@@ -2351,6 +2399,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <span class="nw-naam" aria-hidden="true">Regiokaart</span>
     <button type="button" data-p="themas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Thema's</button>
     <button type="button" data-p="lagen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Lagen</button>
+    <button type="button" data-p="mijn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mijn lagen</button>
     <button type="button" data-p="nieuw" aria-pressed="false" class="nw-nieuwknop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.3 5.6 6 .5-4.6 3.9 1.4 5.9L12 15.8 6.9 18.9l1.4-5.9L3.7 9.1l6-.5z"/></svg>Nieuw</button>
     <button type="button" id="nwGm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4l7 4v12M16 20v-8l4 2v6M3 20h18"/></svg>Gemeenten</button>
     <button type="button" id="nwTabel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 15h18M9 5v14"/></svg>Tabel</button>
@@ -2371,6 +2420,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <div class="gp-balk"><h2 id="gpTitel">Gemeenten</h2><div class="gp-keuze" id="gpKeuze" role="group" aria-label="Kies een gemeente"></div><p id="gpDl" class="note" aria-live="polite"></p><button type="button" class="tk-knop" id="gpSluit" aria-label="Gemeentepagina sluiten">✕</button></div>
     <div id="gpInhoud"></div>
   </div>
+  <div id="mlBalk" class="ml-balk" hidden role="toolbar" aria-label="Eigen kaartlaag bewerken">
+    <span class="ml-bnaam">Je bewerkt:<b id="mlBalkNaam"></b></span><span class="ml-sep"></span>
+    <button type="button" data-t="punt" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Punt</button>
+    <button type="button" data-t="lijn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 18l5-7 5 4 6-9"/></svg>Route</button>
+    <button type="button" data-t="vlak" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 7l7-3 7 4-2 10-9 1z"/></svg>Gebied</button>
+    <button type="button" id="mlKlaarLijn" class="ml-afmaken" hidden>Lijn afmaken</button><span class="ml-sep"></span>
+    <span class="ml-hint" id="mlHint"></span><button type="button" class="btn" id="mlBalkKlaar">Klaar</button>
+  </div>
+  <div id="mlForm" class="ml-form" hidden role="dialog" aria-label="Punt, route of gebied bewerken"></div>
+  <div id="mlImport" class="ml-import" hidden role="dialog" aria-labelledby="mlImpTitel"><div class="ml-impkaart"><div class="ml-fkop"><b id="mlImpTitel">Lijst of bestand inlezen</b><button type="button" class="tk-knop" id="mlImportX" aria-label="Sluiten">✕</button></div><div id="mlImpIn"></div></div></div>
   <div id="vhKies" role="dialog" aria-labelledby="vhKiesTitel" hidden>
     <div class="gp-balk"><h2 id="vhKiesTitel">Verhalen</h2><p class="note" style="margin:0">Zes kaartverhalen over de opgaven van de regio. Scroll door een verhaal: de kaart verandert mee.</p><button type="button" class="tk-knop" id="vhKiesSluit" aria-label="Verhalen sluiten" style="margin-left:auto">✕</button></div>
     <div class="vk-raster" id="vhKiesLijst"></div>
@@ -2896,7 +2955,7 @@ function drawBuurten(){
         lyr.setStyle({weight:3,color:'#fc7c00',opacity:1});
       });
       lyr.on('mouseout', ()=>{ lyr.closeTooltip(); buurtLayer.resetStyle(lyr); });
-      lyr.on('click', e=>{ e.originalEvent._buurt = true; if(typeof busLayer!=='undefined' && map.hasLayer(busLayer) && busPopup(e.latlng,true)) return; if(window.nwAanStijl && nwAanStijl()){ nwBuurt(f); return; } const html = popupHtml(f); const pop = L.popup({maxWidth:320, maxHeight:380}).setLatLng(e.latlng).setContent(html).openOn(map); if($('lyrAhn').checked) queryAhn(e.latlng, pop, html); });
+      lyr.on('click', e=>{ if(window.mlActief && mlActief()) return; e.originalEvent._buurt = true; if(typeof busLayer!=='undefined' && map.hasLayer(busLayer) && busPopup(e.latlng,true)) return; if(window.nwAanStijl && nwAanStijl()){ nwBuurt(f); return; } const html = popupHtml(f); const pop = L.popup({maxWidth:320, maxHeight:380}).setLatLng(e.latlng).setContent(html).openOn(map); if($('lyrAhn').checked) queryAhn(e.latlng, pop, html); });
     }
   }).addTo(map);
 }
@@ -3685,7 +3744,7 @@ function updateMapLegend(){
   if($('lyrAhn').checked) h+=`<div class="kl-t">Hoogte t.o.v. NAP</div>${legHtml('ahn')}`;
   if($('lyrOng').checked) h+=`<div class="kl-t">Verkeersongevallen 2022–2024</div><div class="kl-r"><i style="background:${ONG};border-radius:50%;width:10px"></i>met letsel</div><div class="kl-r"><i style="background:#1d1d1b;border-radius:50%;width:10px"></i>dodelijk</div>`;
   if($('lyrErf').checked) h+=`<div class="kl-t">Erfgoed</div><div class="kl-r"><i style="background:${ERF};border-radius:50%;width:10px"></i>rijksmonument</div><div class="kl-r"><i style="border:2px dashed ${ERF};background:none"></i>beschermd gezicht</div>`;
-  h+=nieuwLegenda();
+  h+=nieuwLegenda(); if(window.mlLegenda) h+=window.mlLegenda();
   if($('lyrLoc').checked && currentLoc()) h+=`<div class="kl-r" style="margin-top:6px"><i style="background:${LOC_GEEL};border:2px solid ${LOC_C};border-radius:50%;width:10px"></i>${currentLoc().mv}</div>`;
   if(typeof nieuwTel==='function' && $('nieuwAantal')) nieuwTel();
   d.style.display = h ? '' : 'none'; d.classList.toggle('dicht', legendaDicht);
@@ -3841,6 +3900,14 @@ function mapToCanvas(scale, withTiles){
     }
     ctx.restore();
   }
+  // eigen kaartlagen: pins (divIcons) als druppel met witte stip
+  for(const t of cont.querySelectorAll('.ml-pin')){
+    const r=t.getBoundingClientRect(); if(!r.width || r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
+    const w=r.width*scale, cx=(r.left-R.left)*scale+w/2, cy=(r.top-R.top)*scale+w/2, rr=w/2;
+    ctx.beginPath(); ctx.arc(cx,cy,rr,Math.PI*0.75,Math.PI*2.25); ctx.lineTo(cx,cy+rr*1.55); ctx.closePath();
+    ctx.fillStyle=t.dataset.c||PURPLE; ctx.fill(); ctx.lineWidth=2*scale; ctx.strokeStyle='#fff'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,rr*.32,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
+  }
   // tekeningen: tekstblokjes
   for(const t of cont.querySelectorAll('.tk-tekst')){
     const r=t.getBoundingClientRect(); if(!r.width || r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
@@ -3874,7 +3941,7 @@ function activeLayers(){
   if(on('lyrVz')) document.querySelectorAll('#vzcats input').forEach(i=>{ if(i.checked) L2.push({c:VZC[i.dataset.c], l:'Voorzieningen: '+i.parentElement.textContent.trim()}); });
   if(on('lyrNnn')) L2.push({c:'#8cc49a', l:'Natuurnetwerk Nederland'});
   if(on('lyrN2k')) L2.push({c:'#4a8a5f', l:'Natura 2000'});
-  L2.push(...nieuwExport());
+  L2.push(...nieuwExport()); if(window.mlExport) L2.push(...window.mlExport());
   if(on('lyrSnap')){ L2.push({c:SNAP_WATER, l:'Rivieren'}); L2.push({c:SNAP_WEG.motorway.c, l:'Snelweg'}); L2.push({c:SNAP_WEG.primary.c, l:'Provinciale weg'}); L2.push({c:SNAP_SPOOR, l:'Spoor'}); }
   return L2;
 }
@@ -5533,7 +5600,7 @@ let nwAan=false, nwOpen=null; window.nwAanStijl=()=>nwAan; const nwVerplaatst=[]
 function nwVerplaats(el, doel){ if(!el) return; const plek=document.createElement('span'); plek.hidden=true; plek.className='nw-plek'; el.before(plek); nwVerplaatst.push([el,plek]); doel.appendChild(el); }
 function nwTerug(){ while(nwVerplaatst.length){ const [el,plek]=nwVerplaatst.pop(); plek.replaceWith(el); } }
 const NW_PANELEN = {
-  themas:{t:'Thema’s'}, lagen:{t:'Kaartlagen'}, nieuw:{t:'Nieuw op de kaart'}, delen:{t:'Delen en downloaden'}, info:{t:'Over de kaart'}};
+  themas:{t:'Thema’s'}, lagen:{t:'Kaartlagen'}, mijn:{t:'Mijn kaartlagen'}, nieuw:{t:'Nieuw op de kaart'}, delen:{t:'Delen en downloaden'}, info:{t:'Over de kaart'}};
 function nwBouwPanelen(){
   const P=$('nwPanelen'); P.innerHTML='';
   for(const [k,p] of Object.entries(NW_PANELEN)){ const d=document.createElement('div'); d.className='nw-inhoud'; d.dataset.p=k; d.hidden=true; P.appendChild(d); }
@@ -5583,7 +5650,7 @@ function nwPaneel(k){
   document.querySelectorAll('#nwRail [data-p]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.p===k));
   $('nwPaneel').hidden=!k; document.body.classList.toggle('nw-paneel-open', !!k);
   document.querySelectorAll('#nwPanelen .nw-inhoud').forEach(d=>d.hidden=d.dataset.p!==k);
-  if(k){ $('nwPaneelTitel').textContent=NW_PANELEN[k].t; if(k==='themas') nwCatalogus(); if(k==='nieuw') nwNieuw(); }
+  if(k){ $('nwPaneelTitel').textContent=NW_PANELEN[k].t; if(k==='themas') nwCatalogus(); if(k==='nieuw') nwNieuw(); if(k==='mijn') mlRender(); }
 }
 // compacte buurtkaart in plaats van de lange pop-up
 function nwBuurt(f){
@@ -5614,7 +5681,7 @@ function zetStijl(aan, stil){
   if(MOBIEL) aan=false;
   if(aan===nwAan) return; nwAan=aan;
   if(aan){ if(dataView) zetWeergave(false, true); if(!$('tour').hidden) tourSluit(false); map.closePopup(); nwBouwPanelen(); nwChip(); }
-  else { if(dataView) zetWeergave(false, true); nwPaneel(null); $('nwBuurt').hidden=true; $('gp').hidden=true; $('vhKies').hidden=true; nwTerug(); }
+  else { if(dataView) zetWeergave(false, true); nwPaneel(null); $('nwBuurt').hidden=true; $('gp').hidden=true; $('vhKies').hidden=true; if(mlBewerkId) mlStopBewerk(true); nwTerug(); }
   document.body.classList.toggle('nieuw', aan); $('nwRail').hidden=!aan; $('nwZoek').hidden=!aan; $('nwTabel').setAttribute('aria-pressed', false);
   setTimeout(()=>{ map.invalidateSize({animate:false}); if(!stil) regioInBeeld(false); }, 30);
   if(!stil) schrijfHash();
@@ -5723,6 +5790,343 @@ function sluitGp(){ $('gp').hidden=true; schrijfHash(); }
 $('gpSluit').onclick=sluitGp;
 $('nwGm').onclick=()=>openGp();
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('gp').hidden && $('vgl').hidden && $('bw').hidden && !window.presActief) sluitGp(); });
+
+/* ---------- Mijn kaartlagen (stap 1, zonder server; 30-11-2026, nieuwe huisstijl) ----------
+   Eigen lagen met stippen, routes en gebieden, of een ingelezen lijst (plakken uit Excel, CSV, GeoJSON, KML).
+   Opslag alleen in deze browser (localStorage 'regiokaart-mijnlagen-v1'); delen gaat via 'Bewaar als bestand' (GeoJSON). */
+const ML_OPSLAG = 'regiokaart-mijnlagen-v1';
+const ML_KLEUREN = ['#5b0065','#ed56c2','#fc7c00','#e0607e','#6b8fd6','#4fae9f','#e0a040','#1d1d1b'];
+const ML_IC = {
+  pin:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  vlag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>', huis:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
+  bouw:'<path d="M4 20h16M7 20V5h10M7 5l10 4M17 5v5"/><path d="M15 10h4v3h-4z"/>', school:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+  zorg:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>', boom:'<path d="M12 21v-6"/><path d="M12 3c4 0 6 3 6 6s-3 6-6 6-6-3-6-6 2-6 6-6z"/>',
+  fiets:'<circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-7h5l3 7M10 9l2 7"/>', bus:'<rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 11h14M8 20v-3M16 20v-3"/>',
+  energie:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', water:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',
+  let:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 17.5v.5"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  camera:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/>', ster:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.1L6.6 19l1.3-6-4.5-4 6-.6z"/>',
+  mensen:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15 15c3 0 6 1.5 6 4.5"/>',
+};
+const ML_OOG = {oog:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', oogdicht:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/>'};
+const ML_IC_NAAM = {pin:'Punt', vlag:'Vlag', huis:'Wonen', bouw:'Bouw', school:'School', zorg:'Zorg', boom:'Groen', fiets:'Fiets', bus:'OV', energie:'Energie', water:'Water', let:'Let op', info:'Informatie', camera:'Foto', ster:'Bijzonder', mensen:'Mensen'};
+const mlIc = (n, c='currentColor', s=16, w=1.9) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ML_IC[n]||ML_OOG[n]||ML_IC.pin}</svg>`;
+let ML = {lagen:[]};
+try{ const x=JSON.parse(localStorage.getItem(ML_OPSLAG)); if(x && Array.isArray(x.lagen)) ML=x; }catch(e){}
+let mlBewerkId=null, mlTool=null, mlTemp=[], mlTempLaag=null, mlItemOpen=null, mlImportData=null;
+const mlGroep = {};
+map.createPane('mijn'); map.getPane('mijn').style.zIndex=460;
+const mlId = () => Math.random().toString(36).slice(2,9);
+const mlLaag = id => ML.lagen.find(l=>l.id===id);
+function mlBewaar(){ try{ localStorage.setItem(ML_OPSLAG, JSON.stringify(ML)); }catch(e){ mlMelding('Opslaan in deze browser lukt niet (privévenster of te veel gegevens). Bewaar je laag als bestand.'); } }
+function mlMelding(t){ const m=$('mlMelding'); if(m){ m.textContent=t; m.hidden=!t; } }
+window.mlActief = () => !!mlTool;
+// kleur, icoon en grootte van een item volgens de stijl van de laag
+function mlCats(l){ if(!l.kleurVeld) return []; return [...new Set(l.items.map(i=>(i.props||{})[l.kleurVeld]).filter(v=>v!=null && v!==''))].sort((a,b)=>String(a).localeCompare(String(b),'nl',{numeric:true})).slice(0,12); }
+function mlKleur(l, it){ if(it.kleur) return it.kleur; if(l.kleurVeld){ const c=mlCats(l), i=c.indexOf((it.props||{})[l.kleurVeld]); return i<0 ? '#b3a9b6' : ML_KLEUREN[i%ML_KLEUREN.length]; } return l.kleur; }
+function mlGetal(v){ const n=parseFloat(String(v??'').replace(/\./g,'').replace(',','.')); return isFinite(n)?n:null; }
+function mlBereik(l){ const v=l.items.map(i=>mlGetal((i.props||{})[l.grootteVeld])).filter(x=>x!=null); return v.length?[Math.min(...v),Math.max(...v)]:[0,1]; }
+function mlStraal(l, it){ if(l.stijl!=='bel' || !l.grootteVeld) return l.stijl==='bel'?10:6; const [a,b]=mlBereik(l), v=mlGetal((it.props||{})[l.grootteVeld]); if(v==null) return 5; return 6+Math.sqrt(Math.max(0,(v-Math.min(0,a)))/(Math.max(b,1)))*20; }
+const mlPinHtml = (c, ic) => `<div class="ml-pin" data-c="${c}" style="--c:${c}"><span>${mlIc(ic,'#fff',15,2.2)}</span></div>`;
+function mlPopup(l, it){
+  const rij=(a,b)=>b==null||b===''?'':`<tr><td>${esc(a)}</td><td>${b}</td></tr>`;
+  const props=Object.entries(it.props||{}).filter(([k])=>!/^(lat|lon|lng|x|y)$/i.test(k)).slice(0,12).map(([k,v])=>rij(k, esc(v))).join('');
+  const link=it.link?`<p style="margin:6px 0 0"><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.link.replace(/^https?:\/\//,'').slice(0,48))}</a></p>`:'';
+  return `<div class="pop"><h3 style="color:${mlKleur(l,it)}">${esc(it.titel||'Zonder titel')}</h3><div class="sub">${esc(l.naam)} · eigen kaartlaag</div>${it.tekst?`<p style="margin:6px 0 0;white-space:pre-line">${esc(it.tekst)}</p>`:''}${link}${props?`<table style="margin-top:6px">${props}</table>`:''}</div>`;
+}
+function mlTeken(l){
+  if(mlGroep[l.id]){ map.removeLayer(mlGroep[l.id]); delete mlGroep[l.id]; }
+  if(!l.zicht) return;
+  const bew = mlBewerkId===l.id, g=L.layerGroup();
+  for(const it of l.items){
+    const c=mlKleur(l,it); let m;
+    if(it.type==='punt'){
+      if(l.stijl==='pin') m=L.marker(it.ll,{pane:'mijn', draggable:bew, icon:L.divIcon({className:'', html:mlPinHtml(c, it.icoon||l.icoon), iconSize:[30,38], iconAnchor:[15,37], popupAnchor:[0,-34]})});
+      else m=L.circleMarker(it.ll,{pane:'mijn', radius:mlStraal(l,it), color:'#fff', weight:1.5, fillColor:c, fillOpacity:l.stijl==='bel'?.72:.95});
+      if(bew && l.stijl==='pin') m.on('dragend', e=>{ const p=e.target.getLatLng(); it.ll=[+p.lat.toFixed(6),+p.lng.toFixed(6)]; mlBewaar(); });
+    } else if(it.type==='lijn') m=L.polyline(it.ll,{pane:'mijn', color:c, weight:4, opacity:.9, lineCap:'round'});
+    else m=L.polygon(it.ll,{pane:'mijn', color:c, weight:2, fillColor:c, fillOpacity:.25});
+    if(l.labels && it.titel) m.bindTooltip(esc(it.titel),{permanent:true, direction:'right', offset:it.type==='punt'&&l.stijl==='pin'?[10,-20]:[8,0], className:'ml-label'});
+    else if(it.titel) m.bindTooltip(esc(it.titel),{className:'hover-tip'});
+    m.on('click', e=>{ L.DomEvent.stop(e); if(e.originalEvent) e.originalEvent._buurt=true;
+      if(bew){ mlForm(l, it); } else L.popup({maxWidth:300}).setLatLng(e.latlng).setContent(mlPopup(l,it)).openOn(map); });
+    g.addLayer(m);
+  }
+  g.addTo(map); mlGroep[l.id]=g;
+}
+function mlAlles(){ for(const l of ML.lagen) mlTeken(l); updateMapLegend(); if(nwOpen==='mijn') mlRender(); }
+// legenda op de kaart en in PDF/PNG
+window.mlLegenda = () => ML.lagen.filter(l=>l.zicht && l.items.length).map(l=>{
+  let h=`<div class="kl-t">${esc(l.naam)}</div>`;
+  const vorm = c => l.stijl==='pin' ? `<i style="background:${c};border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:12px;height:12px"></i>` : `<i style="background:${c};border-radius:50%;width:12px;height:12px"></i>`;
+  if(l.kleurVeld) h+=mlCats(l).map((v,i)=>`<div class="kl-r">${vorm(ML_KLEUREN[i%ML_KLEUREN.length])}${esc(v)}</div>`).join('');
+  else{ const soorten=[...new Set(l.items.map(i=>i.type))]; h+=soorten.map(s=>`<div class="kl-r">${s==='punt'?vorm(l.kleur):s==='lijn'?`<i style="background:${l.kleur};height:4px;border-radius:2px"></i>`:`<i style="background:${l.kleur};opacity:.5"></i>`}${s==='punt'?'punt':s==='lijn'?'route of lijn':'gebied'}</div>`).join(''); }
+  if(l.stijl==='bel' && l.grootteVeld){ const [a,b]=mlBereik(l); h+=`<div class="kl-n">Grootte: ${esc(l.grootteVeld)} (${nl0.format(a)} tot ${nl0.format(b)})</div>`; }
+  return h; }).join('');
+window.mlExport = () => ML.lagen.filter(l=>l.zicht && l.items.length).flatMap(l=> l.kleurVeld ? mlCats(l).map((v,i)=>({c:ML_KLEUREN[i%ML_KLEUREN.length], l:l.naam+': '+v})) : [{c:l.kleur, l:l.naam+' (eigen kaartlaag)'}]);
+
+/* -- paneel -- */
+function mlTel(l){ const t=s=>l.items.filter(i=>i.type===s).length, p=t('punt'), r=t('lijn'), v=t('vlak');
+  return [p?`${nl0.format(p)} ${p===1?'punt':'punten'}`:'', r?`${r} ${r===1?'route':'routes'}`:'', v?`${v} ${v===1?'gebied':'gebieden'}`:''].filter(Boolean).join(' · ') || 'nog leeg'; }
+function mlVelden(l, getal){ const k=new Set(); for(const it of l.items) for(const [a,b] of Object.entries(it.props||{})) if(!getal || mlGetal(b)!=null) k.add(a); return [...k].filter(a=>!/^(lat|lon|lng|latitude|longitude|x|y)$/i.test(a)); }
+function mlRender(){
+  const v=document.querySelector('#nwPanelen [data-p=mijn]'); if(!v) return;
+  v.innerHTML=`<p class="nw-intro" style="margin-bottom:10px">Maak je eigen kaartlaag met stippen, routes en gebieden, of lees een lijst in. Je lagen staan <b>alleen in deze browser</b>. Wil je ze delen of op een andere computer openen? Kies dan ‘Bewaar als bestand’.</p>
+    <div class="ml-knoppen"><button type="button" class="btn" id="mlNieuw">${mlIc('ster','#fff',15)} Nieuwe kaartlaag</button><button type="button" class="btn licht" id="mlInlees">Lijst of bestand inlezen</button></div>
+    <p class="note" id="mlMelding" hidden></p>
+    <div id="mlLijst">${ML.lagen.length ? ML.lagen.map(l=>`<div class="ml-laag${mlBewerkId===l.id?' bew':''}" data-id="${l.id}">
+      <div class="ml-kop"><span class="ml-lic" style="background:${l.kleur}">${mlIc(l.icoon,'#fff',18,2)}</span><span class="ml-tit"><b>${esc(l.naam)}</b><small>${mlTel(l)}</small></span>
+        <button type="button" class="ml-oog" data-a="zicht" aria-pressed="${!!l.zicht}" title="${l.zicht?'Verbergen':'Tonen'}" aria-label="${l.zicht?'Laag verbergen':'Laag tonen'}">${mlIc(l.zicht?'oog':'oogdicht','currentColor',18)}</button></div>
+      <div class="ml-acties"><button type="button" data-a="bewerk">${mlBewerkId===l.id?'Klaar met bewerken':'Bewerken'}</button><button type="button" data-a="stijl" aria-expanded="${l.open==='stijl'}">Stijl</button><button type="button" data-a="zoom">Zoom naar</button><button type="button" data-a="bewaar">Bewaar als bestand</button><button type="button" data-a="weg">Verwijderen</button></div>
+      ${l.open==='stijl'?mlStijlHtml(l):''}</div>`).join('') : `<div class="ml-leeg">Nog geen eigen kaartlagen. Begin met een nieuwe laag, of lees een lijst met adressen in (bijvoorbeeld uit Excel).</div>`}</div>
+    ${ML.lagen.length>1?`<button type="button" class="btn licht" id="mlAllesBewaar" style="margin-top:6px">Alle lagen bewaren als één bestand</button>`:''}
+    <div class="nw-sub" style="margin-top:18px">Een bestand openen</div><p class="note" style="margin:0">Een eerder bewaard bestand of een GeoJSON- of KML-bestand (bijvoorbeeld uit Google My Maps) kun je openen via ‘Lijst of bestand inlezen’.</p>`;
+  $('mlNieuw').onclick=()=>{ const l={id:mlId(), naam:'Nieuwe kaartlaag '+(ML.lagen.length+1), kleur:ML_KLEUREN[ML.lagen.length%ML_KLEUREN.length], icoon:'pin', stijl:'pin', zicht:true, labels:false, items:[], open:'stijl'};
+    ML.lagen.unshift(l); mlBewaar(); mlStartBewerk(l.id); };
+  $('mlInlees').onclick=mlImportOpen;
+  if($('mlAllesBewaar')) $('mlAllesBewaar').onclick=()=>mlBestand(ML.lagen, 'mijn-kaartlagen');
+  v.querySelectorAll('.ml-laag').forEach(d=>{ const l=mlLaag(d.dataset.id);
+    d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a;
+      if(a==='zicht'){ l.zicht=!l.zicht; mlBewaar(); mlAlles(); }
+      else if(a==='bewerk'){ if(mlBewerkId===l.id) mlStopBewerk(); else mlStartBewerk(l.id); }
+      else if(a==='stijl'){ l.open=l.open==='stijl'?null:'stijl'; mlBewaar(); mlRender(); }
+      else if(a==='zoom'){ const g=mlGroep[l.id]; if(g && l.items.length){ const b2=L.featureGroup(g.getLayers()).getBounds(); if(b2.isValid()) map.fitBounds(b2,{padding:[40,40],maxZoom:16}); } }
+      else if(a==='bewaar') mlBestand([l], l.naam);
+      else if(a==='weg'){ if(confirm(`Kaartlaag ‘${l.naam}’ met ${mlTel(l)} verwijderen? Dit kan niet ongedaan worden gemaakt (tenzij je hem als bestand hebt bewaard).`)){ if(mlBewerkId===l.id) mlStopBewerk(); if(mlGroep[l.id]) map.removeLayer(mlGroep[l.id]); ML.lagen=ML.lagen.filter(x=>x!==l); mlBewaar(); mlAlles(); } }
+    });
+    const st=d.querySelector('.ml-stijl'); if(st) mlStijlKoppel(l, st);
+  });
+}
+function mlStijlHtml(l){
+  const vk=mlVelden(l,false), vg=mlVelden(l,true);
+  return `<div class="ml-stijl">
+    <label class="ml-veld">Naam<input type="text" data-s="naam" value="${esc(l.naam)}"></label>
+    <div class="ml-veld">Weergave van punten<div class="ml-seg">${[['pin','Pin met icoon'],['stip','Stip'],['bel','Bel naar waarde']].map(([k,n])=>`<button type="button" data-st="${k}" aria-pressed="${l.stijl===k}">${n}</button>`).join('')}</div></div>
+    <div class="ml-veld">Kleur<div class="ml-kleuren">${ML_KLEUREN.map(c=>`<button type="button" data-k="${c}" style="background:${c}" aria-pressed="${l.kleur===c}" aria-label="Kleur ${c}"></button>`).join('')}</div></div>
+    ${l.stijl==='pin'?`<div class="ml-veld">Icoon<div class="ml-icons">${Object.keys(ML_IC).map(n=>`<button type="button" data-i="${n}" aria-pressed="${l.icoon===n}" title="${ML_IC_NAAM[n]}">${mlIc(n,'currentColor',16)}</button>`).join('')}</div></div>`:''}
+    ${vk.length?`<label class="ml-veld">Kleur volgens<select data-s="kleurVeld"><option value="">één kleur</option>${vk.map(k=>`<option ${l.kleurVeld===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label>`:''}
+    ${l.stijl==='bel'&&vg.length?`<label class="ml-veld">Grootte volgens<select data-s="grootteVeld"><option value="">gelijk</option>${vg.map(k=>`<option ${l.grootteVeld===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label>`:''}
+    <label class="ml-check"><input type="checkbox" data-s="labels" ${l.labels?'checked':''}> Namen op de kaart tonen</label></div>`;
+}
+function mlStijlKoppel(l, st){
+  const her=()=>{ mlBewaar(); mlTeken(l); updateMapLegend(); };
+  st.querySelector('[data-s=naam]').onchange=e=>{ l.naam=e.target.value.trim()||l.naam; mlBewaar(); mlRender(); mlBalkTekst(); updateMapLegend(); };
+  st.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ l.stijl=b.dataset.st; her(); mlRender(); });
+  st.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ l.kleur=b.dataset.k; her(); mlRender(); });
+  st.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ l.icoon=b.dataset.i; her(); mlRender(); });
+  st.querySelectorAll('select[data-s]').forEach(s=>s.onchange=()=>{ l[s.dataset.s]=s.value||null; her(); mlRender(); });
+  st.querySelector('[data-s=labels]').onchange=e=>{ l.labels=e.target.checked; her(); };
+}
+
+/* -- bewerken: stip, route, gebied -- */
+function mlBalkTekst(){ const l=mlLaag(mlBewerkId); if(l) $('mlBalkNaam').textContent=l.naam; }
+function mlStartBewerk(id){
+  if(mlBewerkId && mlBewerkId!==id) mlStopBewerk(true);
+  mlBewerkId=id; const l=mlLaag(id); l.zicht=true; mlBalkTekst(); $('mlBalk').hidden=false; mlKiesTool('punt'); mlAlles();
+}
+function mlStopBewerk(stil){
+  mlKiesTool(null); const oud=mlBewerkId; mlBewerkId=null; $('mlBalk').hidden=true; mlFormSluit();
+  if(oud){ const l=mlLaag(oud); if(l) mlTeken(l); } if(!stil){ updateMapLegend(); if(nwOpen==='mijn') mlRender(); }
+}
+function mlKiesTool(t){
+  mlTool=t; mlTemp=[]; if(mlTempLaag){ map.removeLayer(mlTempLaag); mlTempLaag=null; }
+  document.querySelectorAll('#mlBalk [data-t]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.t===t));
+  map.getContainer().classList.toggle('ml-tekenen', !!t);
+  if(t) map.doubleClickZoom.disable(); else map.doubleClickZoom.enable();
+  $('mlKlaarLijn').hidden=true;
+  $('mlHint').textContent = t==='punt' ? 'Klik op de kaart om een punt te zetten.' : t==='lijn' ? 'Klik punten voor de route. Dubbelklik of ‘Lijn afmaken’ om te stoppen.' : t==='vlak' ? 'Klik de hoeken van het gebied. Dubbelklik of ‘Gebied afmaken’ om te stoppen.' : 'Klik op een punt, route of gebied om het aan te passen.';
+}
+function mlTempTeken(){
+  if(mlTempLaag) map.removeLayer(mlTempLaag);
+  const l=mlLaag(mlBewerkId), c=l?l.kleur:'#5b0065';
+  mlTempLaag = L.layerGroup([mlTool==='vlak' && mlTemp.length>2 ? L.polygon(mlTemp,{pane:'mijn',color:c,weight:2,dashArray:'5 5',fillOpacity:.15}) : L.polyline(mlTemp,{pane:'mijn',color:c,weight:3,dashArray:'5 6'}),
+    ...mlTemp.map(p=>L.circleMarker(p,{pane:'mijn',radius:4,color:'#fff',weight:1.5,fillColor:c,fillOpacity:1}))]).addTo(map);
+  const genoeg = mlTemp.length >= (mlTool==='vlak'?3:2);
+  $('mlKlaarLijn').hidden=!genoeg; $('mlKlaarLijn').textContent = mlTool==='vlak' ? 'Gebied afmaken' : 'Lijn afmaken';
+}
+function mlAfmaken(){
+  const l=mlLaag(mlBewerkId); if(!l || mlTemp.length < (mlTool==='vlak'?3:2)) return;
+  const it={id:mlId(), type:mlTool, ll:mlTemp.map(p=>[+p[0].toFixed(6),+p[1].toFixed(6)]), titel:'', tekst:'', props:{}};
+  l.items.push(it); mlBewaar(); const t=mlTool; mlKiesTool(t); mlTeken(l); updateMapLegend(); mlForm(l, it, true);
+}
+map.on('click', e=>{
+  if(!mlTool || !mlBewerkId) return;
+  const l=mlLaag(mlBewerkId), p=[e.latlng.lat, e.latlng.lng];
+  if(mlTool==='punt'){ const it={id:mlId(), type:'punt', ll:[+p[0].toFixed(6),+p[1].toFixed(6)], titel:'', tekst:'', props:{}}; l.items.push(it); mlBewaar(); mlTeken(l); updateMapLegend(); mlForm(l, it, true); }
+  else { mlTemp.push(p); mlTempTeken(); }
+});
+map.on('dblclick', e=>{ if(mlTool==='lijn' || mlTool==='vlak'){ L.DomEvent.stop(e); mlTemp.pop(); mlAfmaken(); } });
+function mlForm(l, it, nieuw){
+  mlItemOpen={l, it, nieuw}; const f=$('mlForm');
+  f.innerHTML=`<div class="ml-fkop"><b>${nieuw?'Nieuw':'Bewerk'}: ${it.type==='punt'?'punt':it.type==='lijn'?'route':'gebied'}</b><button type="button" class="tk-knop" id="mlFormX" aria-label="Sluiten">✕</button></div>
+    <label class="ml-veld">Titel<input type="text" id="mlFTitel" value="${esc(it.titel||'')}" placeholder="Bijvoorbeeld: Proef onderwaterdrainage"></label>
+    <label class="ml-veld">Toelichting<textarea id="mlFTekst" rows="3" placeholder="Wat wil je vertellen bij deze plek?">${esc(it.tekst||'')}</textarea></label>
+    <label class="ml-veld">Link (optioneel)<input type="url" id="mlFLink" value="${esc(it.link||'')}" placeholder="https://"></label>
+    ${it.type==='punt' && l.stijl==='pin'?`<div class="ml-veld">Icoon<div class="ml-icons">${Object.keys(ML_IC).map(n=>`<button type="button" data-i="${n}" aria-pressed="${(it.icoon||l.icoon)===n}" title="${ML_IC_NAAM[n]}">${mlIc(n,'currentColor',16)}</button>`).join('')}</div></div>`:''}
+    <div class="ml-veld">Kleur<div class="ml-kleuren"><button type="button" data-k="" class="ml-kauto" aria-pressed="${!it.kleur}" title="Kleur van de laag">laag</button>${ML_KLEUREN.map(c=>`<button type="button" data-k="${c}" style="background:${c}" aria-pressed="${it.kleur===c}" aria-label="Kleur ${c}"></button>`).join('')}</div></div>
+    ${Object.keys(it.props||{}).length?`<details class="ml-props"><summary>Gegevens uit de lijst (${Object.keys(it.props).length})</summary><table>${Object.entries(it.props).map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table></details>`:''}
+    <div class="ml-fknop"><button type="button" class="btn licht" id="mlFWeg">Verwijderen</button><button type="button" class="btn" id="mlFOk">Opslaan</button></div>`;
+  f.hidden=false; setTimeout(()=>$('mlFTitel').focus(),30);
+  let ic=it.icoon||null, kl=it.kleur||null;
+  f.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ ic=b.dataset.i; f.querySelectorAll('[data-i]').forEach(x=>x.setAttribute('aria-pressed', x===b)); });
+  f.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ kl=b.dataset.k||null; f.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed', x===b)); });
+  $('mlFormX').onclick=()=>mlFormSluit();
+  $('mlFOk').onclick=()=>{ it.titel=$('mlFTitel').value.trim(); it.tekst=$('mlFTekst').value.trim(); it.link=$('mlFLink').value.trim()||undefined; if(ic) it.icoon=ic; it.kleur=kl||undefined; mlBewaar(); mlTeken(l); updateMapLegend(); mlFormSluit(); if(nwOpen==='mijn') mlRender(); };
+  $('mlFWeg').onclick=()=>{ l.items=l.items.filter(x=>x!==it); mlBewaar(); mlTeken(l); updateMapLegend(); mlFormSluit(); if(nwOpen==='mijn') mlRender(); };
+  $('mlFTitel').onkeydown=e=>{ if(e.key==='Enter') $('mlFOk').click(); };
+}
+function mlFormSluit(){ $('mlForm').hidden=true; mlItemOpen=null; }
+document.addEventListener('keydown', e=>{ if(e.key!=='Escape' || !mlBewerkId) return;
+  if(!$('mlForm').hidden){ mlFormSluit(); e.stopImmediatePropagation(); } else if(mlTemp.length){ mlKiesTool(mlTool); e.stopImmediatePropagation(); } }, true);
+
+/* -- bewaren en openen als bestand (GeoJSON, met de instellingen van de laag erbij) -- */
+function mlNaarGeo(lagen){
+  const feat=[]; for(const l of lagen) for(const it of l.items){
+    const xy=p=>[p[1],p[0]], geom = it.type==='punt' ? {type:'Point', coordinates:xy(it.ll)} : it.type==='lijn' ? {type:'LineString', coordinates:it.ll.map(xy)} : {type:'Polygon', coordinates:[[...it.ll, it.ll[0]].map(xy)]};
+    feat.push({type:'Feature', geometry:geom, properties:{laag:l.naam, titel:it.titel||'', toelichting:it.tekst||'', link:it.link||'', icoon:it.icoon||'', kleur:it.kleur||'', ...(it.props||{})}}); }
+  return {type:'FeatureCollection', regiokaart:{versie:1, bewaard:new Date().toISOString().slice(0,10), lagen:lagen.map(({items, open, ...rest})=>rest)}, features:feat};
+}
+function mlBestand(lagen, naam){ saveFile(`kaartlaag-${slug(naam)||'mijn'}.geojson`, new Blob([JSON.stringify(mlNaarGeo(lagen), null, 1)], {type:'application/geo+json'})); }
+function mlUitGeo(gj, naamBestand){
+  const meta = gj.regiokaart && Array.isArray(gj.regiokaart.lagen) ? gj.regiokaart.lagen : null, nieuw=[];
+  const perNaam={};
+  const maakLaag = (m, i) => { const l={id:mlId(), naam:(m&&m.naam)||naamBestand||'Ingelezen kaartlaag', kleur:(m&&m.kleur)||ML_KLEUREN[(ML.lagen.length+i)%ML_KLEUREN.length], icoon:(m&&m.icoon)||'pin', stijl:(m&&m.stijl)||'pin', zicht:true, labels:!!(m&&m.labels), kleurVeld:(m&&m.kleurVeld)||null, grootteVeld:(m&&m.grootteVeld)||null, items:[]}; nieuw.push(l); return l; };
+  if(meta) meta.forEach((m,i)=>{ perNaam[m.naam]=maakLaag(m,i); });
+  const standaard = () => perNaam.__ || (perNaam.__=maakLaag(null,0));
+  const vast = new Set(['laag','titel','toelichting','link','icoon','kleur','name','naam','description','omschrijving']);
+  for(const f of (gj.features||[])){
+    if(!f.geometry) continue; const p=f.properties||{}, l=(meta && perNaam[p.laag]) || standaard();
+    const props={}; for(const [k,v] of Object.entries(p)) if(!vast.has(k) && v!=null && typeof v!=='object') props[k]=v;
+    const basis={id:mlId(), titel:p.titel||p.name||p.naam||'', tekst:p.toelichting||p.description||p.omschrijving||'', link:p.link||undefined, icoon:p.icoon||undefined, kleur:p.kleur||undefined, props};
+    const yx=c=>[+(+c[1]).toFixed(6), +(+c[0]).toFixed(6)], G=f.geometry;
+    if(G.type==='Point') l.items.push({...basis, type:'punt', ll:yx(G.coordinates)});
+    else if(G.type==='MultiPoint') G.coordinates.forEach(c=>l.items.push({...basis, id:mlId(), type:'punt', ll:yx(c)}));
+    else if(G.type==='LineString') l.items.push({...basis, type:'lijn', ll:G.coordinates.map(yx)});
+    else if(G.type==='MultiLineString') G.coordinates.forEach(c=>l.items.push({...basis, id:mlId(), type:'lijn', ll:c.map(yx)}));
+    else if(G.type==='Polygon') l.items.push({...basis, type:'vlak', ll:G.coordinates[0].slice(0,-1).map(yx)});
+    else if(G.type==='MultiPolygon') G.coordinates.forEach(c=>l.items.push({...basis, id:mlId(), type:'vlak', ll:c[0].slice(0,-1).map(yx)}));
+  }
+  return nieuw.filter(l=>l.items.length);
+}
+function mlUitKml(tekst, naam){
+  const d=new DOMParser().parseFromString(tekst,'text/xml'), feats=[];
+  const co=s=>s.trim().split(/\s+/).map(t=>t.split(',').map(Number)).filter(c=>c.length>=2 && isFinite(c[0]));
+  for(const pm of d.getElementsByTagName('Placemark')){
+    const g=(t)=>pm.getElementsByTagName(t)[0], nm=(g('name')||{}).textContent||'', ds=((g('description')||{}).textContent||'').replace(/<[^>]+>/g,' ').trim();
+    const props={name:nm, description:ds};
+    for(const dt of pm.getElementsByTagName('Data')){ const v=dt.getElementsByTagName('value')[0]; if(v) props[dt.getAttribute('name')]=v.textContent; }
+    for(const pt of pm.getElementsByTagName('Point')) feats.push({type:'Feature', properties:props, geometry:{type:'Point', coordinates:co(pt.getElementsByTagName('coordinates')[0].textContent)[0]}});
+    for(const ls of pm.getElementsByTagName('LineString')) feats.push({type:'Feature', properties:props, geometry:{type:'LineString', coordinates:co(ls.getElementsByTagName('coordinates')[0].textContent)}});
+    for(const pg of pm.getElementsByTagName('Polygon')){ const c=pg.getElementsByTagName('coordinates')[0]; if(c) feats.push({type:'Feature', properties:props, geometry:{type:'Polygon', coordinates:[co(c.textContent)]}}); }
+  }
+  return mlUitGeo({type:'FeatureCollection', features:feats}, naam);
+}
+
+/* -- inlezen: geplakte cellen uit Excel of een CSV, met adressen, postcodes, coördinaten of buurtcodes -- */
+function mlCsv(tekst){
+  tekst=tekst.replace(/^﻿/,'').replace(/\r\n?/g,'\n').trim(); if(!tekst) return null;
+  const eerste=tekst.split('\n')[0], sep=['\t',';',','].map(s=>[s, eerste.split(s).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rijen=[]; let rij=[], veld='', q=false;
+  for(let i=0;i<tekst.length;i++){ const c=tekst[i];
+    if(q){ if(c==='"'){ if(tekst[i+1]==='"'){ veld+='"'; i++; } else q=false; } else veld+=c; }
+    else if(c==='"') q=true; else if(c===sep){ rij.push(veld.trim()); veld=''; } else if(c==='\n'){ rij.push(veld.trim()); rijen.push(rij); rij=[]; veld=''; } else veld+=c; }
+  rij.push(veld.trim()); rijen.push(rij);
+  const kop=rijen.shift().map((k,i)=>k||('kolom '+(i+1)));
+  return {kop, rijen:rijen.filter(r=>r.some(x=>x!=='')).slice(0,2000)};
+}
+const ML_RADEN = {lat:/^(lat|latitude|breedte(graad)?|y_?wgs)$/i, lon:/^(lon|lng|long|longitude|lengte(graad)?|x_?wgs)$/i, adres:/(adres|straat|address)/i, plaats:/(plaats|woonplaats|stad|gemeente|city)/i,
+  postcode:/^(postcode|pc|zip)/i, huisnr:/(huisn|nummer|nr$)/i, buurt:/(buurtcode|bu_code|code)/i, naam:/(naam|name|titel|project|omschrijving)/i};
+function mlRaad(kop, sleutel, verbied=[]){ const i=kop.findIndex(k=>ML_RADEN[sleutel].test(k) && !verbied.includes(k)); return i<0?'':kop[i]; }
+function mlImportOpen(){
+  mlImportData=null; const m=$('mlImport'); m.hidden=false;
+  $('mlImpIn').innerHTML=`<p class="ml-stap"><b>1</b> Plak cellen uit Excel (met de kopregel), of kies een bestand.</p>
+    <textarea id="mlPlak" rows="7" placeholder="Naam&#9;Adres&#9;Plaats&#9;Soort&#10;Project A&#9;Markt 1&#9;Gouda&#9;Wonen"></textarea>
+    <div class="ml-knoppen"><label class="btn licht ml-file">Bestand kiezen<input type="file" id="mlFile" accept=".csv,.txt,.tsv,.geojson,.json,.kml" hidden></label><button type="button" class="btn" id="mlPlakOk">Verder</button></div>
+    <p class="note" style="margin:8px 0 0">Werkt met CSV (ook uit Excel: ‘Opslaan als CSV’), geplakte cellen, GeoJSON (ook een eerder bewaarde kaartlaag) en KML (bijvoorbeeld uit Google My Maps). De gegevens blijven in deze browser.</p>`;
+  $('mlPlakOk').onclick=()=>mlImportTabel(mlCsv($('mlPlak').value), 'Geplakte lijst');
+  $('mlFile').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const naam=f.name.replace(/\.[^.]+$/,'');
+    f.text().then(t=>{
+      if(/\.(geojson|json)$/i.test(f.name)){ let gj; try{ gj=JSON.parse(t); }catch(x){ return mlImpFout('Dit bestand is geen geldige GeoJSON.'); } mlToevoegen(mlUitGeo(gj, naam)); }
+      else if(/\.kml$/i.test(f.name)) mlToevoegen(mlUitKml(t, naam));
+      else mlImportTabel(mlCsv(t), naam);
+    }); };
+  setTimeout(()=>$('mlPlak').focus(),30);
+}
+function mlImpFout(t){ $('mlImpIn').insertAdjacentHTML('beforeend', `<p class="ml-fout">${esc(t)}</p>`); }
+function mlToevoegen(lagen){
+  if(!lagen.length) return mlImpFout('Er stonden geen punten, lijnen of gebieden in dit bestand.');
+  ML.lagen.unshift(...lagen); mlBewaar(); $('mlImport').hidden=true; mlAlles();
+  const g=L.featureGroup(lagen.flatMap(l=>mlGroep[l.id]?mlGroep[l.id].getLayers():[])); if(g.getLayers().length) map.fitBounds(g.getBounds(),{padding:[40,40],maxZoom:15});
+  if(nwOpen!=='mijn') nwPaneel('mijn'); mlMelding(`${lagen.length===1?'Kaartlaag':lagen.length+' kaartlagen'} ingelezen: ${lagen.map(l=>l.naam+' ('+mlTel(l)+')').join(', ')}.`);
+}
+function mlImportTabel(T, naam){
+  if(!T || !T.rijen.length) return mlImpFout('Er staat geen tabel met een kopregel en minstens één rij.');
+  mlImportData={T, naam}; const k=T.kop, opt=(sel)=>`<option value="">–</option>`+k.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('');
+  const la=mlRaad(k,'lat'), lo=mlRaad(k,'lon'), pc=mlRaad(k,'postcode'), bu=k.find(x=>/^bu_?code$|^buurtcode$/i.test(x))||'';
+  const wijze = la&&lo ? 'coord' : bu ? 'buurt' : pc && mlRaad(k,'huisnr') ? 'postcode' : 'adres';
+  $('mlImpIn').innerHTML=`<p class="ml-stap"><b>2</b> Kolommen koppelen · ${nl0.format(T.rijen.length)} rijen</p>
+    <div class="ml-tabelvak"><table><tr>${k.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${T.rijen.slice(0,5).map(r=>`<tr>${k.map((_,i)=>`<td>${esc(r[i]||'')}</td>`).join('')}</tr>`).join('')}</table></div>
+    <div class="ml-raster">
+      <label class="ml-veld">Naam van de laag<input type="text" id="mlINaam" value="${esc(naam)}"></label>
+      <label class="ml-veld">Waar ligt elk punt?<select id="mlIWijze"><option value="adres" ${wijze==='adres'?'selected':''}>Adres (en plaats): opzoeken bij PDOK</option><option value="postcode" ${wijze==='postcode'?'selected':''}>Postcode en huisnummer: opzoeken bij PDOK</option><option value="coord" ${wijze==='coord'?'selected':''}>Breedte- en lengtegraad</option><option value="buurt" ${wijze==='buurt'?'selected':''}>Buurtcode (BU…): midden van de buurt</option></select></label>
+      <label class="ml-veld" data-w="adres">Kolom adres<select id="mlIAdres">${opt(mlRaad(k,'adres'))}</select></label>
+      <label class="ml-veld" data-w="adres">Kolom plaats<select id="mlIPlaats">${opt(mlRaad(k,'plaats'))}</select></label>
+      <label class="ml-veld" data-w="postcode">Kolom postcode<select id="mlIPc">${opt(pc)}</select></label>
+      <label class="ml-veld" data-w="postcode">Kolom huisnummer<select id="mlINr">${opt(mlRaad(k,'huisnr'))}</select></label>
+      <label class="ml-veld" data-w="coord">Kolom breedtegraad (lat)<select id="mlILat">${opt(la)}</select></label>
+      <label class="ml-veld" data-w="coord">Kolom lengtegraad (lon)<select id="mlILon">${opt(lo)}</select></label>
+      <label class="ml-veld" data-w="buurt">Kolom buurtcode<select id="mlIBu">${opt(bu)}</select></label>
+      <label class="ml-veld">Kolom met de naam van elk punt<select id="mlITitel">${opt(mlRaad(k,'naam',[mlRaad(k,'adres'),mlRaad(k,'plaats')]))}</select></label>
+      <label class="ml-veld">Kleur volgens (optioneel)<select id="mlIKleur">${opt('')}</select></label>
+      <label class="ml-veld">Grootte volgens een getal (optioneel)<select id="mlIGroot">${opt('')}</select></label>
+    </div>
+    <div class="ml-knoppen"><button type="button" class="btn licht" id="mlITerug">Terug</button><button type="button" class="btn" id="mlIOk">Op de kaart zetten</button></div><p class="note" id="mlIStatus" aria-live="polite"></p>`;
+  const sync=()=>{ const w=$('mlIWijze').value; document.querySelectorAll('#mlImpIn [data-w]').forEach(e=>e.hidden=e.dataset.w!==w); }; sync();
+  $('mlIWijze').onchange=sync; $('mlITerug').onclick=mlImportOpen; $('mlIOk').onclick=mlImportUitvoeren;
+}
+// adres opzoeken bij PDOK; PDOK geeft altijd een 'beste gok', dus straat (of postcode) en plaats moeten in het antwoord terugkomen
+const mlNorm = t => String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+async function mlZoekAdres(q, straat, plaats){
+  const r=await fetch(PDOK_LS+'free?'+new URLSearchParams({q, fq:'type:adres', rows:1, fl:'centroide_ll,weergavenaam,woonplaatsnaam,straatnaam,postcode'})); const d=await r.json();
+  const doc=d.response&&d.response.docs[0]; if(!doc) return null;
+  const w=mlNorm(doc.weergavenaam), st=mlNorm(straat).replace(/\d.*$/,'').trim(), pl=mlNorm(plaats);
+  if(st && !w.includes(st.split(' ')[0])) return null;
+  if(pl && !(mlNorm(doc.woonplaatsnaam).includes(pl) || pl.includes(mlNorm(doc.woonplaatsnaam)) || w.includes(pl))) return null;
+  const m=/POINT\(([\d.]+) ([\d.]+)\)/.exec(doc.centroide_ll); return m?[+(+m[2]).toFixed(6), +(+m[1]).toFixed(6)]:null;
+}
+async function mlImportUitvoeren(){
+  const {T}=mlImportData, k=T.kop, kol=id=>{ const v=$(id).value; return v?k.indexOf(v):-1; }, w=$('mlIWijze').value, st=$('mlIStatus');
+  const iT=kol('mlITitel'), iK=kol('mlIKleur'), iG=kol('mlIGroot');
+  const l={id:mlId(), naam:$('mlINaam').value.trim()||'Ingelezen lijst', kleur:ML_KLEUREN[ML.lagen.length%ML_KLEUREN.length], icoon:'pin', stijl:iG>=0?'bel':'pin', zicht:true, labels:false,
+    kleurVeld:iK>=0?k[iK]:null, grootteVeld:iG>=0?k[iG]:null, items:[]};
+  const mis=[]; $('mlIOk').disabled=true;
+  const ll = async r => {
+    if(w==='coord'){ const a=mlGetal(r[kol('mlILat')]), b=mlGetal(r[kol('mlILon')]); if(a==null||b==null) return null; const lat=Math.abs(a)>Math.abs(b)?a:b, lon=Math.abs(a)>Math.abs(b)?b:a; return lat>50&&lat<54&&lon>3&&lon<8?[lat,lon]:null; }
+    if(w==='buurt'){ const c=(r[kol('mlIBu')]||'').trim().toUpperCase(), f=buurten.features.find(x=>x.properties.buurtcode===c || x.properties.buurtcode==='BU'+c); if(!f) return null; const p=L.geoJSON(f).getBounds().getCenter(); return [+p.lat.toFixed(6), +p.lng.toFixed(6)]; }
+    const pc=(r[kol('mlIPc')]||'').replace(/\s/g,''), adres=r[kol('mlIAdres')]||'', plaats=kol('mlIPlaats')>=0?r[kol('mlIPlaats')]||'':'';
+    const q = w==='postcode' ? `${pc} ${r[kol('mlINr')]||''}` : `${adres} ${plaats}`;
+    if(!q.trim()) return null;
+    try{ return w==='postcode' ? await mlZoekAdres(q.trim(), pc.slice(0,4), '') : await mlZoekAdres(q.trim(), adres, plaats); }catch(e){ throw new Error('net'); }
+  };
+  try{
+    for(let i=0;i<T.rijen.length;i+=6){
+      const deel=T.rijen.slice(i,i+6), res=await Promise.all(deel.map(ll));
+      deel.forEach((r,j)=>{ const titel=iT>=0?r[iT]:'', props={}; k.forEach((x,c)=>{ if(r[c]!=null && r[c]!=='') props[x]=r[c]; });
+        if(res[j]) l.items.push({id:mlId(), type:'punt', ll:res[j], titel, tekst:'', props}); else mis.push(titel||('rij '+(i+j+2))); });
+      st.textContent=`Bezig: ${Math.min(i+6,T.rijen.length)} van ${T.rijen.length}…`;
+    }
+  }catch(e){ $('mlIOk').disabled=false; st.textContent='Adressen opzoeken lukt niet: er is geen verbinding met PDOK (in de claude.ai-versie kan dat niet). Gebruik coördinaten of buurtcodes, of open de kaart in een gewone browser.'; return; }
+  $('mlIOk').disabled=false;
+  if(!l.items.length){ st.textContent='Geen enkele rij gevonden. Controleer de gekozen kolommen.'; return; }
+  mlToevoegen([l]);
+  if(mis.length) mlMelding(`${l.naam}: ${nl0.format(l.items.length)} van ${nl0.format(T.rijen.length)} gevonden. Niet gevonden: ${mis.slice(0,8).join(', ')}${mis.length>8?' en nog '+(mis.length-8):''}. Zet die zelf op de kaart via Bewerken.`);
+}
+// knoppen van de bewerkbalk en het inleesvenster
+document.querySelectorAll('#mlBalk [data-t]').forEach(b=>b.onclick=()=>mlKiesTool(mlTool===b.dataset.t?null:b.dataset.t));
+$('mlKlaarLijn').onclick=mlAfmaken;
+$('mlBalkKlaar').onclick=()=>mlStopBewerk();
+$('mlImportX').onclick=()=>{ $('mlImport').hidden=true; };
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('mlImport').hidden){ $('mlImport').hidden=true; e.stopImmediatePropagation(); } }, true);
+mlAlles();
 
 /* ---------- Kaartverhaal (demo, 29-11-2026): scrollen door vijf hoofdstukken, de kaart verandert mee ---------- */
 let vhKaart=null, vhLaag=null, vhNu=-1, vhHoofdstukken=[];
