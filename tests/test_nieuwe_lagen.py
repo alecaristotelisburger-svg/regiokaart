@@ -51,6 +51,7 @@ with sync_playwright() as p:
         exp = pg.evaluate("activeLayers().length")
         naam = pg.evaluate(f"NIEUW_LAGEN.find(n=>n.id==='{l}').naam")
         check(f'{l}: legenda en export', exp > 0 and len(leg) > 10, naam)
+        check(f'{l}: legenda zonder afbeelding', pg.evaluate("$('kaartLegenda').querySelectorAll('img').length===0 && document.querySelectorAll('#secLagen img').length===0"))
         pg.evaluate(f"(()=>{{const i=$('{l}'); i.checked=false; i.dispatchEvent(new Event('change',{{bubbles:true}}));}})()")
     # link: laag + keuze worden bewaard en teruggelezen
     pg.evaluate("(()=>{const r=document.querySelector('input[name=funderingmode][value=droogte]'); r.checked=true; r.dispatchEvent(new Event('change'));})()")
@@ -83,6 +84,8 @@ with sync_playwright() as p:
     check('gemeentepagina: werkloosheid en toeristenbelasting', 'werkloosheid' in pg.locator('#gpWerk').inner_text() and 'Toeristenbelasting' in pg.locator('#gpWerk').inner_text())
     pg.locator('#gpJeugd').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(UIT, 'nieuw_jeugd.png'))
     pg.locator('#gpBanen').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(UIT, 'nieuw_banen.png'))
+    check('geen legenda-afbeeldingen meer in de data', pg.evaluate("!JSON.stringify([DATA.klimaat,DATA.bodem,DATA.nieuw,DATA.meer]).includes('data:image')"))
+    check('legenda AHN als kleurverloop', pg.evaluate("!!DATA.legendas.ahn.schaal && legHtml('ahn').includes('leg-balk')"))
     check('geen JavaScript-fouten', not errs, errs[:3])
     b.close()
 

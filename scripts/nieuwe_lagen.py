@@ -125,7 +125,7 @@ def wms():
     groepen = []
     for g in WMS:
         groepen.append({**{x: g[x] for x in g if x != 'kaarten'},
-                        'kaarten': [{'k': k, 'laag': laag, 'naam': n, 'uitleg': u, 'op': op, 'legenda': leg.get(laag)} for k, laag, n, u, op in g['kaarten']]})
+                        'kaarten': [{'k': k, 'laag': laag, 'naam': n, 'uitleg': u, 'op': op} for k, laag, n, u, op in g['kaarten']]})
     return groepen
 
 

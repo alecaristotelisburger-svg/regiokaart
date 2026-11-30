@@ -264,7 +264,13 @@
   .ok{color:#2f7a45;font-weight:600}.let{color:var(--warn);font-weight:600}
   .eigen details{margin-top:4px;font-size:12px;color:var(--ink2)}
   body:not(.dataview) #wissel{left:calc(360px + 54px)}  /* naast de zoomknoppen, rechts van het paneel */
-  .klimleg{max-width:100%;max-height:170px;display:block}
+  .leg-kop{font-size:11px;color:var(--muted);margin:0 0 4px}
+  .leg-schaal{margin:4px 0 2px;min-width:180px} .leg-balk{height:12px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(40,0,50,.08)}
+  .leg-ticks{position:relative;height:15px;font-size:10.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .leg-ticks span{position:absolute;top:2px;transform:translateX(-50%)} .leg-ticks span:first-child{transform:none} .leg-ticks span:last-child{transform:translateX(-100%)}
+  .leg-uit{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--muted)}
+  .legend.sub .kl-r{display:flex;align-items:center;gap:7px;padding:1.5px 0;font-size:12px}
+  .legend.sub .kl-r i{width:18px;height:11px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(40,0,50,.08)}
   .indlabel{background:rgba(255,255,255,.88);border:none;box-shadow:0 1px 3px rgba(0,0,0,.18);font:600 12px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);padding:2px 6px}
   .indlabel::before{display:none}
   /* Regio in één oogopslag */
@@ -292,7 +298,6 @@
   .indtab td:first-child{color:var(--muted);padding-right:8px}
   .indtab tr.aan td{color:var(--accent);font-weight:700}
   .indtab .indgm{font-weight:400;color:var(--muted)}
-  .kaartlegenda img{max-width:200px;max-height:140px;display:block;margin:2px 0 4px}
   .progtab td.op{color:#8a2486}.progtab td.neer{color:#b2302a}
   #panel .progtab{font-size:12.5px}
   #panel .progtab th,#panel .progtab td{padding:5px 6px}
@@ -1567,7 +1572,6 @@ async function loadOv(){
 }
 
 /* ---------- AHN-hoogte op klikpunt ---------- */
-let ahnLegend = null;
 async function queryAhn(latlng, pop, baseHtml){
   try{
     const p = map.latLngToContainerPoint(latlng), s = map.getSize(), b = map.getBounds();
@@ -1597,11 +1601,8 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
 $('lyrAhn').addEventListener('change', e=>{
   if(e.target.checked){
     ahn.addTo(map);
-    ahnLegend = L.control({position:'bottomright'});
-    ahnLegend.onAdd = ()=>{ const d=L.DomUtil.create('div','maplegend'); d.innerHTML='<b>Hoogte t.o.v. NAP</b><img alt="" src="https://service.pdok.nl/rws/ahn/wms/v1_0?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image/png&LAYER=dtm_05m">'; return d; };
-    ahnLegend.addTo(map);
     if($('lyrFill').checked){ $('lyrFill').checked=false; buurtLayer && buurtLayer.setStyle(styleBuurt); }
-  } else { map.removeLayer(ahn); if(ahnLegend) ahnLegend.remove(); }
+  } else map.removeLayer(ahn);
 });
 const BUS='#efbd4f', BUS_RAND='#9a7420';   // buslijnen geel (valt beter op)
 const busLines = L.geoJSON(DATA.buslines, {pane:'rail', style:{color:BUS,weight:3,opacity:.9,lineCap:'round',lineJoin:'round'},
@@ -1762,13 +1763,37 @@ const erfLayer = L.layerGroup([erfVlak, erfMon]);
   $('erfD').textContent = `${nl0.format(DATA.erfgoed.mon.length)} rijksmonumenten en ${g.length} beschermde stads- en dorpsgezichten (${g.map(f=>f.properties.n).join(', ')}). Bron: Rijksdienst voor het Cultureel Erfgoed.`; }
 $('lyrErf').addEventListener('change', e=>{ if(e.target.checked) erfLayer.addTo(map); else map.removeLayer(erfLayer); });
 
-// ---- Klimaat: lagen uit de Klimaateffectatlas (WMS; legenda zit in de pagina) ----
+// ---- Legenda's van de live kaartlagen als gewone HTML (30-11-2026, scripts/legendas.py → DATA.legendas) ----
+// Geen afbeeldingen meer: kleurvakjes in de huisstijl, of een kleurverloop bij een doorlopende schaal.
+const LEG = DATA.legendas || {};
+function legSw(c, soort){
+  const st = soort==='leeg' ? 'background:#fff;box-shadow:inset 0 0 0 1px #cfc6cc'
+    : soort==='streep' ? `background:#fff;border:1.5px dashed ${c};box-sizing:border-box`
+    : soort==='golf' ? `background:repeating-linear-gradient(135deg,${c} 0 1.5px,#fff 1.5px 4px);box-shadow:inset 0 0 0 1px ${c}`
+    : soort==='stip' ? `background:#fff;border:1.5px dotted ${c};box-sizing:border-box`
+    : soort==='lijn' ? `background:${c};height:3px` : `background:${c}`;
+  return `<i style="${st}"></i>`;
+}
+function legHtml(laag){
+  const L=LEG[laag]; if(!L) return '';
+  let h = L.kop ? `<div class="leg-kop">${L.kop}</div>` : '';
+  if(L.schaal){ const n=L.k.length, s=L.schaal, pos=i=>(i/(n-1)*100).toFixed(1)+'%';
+    return h+`<div class="leg-schaal"><div class="leg-balk" style="background:linear-gradient(90deg,${L.k.map((x,i)=>x[0]+' '+pos(i)).join(',')})"></div>`
+      +`<div class="leg-ticks">${s.ticks.map(([i,t])=>`<span style="left:${pos(i)}">${t}</span>`).join('')}</div>`
+      +`<div class="leg-uit"><span>${s.links}</span><span>${s.eenheid}</span><span>${s.rechts}</span></div></div>`; }
+  return h + L.k.map(([c,l,so])=>`<div class="kl-r">${legSw(c,so)}${l}</div>`).join('');
+}
+function legExport(laag, naam){
+  const L=LEG[laag]; if(!L) return [];
+  const k = L.schaal ? L.schaal.ticks.map(([i,t])=>[L.k[i][0], t+' '+L.schaal.eenheid]) : L.k.map(x=>[x[0], x[1]]);
+  return k.map(([c,l])=>({c, l:naam+': '+l}));
+}
+// ---- Klimaat: lagen uit de Klimaateffectatlas (WMS) ----
 const KLIM = DATA.klimaat.lagen;
 $('klimmode').innerHTML = KLIM.map((k,i)=>`<label><input type="radio" name="klimmode" value="${k.k}" ${i?'':'checked'}>${k.naam}</label>`).join('');
-const klimLagen = {}, klimImg = {};
+const klimLagen = {};
 for(const k of KLIM){
   klimLagen[k.k] = L.tileLayer.wms(DATA.klimaat.wms, {layers:k.laag, format:'image/png', transparent:true, opacity:k.op, pane:'nature', crossOrigin:'anonymous', attribution:'Klimaateffectatlas'});
-  klimImg[k.k] = new Image(); klimImg[k.k].src = k.legenda;
 }
 const klimMode = () => (document.querySelector('input[name=klimmode]:checked')||{}).value || KLIM[0].k;
 const klimInfo = () => KLIM.find(k=>k.k===klimMode());
@@ -1776,7 +1801,7 @@ function syncKlim(){
   const on=$('lyrKlim').checked;
   for(const k in klimLagen){ if(on && k===klimMode()) klimLagen[k].addTo(map); else map.removeLayer(klimLagen[k]); }
   $('klimLegend').hidden=!on;
-  if(on){ const k=klimInfo(); $('klimLegend').innerHTML=`<p class="note" style="margin:0 0 6px">${k.uitleg}</p><img alt="Legenda ${k.naam}" src="${k.legenda}" class="klimleg">`; }
+  if(on){ const k=klimInfo(); $('klimLegend').innerHTML=`<p class="note" style="margin:0 0 6px">${k.uitleg}</p>${legHtml(k.laag)}`; }
   updateMapLegend();
 }
 $('lyrKlim').addEventListener('change', syncKlim);
@@ -1795,22 +1820,22 @@ const nieuwBlok = $('nieuwLagenIn');
 const nwWms = {};
 for(const g of [...(NW.wms||[]), ...((DATA.meer||{}).wms||[])]){
   nieuwBlok.insertAdjacentHTML('beforeend', nieuwRij(g.id, g.naam, g.uitleg+' Werkt alleen in een gewone browser.') + `<div class="vzcats" id="${g.k}mode">${g.kaarten.map((k,i)=>`<label><input type="radio" name="${g.k}mode" value="${k.k}" ${i?'':'checked'}>${k.naam}</label>`).join('')}</div><div class="legend sub" id="${g.id}Leg" hidden></div>`);
-  const lagen={}, img={};
+  const lagen={};
   for(const k of g.kaarten){ lagen[k.k]=L.tileLayer.wms(g.url, {layers:k.laag, format:'image/png', transparent:true, opacity:k.op, pane:'nature', crossOrigin:'anonymous', minZoom:g.minzoom||0, attribution:g.bron});
-    if(k.legenda){ img[k.k]=new Image(); img[k.k].src=k.legenda; } }
+  }
   const mode=()=>(document.querySelector(`input[name=${g.k}mode]:checked`)||{}).value||g.kaarten[0].k, info=()=>g.kaarten.find(k=>k.k===mode());
   const sync=()=>{ const on=$(g.id).checked;
     for(const k in lagen){ if(on && k===mode()) lagen[k].addTo(map); else map.removeLayer(lagen[k]); }
     $(g.id+'Leg').hidden=!on;
-    if(on){ const k=info(); $(g.id+'Leg').innerHTML=`<p class="note" style="margin:0 0 6px">${k.uitleg}${g.minzoom&&map.getZoom()<g.minzoom?' <b>Zoom verder in om de kaart te zien.</b>':''}</p>${k.legenda?`<img alt="Legenda ${nEsc(k.naam)}" src="${k.legenda}" class="klimleg">`:''}`; }
+    if(on){ const k=info(); $(g.id+'Leg').innerHTML=`<p class="note" style="margin:0 0 6px">${k.uitleg}${g.minzoom&&map.getZoom()<g.minzoom?' <b>Zoom verder in om de kaart te zien.</b>':''}</p>${legHtml(k.laag)}`; }
     updateMapLegend(); };
   $(g.id).addEventListener('change', sync);
   document.querySelectorAll(`input[name=${g.k}mode]`).forEach(r=>r.addEventListener('change', ()=>{ if(!$(g.id).checked) $(g.id).checked=true; sync(); schrijfHash(); }));
   if(g.minzoom) map.on('zoomend', ()=>{ if($(g.id).checked) sync(); });
   nwWms[g.k]={g, mode, info, sync};
   NIEUW_LAGEN.push({id:g.id, naam:g.naam, kort:g.kaarten.map(k=>k.naam).join(' · '), bron:g.bron, par:g.k+'kaart', mode, zet:v=>{ const r=document.querySelector(`input[name=${g.k}mode][value="${v}"]`); if(r) r.checked=true; },
-    leg:()=>{ const k=info(); return `<div class="kl-t">${k.naam}</div>${k.legenda?`<img alt="" src="${k.legenda}">`:''}`; },
-    exp:()=>[{c:'#8a6d3b', l:info().naam+' ('+g.bron+')', img:img[mode()]}]});
+    leg:()=>{ const k=info(); return `<div class="kl-t">${k.naam}</div>${legHtml(k.laag)}`; },
+    exp:()=>[{c:'#8a6d3b', l:info().naam+' ('+g.bron+')'}, ...legExport(info().laag, info().naam)]});
 }
 // -- puntlagen
 function nieuwPunten(id, naam, kort, bron, kleur, punten, maak, legHtml, expL){
@@ -2121,14 +2146,13 @@ $('lyrEn').addEventListener('change', e=>{ if(e.target.checked) enLayer.addTo(ma
 // ---- Veenweide en bodem (WMS van de provincie; legenda zit in de pagina) ----
 const BOD = DATA.bodem.lagen;
 $('bodmode').innerHTML = BOD.map((k,i)=>`<label><input type="radio" name="bodmode" value="${k.k}" ${i?'':'checked'}>${k.naam}</label>`).join('');
-const bodLagen = {}, bodImg = {};
-for(const k of BOD){ bodLagen[k.k] = L.tileLayer.wms(k.wms, {layers:k.laag, format:'image/png', transparent:true, opacity:k.op, pane:'nature', crossOrigin:'anonymous', attribution:'Provincie Zuid-Holland'});
-  bodImg[k.k] = new Image(); bodImg[k.k].src = k.legenda; }
+const bodLagen = {};
+for(const k of BOD){ bodLagen[k.k] = L.tileLayer.wms(k.wms, {layers:k.laag, format:'image/png', transparent:true, opacity:k.op, pane:'nature', crossOrigin:'anonymous', attribution:'Provincie Zuid-Holland'}); }
 const bodMode = () => (document.querySelector('input[name=bodmode]:checked')||{}).value || BOD[0].k;
 const bodInfo = () => BOD.find(k=>k.k===bodMode());
 // grondsoort heeft 23 klassen: toon ze per hoofdgroep (veen, klei en zavel, zand)
 const bodLegHtml = k => k.groepen ? `<div class="bodgroep">${k.groepen.map(([g,kl])=>`<div><b>${g}</b><span>${kl.map(([n,c])=>`<i style="background:${c}" title="${n}"></i>`).join('')}</span></div>`).join('')}</div>`
-                                  : `<img alt="Legenda ${k.naam}" src="${k.legenda}" class="klimleg">`;
+                                  : legHtml(k.laag);
 function syncBod(){ const on=$('lyrBod').checked;
   for(const k in bodLagen){ if(on && k===bodMode()) bodLagen[k].addTo(map); else map.removeLayer(bodLagen[k]); }
   $('bodLegend').hidden=!on;
@@ -2330,7 +2354,8 @@ function updateMapLegend(){
   if($('lyrEn').checked) h+=`<div class="kl-t">Energie</div><div class="kl-r"><i style="background:${EN[380].c};height:4px"></i>380 kV</div><div class="kl-r"><i style="background:${EN[150].c};height:3px"></i>150 kV</div><div class="kl-r"><i style="background:#fff;border:2px solid ${EN[150].c};border-radius:50%;width:9px;height:9px"></i>hoogspanningsstation</div><div class="kl-r"><i style="background:${EN_WIND};border-radius:50%;width:10px"></i>windturbine</div><div class="kl-r"><i style="background:${EN_ZON};border:1px solid #9a6a00;border-radius:50%;width:10px"></i>zonnepark</div>`;
   if($('lyrBod').checked){ const k=bodInfo(); h+=`<div class="kl-t">${k.naam}</div>${bodLegHtml(k)}`; }
   if($('lyrKer').checked){ h+=`<div class="kl-t">Dijken en waterkeringen</div>`; for(const k of Object.values(KER)) h+=`<div class="kl-r"><i style="background:${k.c};height:${Math.max(2,Math.round(k.w))}px;border-radius:2px"></i>${k.l.replace(' waterkering','').toLowerCase()}</div>`; }
-  if($('lyrKlim').checked){ const k=klimInfo(); h+=`<div class="kl-t">${k.naam}</div><img alt="" src="${k.legenda}">`; }
+  if($('lyrKlim').checked){ const k=klimInfo(); h+=`<div class="kl-t">${k.naam}</div>${legHtml(k.laag)}`; }
+  if($('lyrAhn').checked) h+=`<div class="kl-t">Hoogte t.o.v. NAP</div>${legHtml('ahn')}`;
   if($('lyrOng').checked) h+=`<div class="kl-t">Verkeersongevallen 2022–2024</div><div class="kl-r"><i style="background:${ONG};border-radius:50%;width:10px"></i>met letsel</div><div class="kl-r"><i style="background:#1d1d1b;border-radius:50%;width:10px"></i>dodelijk</div>`;
   if($('lyrErf').checked) h+=`<div class="kl-t">Erfgoed</div><div class="kl-r"><i style="background:${ERF};border-radius:50%;width:10px"></i>rijksmonument</div><div class="kl-r"><i style="border:2px dashed ${ERF};background:none"></i>beschermd gezicht</div>`;
   h+=nieuwLegenda();
@@ -2509,13 +2534,13 @@ function activeLayers(){
   if(on('lyrNet')) for(const v of [0,1,2,3]) L2.push({c:NET_C[v], l:`Netcongestie ${netMode()==='af'?'verbruik':'teruglevering'}: ${NET_L[v].toLowerCase()}`});
   if(on('lyrBedr')){ L2.push({c:BEDR_RUIMTE, l:'Bedrijventerrein met grond uit te geven (IBIS)'}); L2.push({c:BEDR_VOL, l:'Bedrijventerrein, vol (IBIS)'}); }
   if(on('lyrEn')){ L2.push({c:EN[380].c, l:'Hoogspanning 380 kV'}); L2.push({c:EN[150].c, l:'Hoogspanning 150 kV en stations'}); L2.push({c:EN_WIND, l:'Windturbines (OSM)'}); L2.push({c:EN_ZON, l:'Zonneparken (OSM)'}); }
-  if(on('lyrBod')) L2.push({c:'#8a6d3b', l:bodInfo().naam+' (Provincie Zuid-Holland)', img:bodImg[bodMode()]});
+  if(on('lyrBod')){ const k=bodInfo(); L2.push({c:'#8a6d3b', l:k.naam+' (Provincie Zuid-Holland)'}); L2.push(...(k.groepen ? k.groepen.map(([g,kl])=>({c:kl[0][1], l:k.naam+': '+g})) : legExport(k.laag, k.naam))); }
   if(on('lyrKer')) for(const k of Object.values(KER)) L2.push({c:k.c, l:k.l+' (waterschappen)'});
-  if(on('lyrKlim')) L2.push({c:'#3d7fd0', l:'Klimaat: '+klimInfo().naam+' (Klimaateffectatlas)', img:klimImg[klimMode()]});
+  if(on('lyrKlim')){ const k=klimInfo(); L2.push({c:'#3d7fd0', l:'Klimaat: '+k.naam+' (Klimaateffectatlas)'}, ...legExport(k.laag, k.naam)); }
   if(on('lyrOng')) L2.push({c:ONG, l:'Verkeersongevallen met letsel of doden 2022–2024 (BRON)'});
   if(on('lyrErf')) L2.push({c:ERF, l:'Rijksmonumenten en beschermde gezichten (RCE)'});
   if(on('lyrBag')) L2.push({c:'#b2182b', l:'Bouwjaar (BAG): rood = oud, blauw = nieuw'});
-  if(on('lyrAhn')) L2.push({c:'#4b8fd6', l:'Hoogte t.o.v. NAP (AHN)'});
+  if(on('lyrAhn')) L2.push({c:'#4b8fd6', l:'Hoogte t.o.v. NAP (AHN)'}, ...legExport('ahn', 'Hoogte'));
   if(on('lyrRail')) L2.push({c:RAIL_C, l:'Treinverbindingen en stations'});
   if(on('lyrOv')) L2.push({c:BUS, l:'Buslijnen en haltes'});
   if(on('lyrRoads')) L2.push({c:ROAD.trunk.c, l:'Hoofdwegennet'});

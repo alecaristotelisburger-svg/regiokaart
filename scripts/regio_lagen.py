@@ -189,7 +189,7 @@ def bodem():
     for n, c in d['legenda']['grondsoort_klassen']:
         groepen.setdefault(groep(n), []).append([n, c])
     schrijf('bodem', {'bron': 'Provincie Zuid-Holland (geodata.zuid-holland.nl)', 'opgehaald': d['opgehaald'],
-                      'lagen': [{'k': k, 'wms': f'{ZH}/{ws}/wms', 'laag': f'{ws}:{laag}', 'naam': n, 'uitleg': u, 'op': o, 'legenda': d['legenda'][k], **({'groepen': [[g, groepen[g]] for g in ['Veen', 'Klei en zavel', 'Zand', 'Overig'] if g in groepen]} if k == 'grondsoort' else {})} for k, ws, laag, n, u, o in BODEM]})
+                      'lagen': [{'k': k, 'wms': f'{ZH}/{ws}/wms', 'laag': f'{ws}:{laag}', 'naam': n, 'uitleg': u, 'op': o, **({'groepen': [[g, groepen[g]] for g in ['Veen', 'Klei en zavel', 'Zand', 'Overig'] if g in groepen]} if k == 'grondsoort' else {})} for k, ws, laag, n, u, o in BODEM]})
 
 
 ONDERDELEN = {'indelingen': indelingen, 'bedrijven': bedrijven, 'energie': energie, 'bodem': bodem}

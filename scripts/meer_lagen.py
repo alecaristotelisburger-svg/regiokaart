@@ -122,7 +122,7 @@ def wms():
     leg = bewaard('wms-legenda', lambda: {l: legenda(url, l) for _, l, _, _ in K})
     return [{'k': 'bodembeweging', 'naam': 'Bodembeweging (satelliet)', 'id': 'lyrBodBew', 'bron': 'Provincie Zuid-Holland (EGMS)', 'url': url,
              'uitleg': 'Gemeten daling van de bodem uit satellietmetingen (European Ground Motion Service, 2019–2023). Elk punt is een meetpunt op een gebouw of in het veld. Kies hieronder één kaart.',
-             'kaarten': [{'k': k, 'laag': l, 'naam': n, 'uitleg': u, 'op': .85, 'legenda': leg.get(l)} for k, l, n, u in K]}]
+             'kaarten': [{'k': k, 'laag': l, 'naam': n, 'uitleg': u, 'op': .85} for k, l, n, u in K]}]
 
 
 # ---------------------------------------------------------------- woningbouw

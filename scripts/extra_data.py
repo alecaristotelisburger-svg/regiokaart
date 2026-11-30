@@ -104,7 +104,7 @@ def klimaat():
         return {'legenda': leg}
     d = bron('klimaateffectatlas-legenda', maak)
     schrijf('klimaat', {'wms': KEA + '/wms', 'bron': 'Klimaateffectatlas (Climate Adaptation Services)', 'opgehaald': d['opgehaald'],
-                        'lagen': [{'k': k, 'laag': l, 'naam': n, 'uitleg': u, 'op': o, 'legenda': d['legenda'][k]} for k, l, n, u, o in KLIMAAT]})
+                        'lagen': [{'k': k, 'laag': l, 'naam': n, 'uitleg': u, 'op': o} for k, l, n, u, o in KLIMAAT]})
 
 
 # ---------- 6. Sociaal domein (CBS) ----------
