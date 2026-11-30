@@ -12,9 +12,9 @@ def check(naam, ok, extra=''):
     print(('OK   ' if ok else 'FOUT ') + naam + (f'  ({extra})' if extra else ''))
     if not ok: fout.append(naam)
 
-LAGEN = ['lyrFund', 'lyrLeef', 'lyrPlan', 'lyrBodBew', 'lyrBouw', 'lyrLaad', 'lyrSchool', 'lyrKdv', 'lyrOvV', 'lyrWarmte', 'lyrVk',
-         'lyrWonBouw', 'lyrPcEn', 'lyrWarmNet', 'lyrFiets', 'lyrFietsDruk', 'lyrToer',
-         'lyrBodKw', 'lyrNetPlan', 'lyrVerkDruk', 'lyrReiz', 'lyrKwal', 'lyrWoonBel', 'lyrMolo', 'lyrWinkel']
+LAGEN = ['lyrFund', 'lyrLeef', 'lyrPlan', 'lyrBodBew', 'lyrBouw', 'lyrLaad', 'lyrSchool', 'lyrOvV', 'lyrWarmte',
+         'lyrWonBouw', 'lyrWarmNet', 'lyrFiets', 'lyrFietsDruk', 'lyrToer',
+         'lyrBodKw', 'lyrNetPlan', 'lyrVerkDruk', 'lyrKwal', 'lyrWoonBel', 'lyrMolo', 'lyrWinkel']
 THEMAS = ['pbl_meerkost', 'el_ab', 'el_efg', 'el_geen', 'rt_ov_gouda', 'rt_ov_rdam', 'rt_ov_utr',
           'ea_totaal', 'ea_lilek', 'ses_totaal', 'hitte_minimum', 'hitte_overgewicht', 'wzw_dem', 'wzw_lvb', 'wzw_som', 'wzw_zin', 'wzw_psy1', 'wzw_psy2',
           'bereik_ov', 'bereik_fiets', 'bereik_auto', 'bereik_ov_tr']
@@ -39,11 +39,11 @@ with sync_playwright() as p:
         check(f'thema {t} met regiowaarde', v is not None, v)
     v = pg.evaluate("[gebiedWaarde('regio',THEMES.find(x=>x.key==='el_ab'),false), gebiedWaarde('regio',THEMES.find(x=>x.key==='el_efg'),false)]")
     check('labels A/B + E/F/G samen onder 100%', v[0] + v[1] < 100, v)
-    n = pg.evaluate("[DATA.nieuw.bouw.punten.length, DATA.nieuw.laad.length, DATA.nieuw.school.length, DATA.nieuw.kdv.length, DATA.nieuw.ov.haltes.length, DATA.nieuw.vierkant.cellen.length]")
+    n = pg.evaluate("[DATA.nieuw.bouw.punten.length, DATA.nieuw.laad.length, DATA.nieuw.school.length, DATA.nieuw.ov.haltes.length]")
     bus = pg.evaluate("[DATA.buslines.features.length, DATA.busstops.features.length, DATA.buslines.features.filter(f=>f.properties.spits).length]")
     check('buslijnen van de provincie (met frequentie)', bus[0] >= 15 and bus[1] > 200 and bus[2] >= 10, bus)
     check('bedrijventerreinen met leegstand/WOZ', pg.evaluate("DATA.bedrijventerreinen.features.filter(f=>f.properties.woz||f.properties.leeg!=null).length") > 40)
-    check('aantallen punten redelijk', n[0] > 100 and n[1] > 50 and n[2] > 80 and n[3] > 50 and n[4] > 200 and n[5] > 3000, n)
+    check('aantallen punten redelijk', n[0] > 100 and n[1] > 50 and n[2] > 80 and n[3] > 200, n)
     # elke laag aan en uit, met legenda op de kaart en in de export
     for l in LAGEN:
         pg.evaluate(f"(()=>{{const i=$('{l}'); i.checked=true; i.dispatchEvent(new Event('change',{{bubbles:true}}));}})()")
@@ -59,11 +59,11 @@ with sync_playwright() as p:
     check('link bevat fundering en droogte', 'fundering' in h and 'funderingkaart=droogte' in h, h)
     v = pg.evaluate("['rt_ov_gouda','rt_ov_rdam','rt_ov_utr'].map(k=>gebiedWaarde('regio',THEMES.find(t=>t.key===k),false))")
     check('OV-reistijd: Gouda sneller dan Rotterdam en Utrecht, alles tussen 15 en 120 min', 15 < v[0] < v[1] < 120 and 15 < v[2] < 120, v)
-    pg.goto('about:blank'); pg.goto(URL + '#lagen=postcode,warmtenet,fietsdrukte,knelpunten&postcodekaart=g&knelpunten=nabijheid&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1500)
-    check('link zet postcode (gas), warmtenet en fietsdrukte aan', pg.evaluate("$('lyrPcEn').checked && $('lyrWarmNet').checked && $('lyrFietsDruk').checked && document.querySelector('input[name=pcmode]:checked').value==='g' && $('lyrMolo').checked && document.querySelector('input[name=molomode]:checked').value==='nabijheid'"))
+    pg.goto('about:blank'); pg.goto(URL + '#lagen=warmtenet,fietsdrukte,knelpunten&knelpunten=nabijheid&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1500)
+    check('link zet warmtenet, fietsdrukte en knelpunten (nabijheid) aan', pg.evaluate("$('lyrWarmNet').checked && $('lyrFietsDruk').checked && $('lyrMolo').checked && document.querySelector('input[name=molomode]:checked').value==='nabijheid'"))
     pg.screenshot(path=os.path.join(UIT, 'nieuw_energie.png'))
-    pg.goto('about:blank'); pg.goto(URL + '#lagen=vierkant,scholen&vierkant=65&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1800)
-    check('link zet vierkanten (65+) en scholen aan', pg.evaluate("$('lyrVk').checked && $('lyrSchool').checked && document.querySelector('input[name=vkmode]:checked').value==='65'"))
+    pg.goto('about:blank'); pg.goto(URL + '#lagen=scholen,laadpalen&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1800)
+    check('link zet scholen en laadpalen aan', pg.evaluate("$('lyrSchool').checked && $('lyrLaad').checked"))
     pg.screenshot(path=os.path.join(UIT, 'nieuw_vierkant.png'))
     # nieuwe huisstijl: knop en paneel Nieuw
     pg.goto('about:blank'); pg.goto(URL + '#stijl=nieuw&achtergrond=geen'); pg.wait_for_timeout(1500)
@@ -86,6 +86,7 @@ with sync_playwright() as p:
     pg.locator('#gpBanen').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(UIT, 'nieuw_banen.png'))
     check('geen legenda-afbeeldingen meer in de data', pg.evaluate("!JSON.stringify([DATA.klimaat,DATA.bodem,DATA.nieuw,DATA.meer]).includes('data:image')"))
     check('legenda AHN als kleurverloop', pg.evaluate("!!DATA.legendas.ahn.schaal && legHtml('ahn').includes('leg-balk')"))
+    check('kinderopvang, vierkanten, postcode en reizigers zijn weg', pg.evaluate("!['lyrKdv','lyrVk','lyrPcEn','lyrReiz'].some(id=>document.getElementById(id)) && !DATA.nieuw.kdv && !DATA.nieuw.vierkant && !DATA.meer.energie && !DATA.prov.stations"))
     check('geen JavaScript-fouten', not errs, errs[:3])
     b.close()
 

@@ -2,7 +2,7 @@
 """Kaartlagen en buurtcijfers van de Provincie Zuid-Holland (30-11-2026).
 
 Gebruik:  .venv/bin/python scripts/provincie_lagen.py [--opnieuw] [onderdeel ...]
-Onderdelen: buurt bodem netplan verkeer stations kwaliteit woonbeleid molo winkels bedrijven ov
+Onderdelen: buurt bodem netplan verkeer kwaliteit woonbeleid molo winkels bedrijven ov
 Bron: WFS geodata.zuid-holland.nl/geoserver/<werkruimte>/wfs (per werkruimte; de algemene GetCapabilities geeft 401).
 Ruwe antwoorden: bron-downloads/provincie-2026/<naam>.json.gz. Uitvoer: data/prov.json (DATA.prov);
 het onderdeel 'ov' overschrijft data/buslines.json en data/busstops.json (vervangt de OpenStreetMap-buslijnen).
@@ -196,19 +196,6 @@ def verkeer():
     return fc(items)
 
 
-# ---------------------------------------------------------------- reizigers per station
-def stations():
-    uit = []
-    for f in wfs('verkeer:OV_IN_EN_UITSTAPPERS_TREINSTATIONS'):
-        p, c = f['properties'], pt(f['geometry'], True)
-        if not c:
-            continue
-        reeks = {int(k[5:]): v for k, v in p.items() if re.match(r'jaar_\d{4}$', k) and v}
-        if reeks:
-            uit.append(c + [p.get('station'), p.get('type_station') or '', reeks])
-    return uit
-
-
 # ---------------------------------------------------------------- kwaliteitskaart
 def kwaliteit():
     land = [(ll(f['geometry'], 25), {'l': f['properties'].get('Legenda'), 'h': f['properties'].get('Hoofdcategorie') or ''}) for f in wfs('ruimte:KWALITEITSKAART2024ZH_LANDSCHAPPEN')]
@@ -335,7 +322,7 @@ def ov():
 def main():
     f = P('data', 'prov.json')
     uit = json.load(open(f)) if os.path.exists(f) else {}
-    stappen = {'buurt': buurt, 'bodem': bodem, 'netplan': netplan, 'verkeer': verkeer, 'stations': stations, 'kwaliteit': kwaliteit,
+    stappen = {'buurt': buurt, 'bodem': bodem, 'netplan': netplan, 'verkeer': verkeer, 'kwaliteit': kwaliteit,
                'woonbeleid': woonbeleid, 'molo': molo, 'winkels': winkels, 'bedrijven': bedrijven, 'ov': ov}
     for k in (DELEN or list(stappen)):
         print('==', k)

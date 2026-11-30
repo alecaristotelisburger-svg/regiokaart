@@ -2,7 +2,7 @@
 """Nieuwe kaartlagen en thema's (29-11-2026).
 
 Gebruik:  .venv/bin/python scripts/nieuwe_lagen.py [--opnieuw] [onderdeel ...]
-Onderdelen: wms bouw laad school kdv vierkant pbl banen ov
+Onderdelen: wms bouw laad school pbl banen ov
 
 Ruwe antwoorden worden bewaard in bron-downloads/nieuw-2026/<onderdeel>.json.gz,
 zodat een volgende keer zonder internet kan (behalve met --opnieuw).
@@ -14,8 +14,6 @@ Bronnen
 - bouw:     BAG-panden met status 'Bouw gestart' of 'Bouwvergunning verleend' (PDOK BAG-WFS)
 - laad:     laadpunten voor elektrische auto's (OpenStreetMap, Overpass)
 - school:   scholen basis-, speciaal en voortgezet onderwijs (DUO), adres -> punt via PDOK Locatieserver
-- kdv:      kinderdagverblijven en BSO (Landelijk Register Kinderopvang; geen gastouders: woonadressen)
-- vierkant: CBS-vierkanten 100 m, 2024 (PDOK)
 - pbl:      PBL Startanalyse aardgasvrije buurten 2026 (buurt) + energielabels van woningen
 - banen:    CBS 83582NED banen van werknemers naar sector per gemeente (december)
 - ov:       vertrekken per halte op een gewone werkdag (GTFS van OVapi, ca. 300 MB, niet bewaard)
@@ -254,74 +252,6 @@ def school():
     return [[r5(r['ll'][0]), r5(r['ll'][1]), S[r['soort']], r['naam'], r['plaats'], r['denom'], r['struct'], r['gm']] for r in rijen if r.get('ll')]
 
 
-# ------------------------------------------------------------------ kinderopvang (LRK)
-def kdv():
-    def maak():
-        t = subprocess.run(['curl', '-s', '-L', '-m', '200', '-A', 'Mozilla/5.0', 'https://www.landelijkregisterkinderopvang.nl/opendata/export_opendata_lrk.csv'], capture_output=True).stdout.decode('utf-8', 'replace')
-        rijen = []
-        for r in csv.DictReader(io.StringIO(t), delimiter=';'):
-            code = 'GM' + r.get('cbs_code', '').zfill(4)
-            if code in GMS and r['status'] == 'Ingeschreven' and r['type_oko'] in ('KDV', 'BSO'):
-                rijen.append({'type': r['type_oko'], 'naam': r['actuele_naam_oko'].strip(), 'plaatsen': r['aantal_kindplaatsen'],
-                              'pc': r['opvanglocatie_postcode'], 'nr': huisnr(r['opvanglocatie_adres']), 'plaats': r['opvanglocatie_woonplaats'].strip(), 'gm': code})
-        for r, ll in zip(rijen, geocode([(r['pc'], r['nr']) for r in rijen])):
-            r['ll'] = ll
-        return rijen
-    rijen = bewaard('lrk-kinderopvang', maak)
-    out = []
-    for r in rijen:
-        if r.get('ll'):
-            try:
-                n = int(r['plaatsen'])
-            except Exception:
-                n = None
-            out.append([r5(r['ll'][0]), r5(r['ll'][1]), 0 if r['type'] == 'KDV' else 1, r['naam'], r['plaats'], n, r['gm']])
-    return out
-
-
-# ------------------------------------------------------------------ CBS-vierkanten 100 m
-VK = 'https://api.pdok.nl/cbs/vierkantstatistieken100m/ogc/v1/collections/vierkant100/items'
-VK_VELD = ['aantal_inwoners', 'aantal_woningen', 'aantal_inwoners_65_jaar_en_ouder', 'aantal_inwoners_0_tot_15_jaar']  # WOZ en gas zijn voor 2024 nog leeg
-
-
-def vierkant():
-    def maak():
-        b = REGIO.bounds
-        rijen = []
-        # in stroken, anders worden de pagina's erg lang
-        stap = 0.04
-        x = b[0]
-        while x < b[2]:
-            url = VK + '?' + urllib.parse.urlencode({'f': 'json', 'limit': 1000, 'bbox': f'{x},{b[1]},{min(x + stap, b[2])},{b[3]}', 'jaarcode': 2024})
-            while url:
-                d = json.loads(curl(url, timeout=240))
-                for f in d.get('features', []):
-                    p = f['properties']
-                    if p.get('jaarcode') != 2024:
-                        continue
-                    rijen.append([p['crs28992res100m']] + [p.get(k) for k in VK_VELD])
-                url = next((l['href'] for l in d.get('links', []) if l['rel'] == 'next'), None)
-            print(f'  vierkanten tot lengte {x:.2f}: {len(rijen)}')
-            x += stap
-        return rijen
-    rijen = bewaard('cbs-vierkant100-2024', maak)
-    gezien, uit = set(), []
-    for code, *v in rijen:
-        if code in gezien:
-            continue
-        gezien.add(code)
-        m = re.match(r'E(\d+)N(\d+)', code)
-        e, n = int(m.group(1)), int(m.group(2))
-        lon, lat = RD2LL.transform(e * 100 + 50, n * 100 + 50)
-        if not REGIO.contains(Point(lon, lat)):
-            continue
-        v = [None if (x is None or (isinstance(x, (int, float)) and x < 0)) else x for x in v]
-        if not v[0] and not v[1]:
-            continue
-        uit.append([e, n] + v)
-    return {'velden': ['e', 'n'] + VK_VELD, 'cellen': uit, 'jaar': 2024}
-
-
 # ------------------------------------------------------------------ PBL Startanalyse + energielabels
 PBL_DIR = P('bron-downloads', 'pbl-startanalyse-2026')
 STRAT = {'s1': 'Individuele elektrische warmtepomp', 's2': 'Warmtenet met midden- of hoge temperatuur', 's3': 'Warmtenet met lage temperatuur',
@@ -491,7 +421,7 @@ def ov():
 def main():
     f = P('data', 'nieuw.json')
     uit = json.load(open(f)) if os.path.exists(f) else {}
-    stappen = {'wms': wms, 'bouw': bouw, 'laad': laad, 'school': school, 'kdv': kdv, 'vierkant': vierkant, 'pbl': pbl, 'banen': banen, 'ov': ov}
+    stappen = {'wms': wms, 'bouw': bouw, 'laad': laad, 'school': school, 'pbl': pbl, 'banen': banen, 'ov': ov}
     for k in (DELEN or list(stappen)):
         print('==', k)
         uit[k] = stappen[k]()

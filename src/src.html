@@ -938,9 +938,9 @@
         <li>Reistijden: routes over OpenStreetMap (OSRM, routing.openstreetmap.de)</li>
         <li>Verkeersongevallen: BRON, Rijkswaterstaat (2022–2024)</li>
         <li>Dijken en waterkeringen: waterschappen (Waterschappen Keringen IMWA), via PDOK</li>
-        <li>Nieuw (november 2026): fundering en droogtestress uit de Klimaateffectatlas; lucht, geluid en groen uit de Atlas Leefomgeving (RIVM); bestemmingsplannen uit ruimtelijkeplannen.nl (via PDOK); nieuwbouw in uitvoering uit de BAG (Kadaster, via PDOK); scholen van DUO; kinderopvang uit het Landelijk Register Kinderopvang; laadpalen uit OpenStreetMap; vertrekken per halte uit de dienstregeling van OVapi (GTFS); vierkanten van 100 meter van het CBS (via PDOK); aardgasvrij en energielabels uit de PBL Startanalyse aardgasvrije buurten 2026; banen per sector van het CBS</li>
-        <li>Nieuw (eind november 2026): bodembeweging uit satellietmetingen (EGMS, via Provincie Zuid-Holland); bouwlocaties, warmtenetten, warmtebronnen, bodemenergie, fietsdrukte (NDW) en fietstelpunten van de Provincie Zuid-Holland; stroom- en gasverbruik per postcode van Stedin; fietsroutes en toerisme uit OpenStreetMap; OV-reistijd berekend uit de dienstregeling van OVapi; werkloosheid en toeristenbelasting van het CBS; Gezondheidsmonitor Jeugd 2023 van GGD’en en RIVM</li>
-        <li>Provincie Zuid-Holland (november 2026): buslijnen en haltes, bodemkwaliteit en spoedlocaties, investeringsplannen van Stedin, Liander en TenneT, verkeersdrukte (ook Rijkswaterstaat), reizigers per station (NS), kwaliteitskaart, woonbeleid, Monitor Leefomgeving 2026, winkelgebieden, monitor bedrijventerreinen, Woonzorgwijzer, energiearmoede (TNO), sociaal-economische status en kwetsbaarheid bij hitte (Gezond Zuid-Holland), bereikbaarheid (Goudappel)</li>
+        <li>Nieuw (november 2026): fundering en droogtestress uit de Klimaateffectatlas; lucht, geluid en groen uit de Atlas Leefomgeving (RIVM); bestemmingsplannen uit ruimtelijkeplannen.nl (via PDOK); nieuwbouw in uitvoering uit de BAG (Kadaster, via PDOK); scholen van DUO; laadpalen uit OpenStreetMap; vertrekken per halte uit de dienstregeling van OVapi (GTFS); aardgasvrij en energielabels uit de PBL Startanalyse aardgasvrije buurten 2026; banen per sector van het CBS</li>
+        <li>Nieuw (eind november 2026): bodembeweging uit satellietmetingen (EGMS, via Provincie Zuid-Holland); bouwlocaties, warmtenetten, warmtebronnen, bodemenergie, fietsdrukte (NDW) en fietstelpunten van de Provincie Zuid-Holland; fietsroutes en toerisme uit OpenStreetMap; OV-reistijd berekend uit de dienstregeling van OVapi; werkloosheid en toeristenbelasting van het CBS; Gezondheidsmonitor Jeugd 2023 van GGD’en en RIVM</li>
+        <li>Provincie Zuid-Holland (november 2026): buslijnen en haltes, bodemkwaliteit en spoedlocaties, investeringsplannen van Stedin, Liander en TenneT, verkeersdrukte (ook Rijkswaterstaat), kwaliteitskaart, woonbeleid, Monitor Leefomgeving 2026, winkelgebieden, monitor bedrijventerreinen, Woonzorgwijzer, energiearmoede (TNO), sociaal-economische status en kwetsbaarheid bij hitte (Gezond Zuid-Holland), bereikbaarheid (Goudappel)</li>
         <li>Regio in één oogopslag: ligging van kernen uit adressen van voorzieningen (OpenStreetMap) en CBS-buurten; Lek en Hollandse IJssel langs de CBS-gemeentegrenzen, Oude Rijn en Vlist langs de kades van de waterschappen; wegen en spoor uit OpenStreetMap</li>
         <li>Bedrijventerreinen: IBIS, Provincie Zuid-Holland</li>
         <li>Energie (hoogspanning, stations, wind, zon): © OpenStreetMap-bijdragers</li>
@@ -1873,15 +1873,6 @@ if(NW.school){
       return m; },
     SC.map((c,i)=>n[i]?nwStip(c,i===2?6:4.5)+SN[i]+'</div>':'').join(''), SC.map((c,i)=>({c, l:SN[i][0].toUpperCase()+SN[i].slice(1)+' (DUO)'})).filter((x,i)=>n[i]));
 }
-if(NW.kdv){
-  const KC=['#e0607e','#f19bb0'], KN=['kinderdagverblijf','buitenschoolse opvang'], n=[0,1].map(i=>NW.kdv.filter(p=>p[2]===i).length), pl=NW.kdv.reduce((s,p)=>s+(p[5]||0),0);
-  nieuwPunten('lyrKdv', 'Kinderopvang (LRK)', `${n[0]} kinderdagverblijven en ${n[1]} locaties voor buitenschoolse opvang met samen ${nl0.format(pl)} kindplaatsen (Landelijk Register Kinderopvang). Gastouders staan er niet in: dat zijn woonadressen.`, 'Landelijk Register Kinderopvang', KC[0], NW.kdv,
-    ([x,y,s,naam,plaats,pl,gm])=>{ const m=L.circleMarker([y,x],{pane:'ov',radius:Math.max(3,Math.min(8,Math.sqrt(pl||16)*.75)),color:'#fff',weight:1,fillColor:KC[s],fillOpacity:.9});
-      m.bindTooltip(nEsc(naam),{className:'hover-tip'});
-      m.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, KC[s], naam, KN[s][0].toUpperCase()+KN[s].slice(1)+' · '+nEsc(plaats), [['Kindplaatsen',pl]], 'Landelijk Register Kinderopvang'); });
-      return m; },
-    KC.map((c,i)=>nwStip(c)+KN[i]+'</div>').join('')+'<div class="kl-n">Grootte = aantal kindplaatsen.</div>', KC.map((c,i)=>({c, l:KN[i][0].toUpperCase()+KN[i].slice(1)+' (LRK)'})));
-}
 if(NW.ov){
   const OC='#c9952b', H=NW.ov.haltes, d=NW.ov.datum, dag=`${+d.slice(6)}-${+d.slice(4,6)}-${d.slice(0,4)}`;
   nieuwPunten('lyrOvV', 'OV: vertrekken per halte', `Hoe vaak er op een gewone werkdag (${dag}) een bus, tram of trein vertrekt, voor ${nl0.format(H.length)} haltes en stations. Grootte = aantal vertrekken (dienstregeling van OVapi, GTFS).`, 'OVapi (GTFS, dienstregeling)', OC, H,
@@ -1906,35 +1897,6 @@ if(NW.pbl){
     leg:()=>`<div class="kl-t">Goedkoopste warmteoplossing</div>${vol.map(s=>`<div class="kl-r"><i style="background:${WC[s]}"></i>${SN[s].toLowerCase()} (${tel[s]})</div>`).join('')}`,
     exp:()=>vol.map(s=>({c:WC[s], l:SN[s]+' (PBL)'}))});
 }
-// -- CBS-vierkanten van 100 meter
-function rd2wgs(x,y){ const a=(x-155000)*1e-5, b=(y-463000)*1e-5, a2=a*a, b2=b*b;
-  return [52.15517440+(3235.65389*b-32.58297*a2-0.2475*b2-0.84978*a2*b-0.0655*b2*b-0.01709*a2*b2-0.00738*a+0.0053*a2*a2-0.00039*a2*b2*b+0.00033*a2*a2*b-0.00012*a*b)/3600,
-          5.38720621+(5260.52916*a+105.94684*a*b+2.45656*a*b2-0.81885*a2*a+0.05594*a*b2*b-0.05607*a2*a*b+0.01199*b-0.00256*a2*a*b2+0.00128*a*b2*b2+0.00022*b2-0.00022*a2+0.00026*a2*a2*a)/3600]; }
-if(NW.vierkant){
-  const V=NW.vierkant, ix=k=>V.velden.indexOf(k);
-  const VK=[
-    {k:'inw', n:'Inwoners', f:c=>c[ix('aantal_inwoners')], g:[5,25,50,100,200], e:''},
-    {k:'won', n:'Woningen', f:c=>c[ix('aantal_woningen')], g:[1,10,25,50,100], e:''},
-    {k:'65', n:'Aandeel 65-plussers', f:c=>{ const a=c[ix('aantal_inwoners_65_jaar_en_ouder')], i=c[ix('aantal_inwoners')]; return a!=null&&i?100*a/i:null; }, g:[0,10,20,30,40], e:'%'},
-    {k:'kind', n:'Aandeel kinderen (0–14)', f:c=>{ const a=c[ix('aantal_inwoners_0_tot_15_jaar')], i=c[ix('aantal_inwoners')]; return a!=null&&i?100*a/i:null; }, g:[0,10,15,20,25], e:'%'}];
-  nieuwBlok.insertAdjacentHTML('beforeend', nieuwRij('lyrVk', 'Vierkanten van 100 meter', `Fijnmaziger dan buurten: ${nl0.format(V.cellen.length)} vakken van 100 bij 100 meter met inwoners (CBS ${V.jaar}). Kies hieronder wat je wilt zien. Grijze vakken: geheim (te weinig inwoners of woningen).`) + `<div class="vzcats" id="vkmode">${VK.map((v,i)=>`<label><input type="radio" name="vkmode" value="${v.k}" ${i?'':'checked'}>${v.n}</label>`).join('')}</div>`);
-  const vkMode=()=>VK.find(v=>v.k===((document.querySelector('input[name=vkmode]:checked')||{}).value||'inw'));
-  const vkLabel=(v,i)=>{ const g=v.g, f=x=>v.w?v.w(x):nl0.format(x)+v.e; return i<4?`${i?f(g[i]):'tot '+f(g[1])}${i?' – '+f(g[i+1]):''}`:f(g[4])+' en meer'; };
-  const vkKleur=(v,x)=>x==null?NODATA:RAMP[Math.max(0,v.g.filter(c=>x>=c).length-1)];
-  const R=L.canvas({pane:'nature'});
-  const vkLaag=L.layerGroup(V.cellen.map(c=>{ const [la1,lo1]=rd2wgs(c[0]*100,c[1]*100), [la2,lo2]=rd2wgs(c[0]*100+100,c[1]*100+100);
-    const r=L.rectangle([[la1,lo1],[la2,lo2]],{renderer:R, pane:'nature', weight:0, fillOpacity:.78, fillColor:NODATA}); r._c=c;
-    r.on('click',e=>{ e.originalEvent._buurt=true; const v=vkMode(), w=v.f(c);
-      nieuwPop(e.latlng, '#5b0065', 'Vierkant van 100 bij 100 meter', `CBS ${V.jaar}`, [['Inwoners',c[ix('aantal_inwoners')]!=null?nl0.format(c[ix('aantal_inwoners')]):'geheim'],['Woningen',c[ix('aantal_woningen')]!=null?nl0.format(c[ix('aantal_woningen')]):'geheim'],['65-plussers',VK[2].f(c)!=null?pct1(VK[2].f(c)):'geheim'],['Kinderen (0–14)',VK[3].f(c)!=null?pct1(VK[3].f(c)):'geheim']], 'CBS Vierkantstatistieken 100 meter (via PDOK)'); });
-    return r; }));
-  const vkKleuren=()=>{ const v=vkMode(); vkLaag.eachLayer(r=>r.setStyle({fillColor:vkKleur(v, v.f(r._c))})); };
-  const vkSync=()=>{ if($('lyrVk').checked){ vkKleuren(); natureToggle(vkLaag, true); } else map.removeLayer(vkLaag); updateMapLegend(); };
-  $('lyrVk').addEventListener('change', vkSync);
-  document.querySelectorAll('input[name=vkmode]').forEach(r=>r.addEventListener('change', ()=>{ if(!$('lyrVk').checked) $('lyrVk').checked=true; vkSync(); schrijfHash(); }));
-  NIEUW_LAGEN.push({id:'lyrVk', naam:'Vierkanten van 100 meter', kort:'Inwoners, woningen, 65-plussers, kinderen', bron:'CBS', par:'vierkant', mode:()=>vkMode().k, zet:v=>{ const r=document.querySelector(`input[name=vkmode][value="${v}"]`); if(r) r.checked=true; },
-    leg:()=>{ const v=vkMode(); return `<div class="kl-t">${v.n} per 100 m (CBS ${V.jaar})</div>${[4,3,2,1,0].map(i=>`<div class="kl-r"><i style="background:${RAMP[i]}"></i>${vkLabel(v,i)}</div>`).join('')}<div class="kl-r"><i style="background:${NODATA}"></i>geheim</div>`; },
-    exp:()=>[{c:RAMP[3], l:vkMode().n+' per vierkant van 100 m (CBS '+V.jaar+')'}]});
-}
 // ---- Nog meer lagen (30-11-2026, scripts/meer_lagen.py → DATA.meer) ----
 const MR = DATA.meer || {};
 function nieuwVlak(id, naam, kort, bron, kleur, geo, opties, legHtml, expL, pane='nature'){
@@ -1952,23 +1914,6 @@ if(MR.woningbouw && MR.woningbouw.gebieden.features.length){
     {style:f=>({color:WB[f.properties.s], weight:1.6, fillColor:WB[f.properties.s], fillOpacity:.32}),
      onEachFeature:(f,l)=>{ l.bindTooltip(S[f.properties.s],{sticky:true,className:'hover-tip'}); l.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, WB[f.properties.s], S[f.properties.s], 'Omgevingsbeleid provincie', [['Gebied',f.properties.n?nEsc(f.properties.n):null]], 'Provincie Zuid-Holland, omgevingsverordening'); }); }},
     aanw.map(i=>nwVlakje(WB[i],.5)+S[i].toLowerCase()+'</div>').join(''), aanw.map(i=>({c:WB[i], l:S[i]+' (Provincie Zuid-Holland)'})));
-}
-if(MR.energie){
-  const E=MR.energie, PM=[{k:'e', n:'Stroomverbruik per aansluiting', f:p=>p.e, e:' kWh'},{k:'g', n:'Gasverbruik per aansluiting', f:p=>p.g, e:' m³'},{k:'terug', n:'Aansluitingen die netto terugleveren', f:p=>p.terug, e:'%'},{k:'gasaans', n:'Gasaansluitingen per 100 stroomaansluitingen', f:p=>p.gasaans, e:''}];
-  const kl={}; for(const m of PM){ const v=E.pc4.features.map(f=>m.f(f.properties)).filter(x=>x!=null).sort((a,b)=>a-b); kl[m.k]=[.2,.4,.6,.8].map(q=>v[Math.floor(q*(v.length-1))]); }
-  const pcMode=()=>PM.find(m=>m.k===((document.querySelector('input[name=pcmode]:checked')||{}).value||'e'));
-  const pcKleur=(m,x)=>x==null?NODATA:RAMP[kl[m.k].filter(c=>x>c).length];
-  const fmtE=(m,x)=>nl0.format(x)+m.e;
-  const laag=nieuwVlak('lyrPcEn', 'Stroom en gas per postcode', `Gemiddeld verbruik per aansluiting in ${E.pc4.features.length} postcodegebieden (Stedin, verbruik ${E.jaar}). Kies hieronder wat je wilt zien.${E.zonder.length?` Geen cijfers voor ${E.zonder.join(', ')} (ander netbeheerder of te weinig aansluitingen).`:''}`, 'Stedin (kleinverbruik)', RAMP[3], E.pc4,
-    {style:f=>({color:'#fff', weight:.8, fillColor:pcKleur(pcMode(), pcMode().f(f.properties)), fillOpacity:.75}),
-     onEachFeature:(f,l)=>{ const p=f.properties; l.bindTooltip(()=>`${p.pc}: ${pcMode().f(p)==null?'geen cijfer':fmtE(pcMode(),pcMode().f(p))}`,{sticky:true,className:'hover-tip'});
-       l.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, '#5b0065', 'Postcode '+p.pc, `Kleinverbruik ${E.jaar}`, [['Stroomaansluitingen',p.n!=null?nl0.format(p.n):null],['Stroom per aansluiting',p.e!=null?nl0.format(p.e)+' kWh':null],['Gas per aansluiting',p.g!=null?nl0.format(p.g)+' m³':null],['Netto teruglevering',p.terug!=null?pct1(p.terug):null],['Gasaansluitingen per 100',p.gasaans!=null?nl0.format(p.gasaans):null]], 'Stedin, kleinverbruiksgegevens 2026'); }); }},
-    ()=>{ const m=pcMode(), g=kl[m.k]; return `<div class="kl-n" style="margin:0 0 4px">${m.n}</div>`+[4,3,2,1,0].map(i=>`<div class="kl-r"><i style="background:${RAMP[i]}"></i>${i===4?'meer dan '+fmtE(m,g[3]):i===0?'tot '+fmtE(m,g[0]):fmtE(m,g[i-1])+' – '+fmtE(m,g[i])}</div>`).join('')+`<div class="kl-r"><i style="background:${NODATA}"></i>geen cijfer</div>`; },
-    ()=>[{c:RAMP[3], l:pcMode().n+' per postcode (Stedin)'}]);
-  nieuwBlok.lastElementChild.insertAdjacentHTML('afterend', `<div class="vzcats" id="pcmode">${PM.map((m,i)=>`<label><input type="radio" name="pcmode" value="${m.k}" ${i?'':'checked'}>${m.n}</label>`).join('')}</div>`);
-  const pcSync=()=>{ laag.setStyle(f=>({fillColor:pcKleur(pcMode(), pcMode().f(f.properties))})); updateMapLegend(); };
-  document.querySelectorAll('input[name=pcmode]').forEach(r=>r.addEventListener('change', ()=>{ if(!$('lyrPcEn').checked){ $('lyrPcEn').checked=true; $('lyrPcEn').dispatchEvent(new Event('change')); } pcSync(); schrijfHash(); }));
-  const n=NIEUW_LAGEN[NIEUW_LAGEN.length-1]; n.par='postcodekaart'; n.mode=()=>pcMode().k; n.zet=v=>{ const r=document.querySelector(`input[name=pcmode][value="${v}"]`); if(r){ r.checked=true; pcSync(); } };
 }
 if(MR.warmte){
   const W=MR.warmte, WP={pc:'#f2893a', leid:'#c7323c', plan:'#f6cf5a'}, PC=['#c7323c','#8a5a2b','#2f9e8f'], PN=['Restwarmte of aquathermie (bron)','Aardwarmte (geothermie)','Bodemenergie (WKO)'];
@@ -2038,17 +1983,6 @@ if(PV.verkeer){
       onEachFeature:(f,l)=>{ const p=f.properties; l.bindTooltip(`${nEsc(p.w)}: ${nl0.format(p.v)} voertuigen per werkdag (${p.j})`,{sticky:true,className:'hover-tip'});
         l.on('click',e=>{ e.originalEvent._buurt=true; nieuwPop(e.latlng, vk(p.v)[1], p.w||'Weg', nEsc(p.n), [['Voertuigen per werkdag',nl0.format(p.v)],['Jaar',p.j],['Beheerder',p.b]], p.b==='provincie'?'Provincie Zuid-Holland, verkeerstellingen':'Rijkswaterstaat, via Provincie Zuid-Holland'); }); }},
     VK.map((d,i)=>nwLijntje(d[1],Math.ceil(d[2]))+vl[i]+'</div>').join(''), VK.map((d,i)=>({c:d[1], l:'Voertuigen per werkdag: '+vl[i]})), 'ov');
-}
-if(PV.stations && PV.stations.length){
-  const laatst=s=>{ const j=Object.keys(s[4]).map(Number).sort(); return [j[j.length-1], s[4][j[j.length-1]]]; };
-  nieuwPunten('lyrReiz', 'Reizigers per station', `In- en uitstappers per gemiddelde werkdag op de ${PV.stations.length} treinstations in de regio (NS, via Provincie Zuid-Holland). Klik voor de ontwikkeling sinds 2013.`, 'NS, via Provincie Zuid-Holland', RAIL_C, PV.stations,
-    s=>{ const [x,y,naam,type,reeks]=s, [j,v]=laatst(s); const m=L.circleMarker([y,x],{pane:'ov',radius:Math.max(6,Math.min(26,Math.sqrt(v)/5)),color:'#7a4b00',weight:1.5,fillColor:RAIL_C,fillOpacity:.75});
-      m.bindTooltip(`${nEsc(naam)}: ${nl0.format(v)} reizigers per werkdag (${j})`,{className:'hover-tip'});
-      m.on('click',e=>{ e.originalEvent._buurt=true; const js=Object.keys(reeks).map(Number).sort(), mx=Math.max(...js.map(k=>reeks[k]));
-        const svg=`<svg viewBox="0 0 220 60" width="220" height="60">${js.map((k,i)=>`<rect x="${i*(220/js.length)+1}" y="${56-reeks[k]/mx*50}" width="${220/js.length-2}" height="${reeks[k]/mx*50}" fill="${k===2020||k===2021?'#f6c79a':RAIL_C}"><title>${k}: ${nl0.format(reeks[k])}</title></rect>`).join('')}</svg><div class="sub">${js[0]} – ${js[js.length-1]}</div>`;
-        L.popup({maxWidth:260}).setLatLng(e.latlng).setContent(`<div class="pop"><h3 style="color:${RAIL_C}">Station ${nEsc(naam)}</h3><div class="sub">${nl0.format(v)} in- en uitstappers per werkdag (${j})</div>${svg}<div class="sub" style="margin-top:6px">Bron: NS, via Provincie Zuid-Holland</div></div>`).openOn(map); });
-      return m; },
-    nwStip(RAIL_C,8)+'station (grootte = reizigers)</div>', [{c:RAIL_C, l:'Reizigers per station (NS)'}]);
 }
 if(PV.kwaliteit){
   const KL={'Veenweidelandschap':'#cfe3b4','Plassenlandschap':'#b9dcea','Droogmakerij (veen)':'#e6e2b0','Droogmakerij (klei)':'#efe0c0','Sierteelt op veen':'#d8c7e6','Steden':'#e8d0d6','Glaslandschap':'#d7dde2','Buitendijks (natuur)landschap':'#bfe0cf','Water':'#c6dff2'};
@@ -3301,16 +3235,16 @@ syncAllesUit();
 const PROGRAMMAS = [
   {k:'economie', naam:'Economie, Onderwijs & Arbeidsmarkt', kort:'Economie, Onderwijs & Arbeidsmarkt',
    themas:['bedrijven_per_1000_inwoners','ww_per_1000','sl_arbeid','sl_zzp','sl_hoog','sl_laag','soc_inkomen_inw','aantal_bedrijfsvestigingen','basisonderwijs_gemiddelde_afstand_in_km','voortgezet_onderwijs_gem_afstand_in_km','rt_vo'],
-   lagen:[['lyrBedr','Bedrijventerreinen'],['lyrRoads','Hoofdwegennet'],['lyrRail','Treinverbindingen'],['lyrNet','Netcongestie'],['lyrVz','Voorzieningen: onderwijs',{vz:['onderwijs']}],['lyrSchool','Scholen (DUO)'],['lyrKdv','Kinderopvang']]},
+   lagen:[['lyrBedr','Bedrijventerreinen'],['lyrRoads','Hoofdwegennet'],['lyrRail','Treinverbindingen'],['lyrNet','Netcongestie'],['lyrVz','Voorzieningen: onderwijs',{vz:['onderwijs']}],['lyrSchool','Scholen (DUO)']]},
   {k:'wonen', naam:'Ruimte & Wonen', kort:'Ruimte & Wonen',
    themas:['nieuwbouw_per_1000_woningen','gemiddelde_woningwaarde','perc_huurwoningen_in_bezit_woningcorporaties','percentage_koopwoningen','perc_huurwoningen_in_bezit_overige_verhuurders','perc_bouwjaar_afgelopen_10_jaar','percentage_meergezinswoning','percentage_onbewoond','bevolkingsdichtheid_inwoners_per_km2','omgevingsadressendichtheid','percentage_eenpersoonshuishoudens','lbm_totaal','lbm_woning','tr_woningvoorraad','tr_gemiddelde_woningwaarde','tr_perc_huurwoningen_in_bezit_woningcorporaties','el_efg','el_ab'],
-   lagen:[['lyrBod','Veenweide en bodem'],['lyrKer','Dijken en waterkeringen'],['lyrKlim','Klimaat: bodemdaling',{radio:['klimmode','bodemdaling']}],['lyrNet','Netcongestie'],['lyrNnn','Natuurnetwerk Nederland'],['lyrN2k','Natura 2000'],['lyrErf','Erfgoed'],['lyrBag','Bouwjaar van gebouwen'],['lyrAhn','Hoogte t.o.v. NAP'],['lyrBouw','Nieuwbouw in uitvoering'],['lyrFund','Fundering: paalrot',{radio:['funderingmode','paalrot']}],['lyrPlan','Bestemmingsplannen'],['lyrVk','Vierkanten van 100 meter']]},
+   lagen:[['lyrBod','Veenweide en bodem'],['lyrKer','Dijken en waterkeringen'],['lyrKlim','Klimaat: bodemdaling',{radio:['klimmode','bodemdaling']}],['lyrNet','Netcongestie'],['lyrNnn','Natuurnetwerk Nederland'],['lyrN2k','Natura 2000'],['lyrErf','Erfgoed'],['lyrBag','Bouwjaar van gebouwen'],['lyrAhn','Hoogte t.o.v. NAP'],['lyrBouw','Nieuwbouw in uitvoering'],['lyrFund','Fundering: paalrot',{radio:['funderingmode','paalrot']}],['lyrPlan','Bestemmingsplannen']]},
   {k:'mens', naam:'Mens & Voorzieningen', kort:'Mens & Voorzieningen',
    themas:['percentage_personen_65_jaar_en_ouder','soc_wmo_per_1000','soc_jeugdzorg_pct','soc_armoede_pct','ggd_eenzaam','ggd_gezond','ggd_rondkomen','ggd_mantelzorg','percentage_personen_0_tot_15_jaar','percentage_personen_15_tot_25_jaar','percentage_huishoudens_met_kinderen','soc_laag_inkomen_pct','bijstand_per_1000',
      'ggd_angst','ggd_stress','ggd_sterk_eenzaam','ggd_vrijwilliger','ggd_overgewicht','ggd_roken','ggd_bewegen','lbm_sociaal','lbm_voorz',
      'huisartsenpraktijk_gemiddelde_afstand_in_km','huisartsenpost_gemiddelde_afstand_in_km','apotheek_gemiddelde_afstand_in_km','ziekenhuis_incl_buitenpolikliniek_gem_afst_in_km','grote_supermarkt_gemiddelde_afstand_in_km','kinderdagverblijf_gemiddelde_afstand_in_km','bibliotheek_gemiddelde_afstand_in_km','zwembad_gemiddelde_afstand_in_km',
      'pol_totaal','pol_inbraak','pol_geweld','pol_overlast','pol_jeugd','pol_vernieling','pol_fiets','lbm_overlast'],
-   lagen:[['lyrVz','Voorzieningen'],['lyrOv','Buslijnen en haltes'],['lyrKlim','Klimaat: hitte',{radio:['klimmode','hitte']}],['lyrLeef','Lucht, geluid en groen'],['lyrSchool','Scholen (DUO)'],['lyrKdv','Kinderopvang']]},
+   lagen:[['lyrVz','Voorzieningen'],['lyrOv','Buslijnen en haltes'],['lyrKlim','Klimaat: hitte',{radio:['klimmode','hitte']}],['lyrLeef','Lucht, geluid en groen'],['lyrSchool','Scholen (DUO)']]},
   {k:'duurzaam', naam:'Duurzaamheid & Energietransitie', kort:'Duurzaamheid & Energietransitie',
    themas:['percentage_woningen_met_zonnestroom','percentage_aardgasvrije_woningen','percentage_aardgaswoningen','gemiddeld_aardgasverbruik','sl_stroom_netto','sl_stroom','gemiddelde_elektriciteitsteruglevering','perc_bouwjaar_afgelopen_10_jaar','ggd_verkoeling','lbm_fysiek','pbl_meerkost','el_efg','el_ab','el_geen'],
    lagen:[['lyrNet','Netcongestie'],['lyrEn','Energie: hoogspanning, zon en wind'],['lyrKlim','Klimaat (hitte, water, bodemdaling)'],['lyrBod','Veenweide: veenoxidatie',{radio:['bodmode','veenoxidatie']}],['lyrKer','Dijken en waterkeringen'],['lyrNnn','Natuurnetwerk Nederland'],['lyrN2k','Natura 2000'],['lyrBag','Bouwjaar van gebouwen'],['lyrWarmte','Goedkoopste warmteoplossing'],['lyrLaad','Laadpalen'],['lyrFund','Droogtestress',{radio:['funderingmode','droogte']}]]},
@@ -4455,7 +4389,7 @@ $('nwTabel').onclick=()=>{ nwPaneel(null); zetWeergave(!dataView); $('nwTabel').
 
 $('presLogo').src=DATA.logo;
 /* ---------- Deelbare link: thema, lagen, achtergrond en uitsnede staan in het webadres (#...) ---------- */
-const LAAG_IDS = {overzicht:'lyrSnap', fill:'lyrFill', ahn:'lyrAhn', trein:'lyrRail', bus:'lyrOv', vz:'lyrVz', wegen:'lyrRoads', nnn:'lyrNnn', n2k:'lyrN2k', net:'lyrNet', erf:'lyrErf', bouwjaar:'lyrBag', loc:'lyrLoc', klimaat:'lyrKlim', ongevallen:'lyrOng', dijken:'lyrKer', bedrijven:'lyrBedr', energie:'lyrEn', bodem:'lyrBod', fundering:'lyrFund', leefomgeving:'lyrLeef', plannen:'lyrPlan', nieuwbouw:'lyrBouw', laadpalen:'lyrLaad', scholen:'lyrSchool', kinderopvang:'lyrKdv', ovvertrek:'lyrOvV', warmte:'lyrWarmte', vierkant:'lyrVk', bodembeweging:'lyrBodBew', woningbouw:'lyrWonBouw', postcode:'lyrPcEn', warmtenet:'lyrWarmNet', fiets:'lyrFiets', fietsdrukte:'lyrFietsDruk', toerisme:'lyrToer', bodemkwaliteit:'lyrBodKw', netuitbreiding:'lyrNetPlan', verkeersdrukte:'lyrVerkDruk', reizigers:'lyrReiz', kwaliteitskaart:'lyrKwal', woonbeleid:'lyrWoonBel', knelpunten:'lyrMolo', winkels:'lyrWinkel'};
+const LAAG_IDS = {overzicht:'lyrSnap', fill:'lyrFill', ahn:'lyrAhn', trein:'lyrRail', bus:'lyrOv', vz:'lyrVz', wegen:'lyrRoads', nnn:'lyrNnn', n2k:'lyrN2k', net:'lyrNet', erf:'lyrErf', bouwjaar:'lyrBag', loc:'lyrLoc', klimaat:'lyrKlim', ongevallen:'lyrOng', dijken:'lyrKer', bedrijven:'lyrBedr', energie:'lyrEn', bodem:'lyrBod', fundering:'lyrFund', leefomgeving:'lyrLeef', plannen:'lyrPlan', nieuwbouw:'lyrBouw', laadpalen:'lyrLaad', scholen:'lyrSchool', ovvertrek:'lyrOvV', warmte:'lyrWarmte', bodembeweging:'lyrBodBew', woningbouw:'lyrWonBouw', warmtenet:'lyrWarmNet', fiets:'lyrFiets', fietsdrukte:'lyrFietsDruk', toerisme:'lyrToer', bodemkwaliteit:'lyrBodKw', netuitbreiding:'lyrNetPlan', verkeersdrukte:'lyrVerkDruk', kwaliteitskaart:'lyrKwal', woonbeleid:'lyrWoonBel', knelpunten:'lyrMolo', winkels:'lyrWinkel'};
 for(const [k,id] of Object.entries(LAAG_IDS)) if(!$(id)) delete LAAG_IDS[k];
 let hashKlaar=false, hashTimer=null;
 function stateHash(){

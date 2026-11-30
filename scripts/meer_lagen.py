@@ -2,12 +2,11 @@
 """Nog meer kaartlagen (30-11-2026), aanvulling op nieuwe_lagen.py.
 
 Gebruik:  .venv/bin/python scripts/meer_lagen.py [--opnieuw] [onderdeel ...]
-Onderdelen: wms woningbouw energie warmte fiets toerisme jeugd werk
+Onderdelen: wms woningbouw warmte fiets toerisme jeugd werk
 Ruwe antwoorden: bron-downloads/meer-2026/<naam>.json.gz. Uitvoer: data/meer.json (DATA.meer).
 
 - wms:        legenda's bodembeweging uit satellietmetingen (EGMS 2019-2023, Provincie Zuid-Holland)
 - woningbouw: provinciale bouw- en transformatiegebieden + woningbouwafspraken regioakkoord 2022 per gemeente
-- energie:    stroom- en gasverbruik per postcodegebied (Stedin kleinverbruik, peildatum 1-1-2026), op CBS-postcode4-vlakken
 - warmte:     warmtenetten (postcodes met warmtenet, geplande leidingen, verkenningen), restwarmte, WKO, aardwarmte (Provincie ZH / RVO)
 - fiets:      fietsdrukte NDW 2024, telpunten provincie, knooppuntennetwerk en LF-routes (OpenStreetMap)
 - toerisme:   hotels, B&B's, campings, musea en attracties (OpenStreetMap) + toeristenbelasting per gemeente (CBS 83642NED)
@@ -148,66 +147,6 @@ def woningbouw():
             if code:
                 akk[code] = {'bouw': p.get('Bouwproductie'), 'start': p.get('Beginstand_2021'), 'p2030': p.get('Prognose_2030')}
     return {'gebieden': fc(items), 'soorten': ['Grote buitenstedelijke bouwlocatie', 'Transformatiegebied', 'Stationsomgeving'], 'akkoord': akk}
-
-
-# ---------------------------------------------------------------- energieverbruik per postcode
-def getal(s):
-    try:
-        return float(str(s).replace(',', '.'))
-    except Exception:
-        return None
-
-
-def energie():
-    def pc4():
-        b = REGIO.bounds
-        url = 'https://api.pdok.nl/cbs/postcode4/ogc/v1/collections/postcode4/items?' + urllib.parse.urlencode({'f': 'json', 'limit': 1000, 'bbox': ','.join(map(str, b))})
-        fs = []
-        while url:
-            d = json.loads(curl(url))
-            fs += d.get('features', [])
-            url = next((l['href'] for l in d.get('links', []) if l['rel'] == 'next'), None)
-        return fs
-    vlakken = bewaard('pdok-postcode4', pc4)
-    print('  postcode4-vlakken in bbox:', len(vlakken))
-    keep = {}
-    for f in vlakken:
-        g = shape(f['geometry'])
-        if REGIO.contains(g.representative_point()):
-            p = f['properties']
-            pc = str(p.get('postcode') or p.get('postcode4') or p.get('pc4') or '')
-            keep[pc] = g
-    print('  postcodegebieden in de regio:', len(keep), list(vlakken[0]['properties'])[:8])
-    tel = {}
-    f = os.path.join(RAW, 'stedin-kleinverbruik-2026.csv')
-    if not os.path.exists(f):
-        b = curl('https://www.stedin.net/-/media/project/online/files/zakelijk/open-data/stedin-kleinverbruikgegevens-2026.csv', binair=True, timeout=900, ua='Mozilla/5.0')
-        open(f, 'wb').write(b)
-    for r in csv.DictReader(open(f, encoding='utf-8-sig'), delimiter=';'):
-        pc = r['POSTCODE_VAN'][:4]
-        if pc not in keep:
-            continue
-        n = getal(r['AANSLUITINGEN_AANTAL']) or 0
-        t = tel.setdefault(pc, {'e_n': 0, 'e_sum': 0, 'e_terug': 0, 'g_n': 0, 'g_sum': 0})
-        sja = getal(r['SJA_GEMIDDELD']) or 0
-        if r['PRODUCTSOORT'] == 'ELK':
-            t['e_n'] += n; t['e_sum'] += n * sja
-            t['e_terug'] += n * (100 - (getal(r['LEVERINGSRICHTING_PERC']) or 100)) / 100
-        elif r['PRODUCTSOORT'] == 'GAS':
-            t['g_n'] += n; t['g_sum'] += n * sja
-    items = []
-    for pc, g in keep.items():
-        t = tel.get(pc)
-        if not t or t['e_n'] < 10:
-            props = {'pc': pc}
-        else:
-            props = {'pc': pc, 'e': round(t['e_sum'] / t['e_n']), 'g': round(t['g_sum'] / t['g_n']) if t['g_n'] >= 10 else None,
-                     'terug': round(100 * t['e_terug'] / t['e_n'], 1), 'gasaans': round(min(100, 100 * t['g_n'] / t['e_n']), 1), 'n': int(t['e_n'])}
-        items.append((naar_ll(shp_transform(LL2RD.transform, g), 8, knip=False), props))
-    zonder = [pc for pc in keep if pc not in tel]
-    print('  zonder Stedin-cijfers:', zonder)
-    return {'pc4': fc(items), 'jaar': 2025, 'zonder': zonder,
-            'noot': 'Gemiddeld standaardjaarverbruik per aansluiting (Stedin, kleinverbruik, peildatum 1 januari 2026; verbruik over 2025). Per postcodegebied (4 cijfers) gewogen naar aansluitingen.'}
 
 
 # ---------------------------------------------------------------- warmte
@@ -388,7 +327,7 @@ def werk():
 def main():
     f = P('data', 'meer.json')
     uit = json.load(open(f)) if os.path.exists(f) else {}
-    stappen = {'wms': wms, 'woningbouw': woningbouw, 'energie': energie, 'warmte': warmte, 'fiets': fiets, 'toerisme': toerisme, 'jeugd': jeugd, 'werk': werk}
+    stappen = {'wms': wms, 'woningbouw': woningbouw, 'warmte': warmte, 'fiets': fiets, 'toerisme': toerisme, 'jeugd': jeugd, 'werk': werk}
     for k in (DELEN or list(stappen)):
         print('==', k)
         uit[k] = stappen[k]()
