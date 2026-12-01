@@ -5257,6 +5257,18 @@ function leesHash(h=location.hash, volledig=false){
   updateMapLegend();
 }
 try{ leesHash(); }catch(e){ console.warn('Link kon niet worden gelezen', e); }
+// Zonder link: openen met 'Regio in één oogopslag' (namen, water, wegen) in plaats van een lege kaart. Kiest iemand een
+// thema, dan gaat die overzichtslaag weer uit en komt de gewone achtergrondkaart terug.
+let startOverzicht=false;
+if(!location.hash.slice(1)){ try{
+  startOverzicht=true; $('lyrSnap').checked=true; $('lyrSnap').dispatchEvent(new Event('change')); setBasemap('geen'); updateMapLegend();
+}catch(e){ console.warn('Startweergave', e); } }
+$('theme').addEventListener('change', ()=>{
+  if(!startOverzicht || !hasTheme()) return; startOverzicht=false;
+  if($('lyrSnap').checked){ $('lyrSnap').checked=false; $('lyrSnap').dispatchEvent(new Event('change')); }
+  if(basemap==='geen') setBasemap('kaart'); updateMapLegend(); schrijfHash(); });
+$('lyrSnap').addEventListener('change', ()=>{ if(!$('lyrSnap').checked) startOverzicht=false; });
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click', ()=>{ startOverzicht=false; }));
 hashKlaar=true; syncAllesUit();
 map.on('moveend', schrijfHash);
 document.querySelectorAll('#panel input, #panel select').forEach(el=>el.addEventListener('change', schrijfHash));
