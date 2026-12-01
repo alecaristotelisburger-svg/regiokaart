@@ -2168,6 +2168,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   /* ---------- vergelijken ---------- */
   #vgl{position:fixed;inset:0;z-index:1500;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,system-ui,sans-serif;color:var(--ink)}
   #vgl[hidden]{display:none}
+  /* kopbalk van een pagina: titel links in de hoek, de rest op de lijn van de inhoud zodra daar plaats voor is (1-12-2026) */
+  .kop-uit{display:grid !important;grid-template-columns:minmax(max-content,1fr) minmax(0,var(--kopbreed,1180px)) minmax(max-content,1fr);column-gap:14px;align-items:center}
+  .kop-uit>h2{justify-self:start;white-space:nowrap}
+  .kop-midden{display:flex;align-items:center;gap:14px;min-width:0;flex-wrap:wrap}
+  .kop-rechts{display:flex;align-items:center;gap:12px;justify-self:end}
+  .vg-themas{padding-left:max(22px,calc((100% - 1180px)/2)) !important}
   .vg-balk{display:flex;align-items:center;gap:14px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--line)}
   .vg-balk h2{margin:0;font:700 20px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);letter-spacing:.02em}
   .vg-balk .vg-sub{color:var(--muted);font-size:13px}
@@ -2466,7 +2472,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <aside id="nwPaneel" hidden><div class="nw-pkop"><h2 id="nwPaneelTitel"></h2><button type="button" class="tk-knop" id="nwPaneelX" aria-label="Paneel sluiten">✕</button></div><div id="nwPanelen"></div></aside>
   <div id="nwBuurt" hidden></div>
   <div id="gp" role="dialog" aria-labelledby="gpTitel" hidden>
-    <div class="gp-balk"><h2 id="gpTitel">Gemeenten</h2><div class="gp-keuze" id="gpKeuze" role="group" aria-label="Kies een gemeente"></div><p id="gpDl" class="note" aria-live="polite"></p><button type="button" class="tk-knop" id="gpSluit" aria-label="Gemeentepagina sluiten">✕</button></div>
+    <div class="gp-balk kop-uit"><h2 id="gpTitel">Gemeenten</h2><div class="kop-midden"><div class="gp-keuze" id="gpKeuze" role="group" aria-label="Kies een gemeente"></div><p id="gpDl" class="note" aria-live="polite"></p></div><div class="kop-rechts"><button type="button" class="tk-knop" id="gpSluit" aria-label="Gemeentepagina sluiten">✕</button></div></div>
     <div id="gpInhoud"></div>
   </div>
   <div id="mlBalk" class="ml-balk" hidden role="toolbar" aria-label="Eigen kaartlaag bewerken">
@@ -2480,7 +2486,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <div id="mlForm" class="ml-form" hidden role="dialog" aria-label="Punt, route of gebied bewerken"></div>
   <div id="mlImport" class="ml-import" hidden role="dialog" aria-labelledby="mlImpTitel"><div class="ml-impkaart"><div class="ml-fkop"><b id="mlImpTitel">Lijst of bestand inlezen</b><button type="button" class="tk-knop" id="mlImportX" aria-label="Sluiten">✕</button></div><div id="mlImpIn"></div></div></div>
   <div id="vhKies" role="dialog" aria-labelledby="vhKiesTitel" hidden>
-    <div class="gp-balk"><h2 id="vhKiesTitel">Verhalen</h2><p class="note" style="margin:0">Zes kaartverhalen over de opgaven van de regio. Scroll door een verhaal: de kaart verandert mee.</p><button type="button" class="tk-knop" id="vhKiesSluit" aria-label="Verhalen sluiten" style="margin-left:auto">✕</button></div>
+    <div class="gp-balk kop-uit" style="--kopbreed:1188px"><h2 id="vhKiesTitel">Verhalen</h2><div class="kop-midden"><p class="note" style="margin:0">Zes kaartverhalen over de opgaven van de regio. Scroll door een verhaal: de kaart verandert mee.</p></div><div class="kop-rechts"><button type="button" class="tk-knop" id="vhKiesSluit" aria-label="Verhalen sluiten">✕</button></div></div>
     <div class="vk-raster" id="vhKiesLijst"></div>
   </div>
   <div id="verhaal" role="dialog" aria-labelledby="vhTitel" hidden>
@@ -2497,15 +2503,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <div id="presBalk" role="toolbar" aria-label="Presentatie"><button type="button" class="tk-knop" id="presVorige" aria-label="Vorige dia">◀</button><span id="presTeller"></span><button type="button" class="tk-knop" id="presVolgende" aria-label="Volgende dia">▶</button>
     <button type="button" class="tk-knop" id="presPen" title="Tekenen tijdens de presentatie" aria-label="Tekenen">✎</button><button type="button" class="tk-knop" id="presStop" title="Stoppen (Esc)" aria-label="Presentatie stoppen">✕</button></div>
   <div id="vgl" role="dialog" aria-labelledby="vglTitel" hidden>
-    <div class="vg-balk"><h2 id="vglTitel">Vergelijken</h2><span class="vg-sub">Kies links en rechts een gemeente, de regio, Zuid-Holland of Nederland</span><p id="vglDl" class="note" aria-live="polite"></p><button type="button" class="tk-knop" id="vglSluit" title="Sluiten (Esc)" aria-label="Vergelijken sluiten">✕</button></div>
+    <div class="vg-balk kop-uit"><h2 id="vglTitel">Vergelijken</h2><div class="kop-midden"><span class="vg-sub">Kies links en rechts een gemeente, de regio, Zuid-Holland of Nederland</span><p id="vglDl" class="note" aria-live="polite"></p></div><div class="kop-rechts"><button type="button" class="tk-knop" id="vglSluit" title="Sluiten (Esc)" aria-label="Vergelijken sluiten">✕</button></div></div>
     <div id="vglThemas" class="vg-themas" aria-label="Thema’s in de vergelijking"></div>
     <div id="vglInhoud"></div>
   </div>
   <div id="bw" role="dialog" aria-labelledby="bwTitel" hidden>
-    <div class="bw-balk"><h2 id="bwTitel">Brede welvaart</h2>
-      <div class="bw-tabs" role="tablist"><button type="button" role="tab" data-tab="thermometer">Thermometer</button><button type="button" role="tab" data-tab="thermostaat">Thermostaat</button><button type="button" role="tab" data-tab="uitleg">Hoe we scoren</button></div>
-      <div class="bw-pdf"><p id="bwDl" class="note" aria-live="polite"></p><button type="button" class="btn" id="bwPdfRegio" title="De thermometer op één A4">Download als PDF</button></div>
-      <button type="button" class="tk-knop" id="bwSluit" title="Sluiten (Esc)" aria-label="Brede welvaart sluiten" style="font-size:20px;width:36px;height:36px">✕</button></div>
+    <div class="bw-balk kop-uit"><h2 id="bwTitel">Brede welvaart</h2>
+      <div class="kop-midden"><div class="bw-tabs" role="tablist"><button type="button" role="tab" data-tab="thermometer">Thermometer</button><button type="button" role="tab" data-tab="thermostaat">Thermostaat</button><button type="button" role="tab" data-tab="uitleg">Hoe we scoren</button></div></div>
+      <div class="kop-rechts"><div class="bw-pdf"><p id="bwDl" class="note" aria-live="polite"></p><button type="button" class="btn" id="bwPdfRegio" title="De thermometer op één A4">Download als PDF</button></div>
+      <button type="button" class="tk-knop" id="bwSluit" title="Sluiten (Esc)" aria-label="Brede welvaart sluiten" style="font-size:20px;width:36px;height:36px">✕</button></div></div>
     <div id="bwInhoud"></div>
   </div>
   <div id="d3" role="dialog" aria-labelledby="d3Titel" hidden>
