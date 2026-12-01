@@ -24,7 +24,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 1440, 'height': 900})
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('about:blank'); pg.goto(URL + '#achtergrond=geen'); pg.wait_for_timeout(1500)
+    pg.goto('about:blank'); pg.goto(URL + '#stijl=oud&achtergrond=geen'); pg.wait_for_timeout(1500)
     ids = pg.evaluate('NIEUW_LAGEN.map(n=>n.id)')
     for l in LAGEN:
         check(f'laag {l} bestaat', l in ids)
@@ -59,10 +59,10 @@ with sync_playwright() as p:
     check('link bevat fundering en droogte', 'fundering' in h and 'funderingkaart=droogte' in h, h)
     v = pg.evaluate("['rt_ov_gouda','rt_ov_rdam','rt_ov_utr'].map(k=>gebiedWaarde('regio',THEMES.find(t=>t.key===k),false))")
     check('OV-reistijd: Gouda sneller dan Rotterdam en Utrecht, alles tussen 15 en 120 min', 15 < v[0] < v[1] < 120 and 15 < v[2] < 120, v)
-    pg.goto('about:blank'); pg.goto(URL + '#lagen=warmtenet,fietsdrukte,knelpunten&knelpunten=nabijheid&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1500)
+    pg.goto('about:blank'); pg.goto(URL + '#stijl=oud&lagen=warmtenet,fietsdrukte,knelpunten&knelpunten=nabijheid&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1500)
     check('link zet warmtenet, fietsdrukte en knelpunten (nabijheid) aan', pg.evaluate("$('lyrWarmNet').checked && $('lyrFietsDruk').checked && $('lyrMolo').checked && document.querySelector('input[name=molomode]:checked').value==='nabijheid'"))
     pg.screenshot(path=os.path.join(UIT, 'nieuw_energie.png'))
-    pg.goto('about:blank'); pg.goto(URL + '#lagen=scholen,laadpalen&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1800)
+    pg.goto('about:blank'); pg.goto(URL + '#stijl=oud&lagen=scholen,laadpalen&kaart=13/52.01/4.71&achtergrond=geen'); pg.wait_for_timeout(1800)
     check('link zet scholen en laadpalen aan', pg.evaluate("$('lyrSchool').checked && $('lyrLaad').checked"))
     pg.screenshot(path=os.path.join(UIT, 'nieuw_vierkant.png'))
     # nieuwe huisstijl: knop en paneel Nieuw

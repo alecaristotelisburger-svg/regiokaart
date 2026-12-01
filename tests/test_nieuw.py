@@ -8,7 +8,7 @@ def check(n, c, i=''):
     (ok if c else mis).append(n); print(('  ok   ' if c else '  FOUT ') + n, '' if c else i)
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
-    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1')}catch(e){}")
+    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1');localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")
     pg = ctx.new_page(); fout = []; pg.on('pageerror', lambda e: fout.append(str(e)))
     pg.goto(U); pg.wait_for_timeout(2500)
     check('knop Nieuwe huisstijl in de oude balk', pg.is_visible('#btnNieuw'))
@@ -57,5 +57,14 @@ with sync_playwright() as p:
     check('geen JS-fouten', not fout, fout)
     m = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True).new_page(); m.goto(U); m.wait_for_timeout(1500)
     check('mobiel: geen knop', not m.is_visible('#btnNieuw'))
+    # standaard op de computer: nieuwe huisstijl; 'Oude weergave' wordt onthouden; een link gaat voor
+    v = b.new_context(viewport={'width': 1440, 'height': 900}); v.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1')}catch(e){}")
+    vp = v.new_page(); vp.goto(U); vp.wait_for_timeout(1500)
+    check('standaard: nieuwe huisstijl', vp.evaluate("document.body.classList.contains('nieuw')"))
+    vp.click('#nwOud'); vp.wait_for_timeout(2000); vp.goto('about:blank'); vp.goto(U); vp.wait_for_timeout(1500)   # zonder link; wachten: Chromium schrijft localStorage met vertraging weg
+    check('oude weergave onthouden', not vp.evaluate("document.body.classList.contains('nieuw')"))
+    vp.goto('about:blank'); vp.goto(U + '#stijl=nieuw'); vp.wait_for_timeout(1500)
+    check('link met stijl=nieuw gaat voor', vp.evaluate("document.body.classList.contains('nieuw')"))
+    check('mobiel: oude vorm', not m.evaluate("document.body.classList.contains('nieuw')"))
     b.close()
 print(f'{len(ok)} goed, {len(mis)} fout'); print('fouten:', mis)
