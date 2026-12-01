@@ -914,7 +914,7 @@
     <header>
       <img class="logo" id="logoImg" alt="Regio Midden-Holland">
       <div class="htxt">
-      <div class="kicker">Databank · prototype</div>
+      <div class="kicker">Databank</div>
       <h1>Regiokaart: vijf gemeenten, één beeld</h1>
       <p>Bodegraven-Reeuwijk, Gouda, Krimpenerwaard, Waddinxveen en Zuidplas. Kies een thema en klik op een buurt voor de kerncijfers.</p>
       <div id="status" class="status">Gegevens laden…</div>
@@ -1081,7 +1081,7 @@
     </section>
   </aside>
   <div id="map"></div>
-  <div id="wissel" hidden><div class="merk"><small>Databank · prototype</small>Regiokaart Midden-Holland</div>
+  <div id="wissel" hidden><div class="merk"><small>Databank</small>Regiokaart Midden-Holland</div>
     <button type="button" class="tourknop btnTour" title="Rondleiding" aria-label="Rondleiding">?</button><div class="seg2" role="group" aria-label="Weergave"><button type="button" data-w="paneel" class="aan" aria-pressed="true">Paneel</button><button type="button" data-w="data" aria-pressed="false">Data</button></div><button type="button" id="btnBW" class="tekenknop" title="Brede welvaart: regiothermometer en thermostaat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Brede welvaart</button><button type="button" id="btnVergelijken" class="tekenknop" title="Twee gebieden naast elkaar vergelijken, met grafieken"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijken</button><button type="button" id="btnTekenen" class="tekenknop" aria-pressed="false" title="Tekenen op de kaart: pen, tekst, rechthoek, cirkel en pijl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Tekenen</button><button type="button" id="btn3D" class="tekenknop" title="De buurten als blokken in 3D: hoogte = waarde van het thema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button type="button" id="btnPresenteren" class="tekenknop" title="Presentatie maken en schermvullend tonen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>Presenteren</button><button type="button" id="btnNieuw" class="tekenknop nieuwknop" title="Probeer de nieuwe huisstijl: kaart centraal, menu links">✦ Nieuwe huisstijl</button><div class="meer" id="wisselMeer" hidden><button type="button" class="tekenknop" id="btnMeer" aria-expanded="false" aria-controls="meerLijst">Meer <span aria-hidden="true">▾</span></button><div class="meer-lijst" id="meerLijst" hidden></div></div><div id="tekenBalk" class="tekenbalk" role="toolbar" aria-label="Tekengereedschap" aria-hidden="true"></div></div>
   <nav id="nwRail" hidden aria-label="Hoofdmenu">
     <button type="button" id="nwLogo" class="nw-logo" title="Hele regio in beeld" aria-label="Hele regio in beeld"></button>
@@ -2755,7 +2755,7 @@ async function exportMapPng(){
     // bronnen: regels afbreken op de breedte
     const tmp=document.createElement('canvas').getContext('2d'); const vf=`${10.5*s}px Barlow, Helvetica, Arial, sans-serif`; tmp.font=vf;
     const breek=(txt,max)=>{ const out=[]; let r=''; for(const w of txt.split(' ')){ const n=r?r+' '+w:w; if(tmp.measureText(n).width>max && r){ out.push(r); r=w; } else r=n; } if(r) out.push(r); return out; };
-    const bron=breek(kaartBronnen()+tilesNote+' Regio Midden-Holland, prototype.', W-32*s), VOET=(bron.length*14+18)*s;
+    const bron=breek(kaartBronnen()+tilesNote+' Regio Midden-Holland.', W-32*s), VOET=(bron.length*14+18)*s;
     const cv=document.createElement('canvas'); cv.width=W; cv.height=KOP+MW+VOET; const c=cv.getContext('2d');
     c.fillStyle='#ffffff'; c.fillRect(0,0,cv.width,cv.height);
     // kop
@@ -2980,7 +2980,7 @@ async function exportProfilePdf(){
     // voetnoot op alle pagina's
     const pages=doc.getNumberOfPages();
     for(let i=1;i<=pages;i++){ doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(6.8); doc.setTextColor(...hex(MUTED));
-      doc.text(doc.splitTextToSize(pdfText(`Bronnen: CBS Kerncijfers Wijken en Buurten ${KWB_JAREN} (CBS en PDOK), gemeentecijfers zoals het CBS ze publiceert; regio, Zuid-Holland en Nederland daaruit berekend (percentages gewogen naar inwoners, woningen of huishoudens). Voorzieningen, OV en wegen: OpenStreetMap-bijdragers. Natuur: Provincie Zuid-Holland, RVO. Regio Midden-Holland - prototype.`),170), 10, 287);
+      doc.text(doc.splitTextToSize(pdfText(`Bronnen: CBS Kerncijfers Wijken en Buurten ${KWB_JAREN} (CBS en PDOK), gemeentecijfers zoals het CBS ze publiceert; regio, Zuid-Holland en Nederland daaruit berekend (percentages gewogen naar inwoners, woningen of huishoudens). Voorzieningen, OV en wegen: OpenStreetMap-bijdragers. Natuur: Provincie Zuid-Holland, RVO. Regio Midden-Holland.`),170), 10, 287);
       doc.text(`${i}/${pages}`, 200, 291, {align:'right'}); }
     await saveFile(`gemeenteprofiel-${slug(naam)}-${stamp()}.pdf`, doc.output('blob'));
   }catch(e){ console.error(e); dlStatus('Het maken van het profiel is mislukt: '+(e.message||e)); }
