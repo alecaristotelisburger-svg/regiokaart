@@ -2260,6 +2260,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     header{padding-top:0}
     .leaflet-bottom{bottom:52px}
   }
+  /* telefoon: aanraakdoelen minstens 44 px hoog (programma's, knoppen, uitklappers, links die knoppen zijn) */
+  @media (max-width:760px){
+    .progknop,#panel .btn,#panel .klapkop,#panel summary,#panel select,.seg button,.allesuit,.tr-wissel button,#nieuwKop{min-height:44px}
+    .progknop,.allesuit,.tr-wissel button,#btnDeel,.btnTour,.tr-leg button{display:inline-flex;align-items:center;box-sizing:border-box}
+    .tr-leg button{display:grid}
+    #panel summary{display:flex;align-items:center}
+    #btnDeel,.btnTour{display:inline-flex;align-items:center;min-height:44px}
+    .tr-leg button{min-height:40px}
+    #panel .layer input[type=checkbox],#panel .layer input[type=radio]{width:20px;height:20px}
+    .proglijst,.progknoppen{gap:8px}
+  }
 </style>
 </head>
 <body>
