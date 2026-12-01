@@ -409,6 +409,12 @@
   #presTeller{font:600 14px Barlow,sans-serif;color:var(--accent);min-width:56px;text-align:center}
   /* knoppen bovenaan: tekst op één regel; tijdens het tekenen alleen Tekenen en de tekenbalk (anders past de balk niet) */
   #wissel .tekenknop{white-space:nowrap}
+  /* knoppenbalk te breed (tablet): de minst gebruikte knoppen onder 'Meer' */
+  #wissel .meer{position:relative}
+  #wissel .meer-lijst{position:absolute;top:calc(100% + 8px);right:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;background:#fff;border-radius:10px;box-shadow:0 4px 16px rgba(40,0,50,.18);padding:6px;min-width:190px;z-index:5}
+  #wissel .meer-lijst[hidden]{display:none}
+  #wissel .meer-lijst .tekenknop{justify-content:flex-start}
+  #wissel.tekenen .meer,body.nieuw #wissel .meer,body.presenteren #wissel .meer{display:none !important}
   #wissel.tekenen #btnVergelijken,#wissel.tekenen #btnBW,#wissel.tekenen #btn3D,#wissel.tekenen #btnPresenteren,#wissel.tekenen #btnNieuw{display:none}
   /* oude weergave: de legenda rechtsboven onder de menubalk, die op laptopschermen tot over de legenda kan lopen */
   body:not(.nieuw):not(.dataview):not(.presenteren) .leaflet-top.leaflet-right{top:50px}
@@ -1060,7 +1066,7 @@
   </aside>
   <div id="map"></div>
   <div id="wissel" hidden><div class="merk"><small>Databank · prototype</small>Regiokaart Midden-Holland</div>
-    <button type="button" class="tourknop btnTour" title="Rondleiding" aria-label="Rondleiding">?</button><div class="seg2" role="group" aria-label="Weergave"><button type="button" data-w="paneel" class="aan" aria-pressed="true">Paneel</button><button type="button" data-w="data" aria-pressed="false">Data</button></div><button type="button" id="btnBW" class="tekenknop" title="Brede welvaart: regiothermometer en thermostaat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Brede welvaart</button><button type="button" id="btnVergelijken" class="tekenknop" title="Twee gebieden naast elkaar vergelijken, met grafieken"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijken</button><button type="button" id="btnTekenen" class="tekenknop" aria-pressed="false" title="Tekenen op de kaart: pen, tekst, rechthoek, cirkel en pijl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Tekenen</button><button type="button" id="btn3D" class="tekenknop" title="De buurten als blokken in 3D: hoogte = waarde van het thema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button type="button" id="btnPresenteren" class="tekenknop" title="Presentatie maken en schermvullend tonen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>Presenteren</button><button type="button" id="btnNieuw" class="tekenknop nieuwknop" title="Probeer de nieuwe huisstijl: kaart centraal, menu links">✦ Nieuwe huisstijl</button><div id="tekenBalk" class="tekenbalk" role="toolbar" aria-label="Tekengereedschap" aria-hidden="true"></div></div>
+    <button type="button" class="tourknop btnTour" title="Rondleiding" aria-label="Rondleiding">?</button><div class="seg2" role="group" aria-label="Weergave"><button type="button" data-w="paneel" class="aan" aria-pressed="true">Paneel</button><button type="button" data-w="data" aria-pressed="false">Data</button></div><button type="button" id="btnBW" class="tekenknop" title="Brede welvaart: regiothermometer en thermostaat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Brede welvaart</button><button type="button" id="btnVergelijken" class="tekenknop" title="Twee gebieden naast elkaar vergelijken, met grafieken"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijken</button><button type="button" id="btnTekenen" class="tekenknop" aria-pressed="false" title="Tekenen op de kaart: pen, tekst, rechthoek, cirkel en pijl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Tekenen</button><button type="button" id="btn3D" class="tekenknop" title="De buurten als blokken in 3D: hoogte = waarde van het thema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button type="button" id="btnPresenteren" class="tekenknop" title="Presentatie maken en schermvullend tonen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>Presenteren</button><button type="button" id="btnNieuw" class="tekenknop nieuwknop" title="Probeer de nieuwe huisstijl: kaart centraal, menu links">✦ Nieuwe huisstijl</button><div class="meer" id="wisselMeer" hidden><button type="button" class="tekenknop" id="btnMeer" aria-expanded="false" aria-controls="meerLijst">Meer <span aria-hidden="true">▾</span></button><div class="meer-lijst" id="meerLijst" hidden></div></div><div id="tekenBalk" class="tekenbalk" role="toolbar" aria-label="Tekengereedschap" aria-hidden="true"></div></div>
   <nav id="nwRail" hidden aria-label="Hoofdmenu">
     <button type="button" id="nwLogo" class="nw-logo" title="Hele regio in beeld" aria-label="Hele regio in beeld"></button>
     <span class="nw-naam" aria-hidden="true">Regiokaart</span>
@@ -3425,6 +3431,30 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('tour').hidd
 document.querySelectorAll('.btnTour').forEach(b=>b.addEventListener('click', tourOpen));
 // naar de dataweergave tijdens de rondleiding: rondleiding dicht (en later bij het paneel nog niet als 'gezien' tellen)
 document.querySelectorAll('#wissel button[data-w=data]').forEach(b=>b.addEventListener('click', ()=>{ if(!$('tour').hidden) tourSluit(false); }));
+// Knoppenbalk past niet (tablet, smal venster): de minst gebruikte knoppen gaan onder 'Meer'. Bij elke venstergrootte opnieuw.
+const WISSEL_KNOPPEN=['btnBW','btnVergelijken','btnTekenen','btn3D','btnPresenteren','btnNieuw'];
+const MEER_EERST=['btnNieuw','btnPresenteren','btn3D','btnVergelijken','btnBW','btnTekenen'];   // in deze volgorde naar 'Meer'
+function wisselPassen(){
+  const w=$('wissel'), m=$('wisselMeer'); if(!w || !m || w.hidden || MOBIEL || document.body.classList.contains('nieuw')) return;
+  for(const id of WISSEL_KNOPPEN) if($(id)) w.insertBefore($(id), m);   // eerst alles terug in de balk
+  m.hidden=true; $('meerLijst').hidden=true; $('btnMeer').setAttribute('aria-expanded','false');
+  const past=()=>w.getBoundingClientRect().right <= window.innerWidth-12;
+  if(past()) return;
+  m.hidden=false;
+  for(const id of MEER_EERST){ const b=$(id); if(!b || b.hidden) continue;
+    $('meerLijst').appendChild(b); [...$('meerLijst').children].sort((a,c)=>WISSEL_KNOPPEN.indexOf(a.id)-WISSEL_KNOPPEN.indexOf(c.id)).forEach(x=>$('meerLijst').appendChild(x));
+    if(past()) break; }
+}
+$('btnMeer').addEventListener('click', e=>{ e.stopPropagation(); const l=$('meerLijst'); l.hidden=!l.hidden; $('btnMeer').setAttribute('aria-expanded', String(!l.hidden)); });
+$('meerLijst').addEventListener('click', ()=>{ $('meerLijst').hidden=true; $('btnMeer').setAttribute('aria-expanded','false'); });
+document.addEventListener('click', e=>{ if(!$('meerLijst').hidden && !$('wisselMeer').contains(e.target)){ $('meerLijst').hidden=true; $('btnMeer').setAttribute('aria-expanded','false'); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('meerLijst').hidden){ $('meerLijst').hidden=true; $('btnMeer').setAttribute('aria-expanded','false'); $('btnMeer').focus(); } });
+let wisselTimer=null; window.addEventListener('resize', ()=>{ clearTimeout(wisselTimer); wisselTimer=setTimeout(wisselPassen, 150); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>setTimeout(wisselPassen,0)); setTimeout(wisselPassen, 0);
+window.wisselPassen = wisselPassen;
+{ const zw=zetWeergave, zs=zetStijl;   // breedte van de balk verandert met de weergave
+  zetWeergave=function(...a){ const r=zw.apply(this,a); setTimeout(wisselPassen,30); return r; };
+  zetStijl=function(...a){ const r=zs.apply(this,a); setTimeout(wisselPassen,30); return r; }; }
 if(MOBIEL) document.querySelectorAll('.btnTour, .btnTourSep').forEach(b=>b.hidden=true);
 else { let gezien=false; try{ gezien = localStorage.getItem(TOUR_OPSLAG)==='1'; }catch(e){} if(!gezien) setTimeout(tourOpen, 1200); }
 
