@@ -5248,6 +5248,7 @@ function leesHash(h=location.hash, volledig=false){
   if(q.get('klimaatkaart')){ const r=document.querySelector(`input[name=klimmode][value="${q.get('klimaatkaart')}"]`); if(r) r.checked=true; }
   if(q.get('net')==='teruglevering'){ const r=document.querySelector('input[name=netmode][value=op]'); r.checked=true; }
   const lagen=(q.get('lagen')||'').split(',').filter(Boolean);
+  if(q.get('thema') && !q.has('lagen')) lagen.push('fill');   // zelf gemaakte of ingekorte link met alleen een thema: buurten wel kleuren
   for(const [k,id] of Object.entries(LAAG_IDS)) if(k!=='fill') fire(id, lagen.includes(k));
   fire('lyrFill', lagen.includes('fill'));
   if($('lyrSnap').checked && !q.get('achtergrond')) setBasemap('geen');   // overzichtskaart altijd zonder achtergrond
