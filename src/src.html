@@ -740,7 +740,7 @@
   .bw-tabel thead th{font:700 12.5px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--muted);text-align:left;padding:10px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
   .bw-tabel td,.bw-tabel tbody th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
   .bw-tabel tbody th{font-weight:600;color:var(--ink)}
-  tr.bw-dim{cursor:pointer} tr.bw-dim:hover,tr.bw-dim.open{background:#fbf5fa} tr.bw-dim:focus-visible{outline:2px solid var(--magenta);outline-offset:-2px}
+  tr.bw-dim{cursor:pointer} tr.bw-dim:hover,tr.bw-dim.open{background:#fbf5fa} .bw-dimknop{all:unset;cursor:pointer;font:inherit;color:inherit;text-align:left} .bw-dimknop:focus-visible{outline:2px solid var(--magenta-tekst);outline-offset:2px;border-radius:3px}
   .bw-pijl{display:inline-block;width:14px;color:var(--accent)}
   .bw-vak{display:inline-flex;gap:2px;vertical-align:middle}
   .bw-vak i{width:13px;height:13px;border:1.5px solid #d9cbd6;border-radius:2px;background:#fff}
@@ -4264,7 +4264,7 @@ function bwThermometer(){
   let rijen='';
   for(const d of BW.dimensies){
     const open = bwOpen===d.k;
-    rijen += `<tr class="bw-dim${open?' open':''}" data-d="${d.k}" tabindex="0" aria-expanded="${open}"><th scope="row"><span class="bw-pijl">${open?'▾':'▸'}</span>${esc(d.naam)}</th>
+    rijen += `<tr class="bw-dim${open?' open':''}" data-d="${d.k}"><th scope="row"><button type="button" class="bw-dimknop" aria-expanded="${open}"><span class="bw-pijl" aria-hidden="true">${open?'▾':'▸'}</span>${esc(d.naam)}</button></th>
       ${BW_VOLG.map(g=>`<td>${bwVakjes(d.per_gebied[g].score)}</td>`).join('')}
       <td class="bw-trend" title="De trend volgt bij de tweede meting">nulmeting</td><td class="bw-dek">${d.per_gebied.regio.dekking}%</td></tr>`;
     if(open) rijen += `<tr class="bw-detail"><td colspan="${BW_VOLG.length+3}">${bwDetail(d)}</td></tr>`;
@@ -4328,8 +4328,9 @@ function renderBw(){
   const I=$('bwInhoud');
   I.innerHTML = bwTab==='thermometer' ? bwThermometer() : bwTab==='thermostaat' ? bwThermostaat() : bwUitleg();
   if($('bwVerhaal')) $('bwVerhaal').onclick=()=>openVerhaal('demo');
-  I.querySelectorAll('tr.bw-dim').forEach(r=>{ const kies=()=>{ bwOpen = bwOpen===r.dataset.d ? null : r.dataset.d; renderBw(); };
-    r.onclick=kies; r.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); kies(); } }; });
+  // uitklappen via een echte knop in de eerste cel (schermlezer: "uitklappen"); klikken op de hele rij werkt ook
+  I.querySelectorAll('tr.bw-dim').forEach(r=>{ r.onclick=()=>{ const d=r.dataset.d, focus=document.activeElement && document.activeElement.closest && document.activeElement.closest('tr.bw-dim')===r;
+    bwOpen = bwOpen===d ? null : d; renderBw(); if(focus){ const k=I.querySelector(`tr.bw-dim[data-d="${d}"] .bw-dimknop`); if(k) k.focus(); } }; });
   I.querySelectorAll('.bw-kaart').forEach(b=>b.onclick=e=>{ e.stopPropagation(); sluitBw(); $('theme').value=b.dataset.k; $('theme').dispatchEvent(new Event('change')); if(!$('lyrFill').checked){ $('lyrFill').checked=true; $('lyrFill').dispatchEvent(new Event('change')); } });
   I.querySelectorAll('[data-v]').forEach(el=>el.onchange=el.oninput=()=>{ const b=tsData.programmas[el.dataset.p][+el.dataset.i]; b[el.dataset.v] = el.dataset.v==='trede' ? +el.value : el.value; tsBewaar(); if(el.dataset.v==='trede') renderBw(); });
   I.querySelectorAll('[data-nieuw]').forEach(b=>b.onclick=()=>{ tsData.programmas[b.dataset.nieuw].push({naam:'', trede:0}); tsBewaar(); renderBw(); });
