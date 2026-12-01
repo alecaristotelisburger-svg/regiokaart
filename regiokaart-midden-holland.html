@@ -1743,14 +1743,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   #nkBezig{position:fixed;inset:0;z-index:3000;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;font:600 16px Barlow,sans-serif;color:var(--accent)}
   #nkBezig[hidden]{display:none}
   /* ---------- presentatie ---------- */
-  #presPaneel{position:fixed;right:20px;top:70px;bottom:20px;width:380px;z-index:1450;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(40,0,50,.22);display:flex;flex-direction:column;font-family:Barlow,system-ui,sans-serif}
+  /* rechts tegen de rand en zo hoog als de inhoud; de legenda schuift opzij zolang het paneel open is */
+  #presPaneel{position:fixed;right:20px;top:70px;max-height:calc(100% - 90px);width:380px;z-index:1450;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(40,0,50,.22);display:flex;flex-direction:column;font-family:Barlow,system-ui,sans-serif}
   #presPaneel[hidden]{display:none}
+  body.presMaken .leaflet-top.leaflet-right{margin-right:400px}
+  #presLijst{flex:0 1 auto}
   .pres-kop{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
   .pres-kop h3{margin:0;font:700 17px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
   .pres-uitleg{margin:0 16px 8px;font-size:12.5px;color:var(--ink2);line-height:1.4}
   .pres-knoppen{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;border-bottom:1px solid var(--line)}
   .pres-knoppen .btn{padding:6px 10px;font-size:12.5px}
-  #presLijst{list-style:none;margin:0;padding:8px 10px;overflow:auto;flex:1}
+  #presLijst{list-style:none;margin:0;padding:8px 10px;overflow:auto;min-height:0}
   #presLijst li{display:flex;gap:8px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line)}
   #presLijst .pres-leeg{color:var(--muted);font-size:13px;line-height:1.45;border:none}
   .pres-nr{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:4px}
@@ -1918,7 +1921,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   .tr-wissel button:focus-visible{outline:2px solid #ed56c2;outline-offset:-2px}
   .tr-svg{width:100%;height:auto;display:block;touch-action:pan-y}
   .tr-svg text{font:11px Barlow,sans-serif;fill:#6e6273}
-  .tr-leg{display:grid;grid-template-columns:1fr;gap:1px;margin-top:4px;font-size:12.5px}
+  .tr-leg{display:grid;grid-template-columns:1fr;gap:1px;margin-top:4px;font-size:13px}
   .tr-leg button{all:unset;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:3px 4px;border-radius:6px}
   .tr-leg button:hover,.tr-leg button[aria-pressed="true"]{background:#f6eef4}
   .tr-leg button:focus-visible{outline:2px solid #ed56c2}
@@ -6573,6 +6576,7 @@ $('nwVerhalen').onclick=()=>{ if($('vhKies').hidden) openVerhalen(); else sluitV
 $('nwTabel').onclick=()=>{ nwPaneel(null); zetWeergave(!dataView); $('nwTabel').setAttribute('aria-pressed', dataView); };
 
 $('presLogo').src=DATA.logo;
+new MutationObserver(()=>document.body.classList.toggle('presMaken', !$('presPaneel').hidden)).observe($('presPaneel'), {attributes:true, attributeFilter:['hidden']});
 /* ---------- Deelbare link: thema, lagen, achtergrond en uitsnede staan in het webadres (#...) ---------- */
 const LAAG_IDS = {overzicht:'lyrSnap', fill:'lyrFill', ahn:'lyrAhn', trein:'lyrRail', bus:'lyrOv', vz:'lyrVz', wegen:'lyrRoads', nnn:'lyrNnn', n2k:'lyrN2k', net:'lyrNet', erf:'lyrErf', bouwjaar:'lyrBag', loc:'lyrLoc', klimaat:'lyrKlim', ongevallen:'lyrOng', dijken:'lyrKer', bedrijven:'lyrBedr', energie:'lyrEn', bodem:'lyrBod', fundering:'lyrFund', leefomgeving:'lyrLeef', plannen:'lyrPlan', nieuwbouw:'lyrBouw', laadpalen:'lyrLaad', scholen:'lyrSchool', ovvertrek:'lyrOvV', warmte:'lyrWarmte', bodembeweging:'lyrBodBew', woningbouw:'lyrWonBouw', warmtenet:'lyrWarmNet', fiets:'lyrFiets', fietsdrukte:'lyrFietsDruk', toerisme:'lyrToer', bodemkwaliteit:'lyrBodKw', netuitbreiding:'lyrNetPlan', verkeersdrukte:'lyrVerkDruk', kwaliteitskaart:'lyrKwal', woonbeleid:'lyrWoonBel', knelpunten:'lyrMolo', winkels:'lyrWinkel'};
 for(const [k,id] of Object.entries(LAAG_IDS)) if(!$(id)) delete LAAG_IDS[k];
