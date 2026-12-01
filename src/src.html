@@ -531,6 +531,26 @@
   .gp-banen .w{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
   .gp-bbar{position:relative;height:12px;background:#f3edf1;border-radius:6px} .gp-bbar i{position:absolute;left:0;top:0;bottom:0;background:#bb55ae;border-radius:6px}
   .gp-bbar b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#1d1d1b}
+  .trendblok{margin:14px 0 6px;padding:12px 12px 10px;border:1px solid #eee3ec;border-radius:12px;background:#fff}
+  .trendblok h3{margin:0;font:700 12.5px "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .tr-kop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .tr-wissel{display:flex;border:1px solid #e3d6e0;border-radius:999px;overflow:hidden}
+  .tr-wissel button{all:unset;cursor:pointer;font:600 11.5px Barlow,sans-serif;padding:3px 9px;color:#6e6273}
+  .tr-wissel button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .tr-wissel button:focus-visible{outline:2px solid #ed56c2;outline-offset:-2px}
+  .tr-svg{width:100%;height:auto;display:block;touch-action:pan-y}
+  .tr-svg text{font:11px Barlow,sans-serif;fill:#6e6273}
+  .tr-leg{display:grid;grid-template-columns:1fr;gap:1px;margin-top:4px;font-size:12.5px}
+  .tr-leg button{all:unset;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:3px 4px;border-radius:6px}
+  .tr-leg button:hover,.tr-leg button[aria-pressed="true"]{background:#f6eef4}
+  .tr-leg button:focus-visible{outline:2px solid #ed56c2}
+  .tr-leg i{display:block;height:3px;border-radius:2px} .tr-leg i.str{background:repeating-linear-gradient(90deg,#9a8f9c 0 4px,transparent 4px 7px)!important}
+  .tr-leg b{font-variant-numeric:tabular-nums;font-weight:600} .tr-leg small{font-variant-numeric:tabular-nums;color:#6e6273;min-width:52px;text-align:right}
+  .tr-leg small.op{color:#2f7a52} .tr-leg small.neer{color:#b2302a}
+  .tr-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #e3d6e0;border-radius:8px;box-shadow:0 4px 14px rgba(40,0,50,.12);padding:6px 8px;font:12px Barlow,sans-serif;z-index:5;white-space:nowrap}
+  .tr-tip b{display:block;margin-bottom:2px;color:var(--accent)} .tr-tip div{display:flex;justify-content:space-between;gap:12px} .tr-tip span{display:flex;align-items:center;gap:5px} .tr-tip i{width:9px;height:3px;border-radius:2px;display:inline-block}
+  .tr-noot{margin:6px 0 0;font-size:12px;color:#6e6273}
+  .tr-legend-kaart{all:unset}
   .gp-blok.gp-vol{grid-column:1/-1}
   .gp-pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 26px;align-items:start}
   .gp-stapel{margin:0 0 12px} .gp-stapel>span{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:4px} .gp-stapel>span b{font-variant-numeric:tabular-nums}
@@ -896,6 +916,7 @@
       <div class="layer" id="locRow" hidden><input type="checkbox" id="lyrLoc"><label for="lyrLoc"><span class="t" id="locT"></span><span class="d" id="locD"></span></label></div>
       <div id="legend" class="legend"></div>
       <p id="themeNote" class="note"></p>
+      <div id="trendBlok" class="trendblok" hidden></div>
       <details id="tabelDet" hidden><summary>Alle buurten als tabel</summary><div id="buurtTabel" class="btab"></div></details>
     </section>
 
@@ -1606,11 +1627,57 @@ function drawGemeenten(){
   if(gmLayer) map.removeLayer(gmLayer);
   gmLayer = L.geoJSON(gemeenten,{pane:'borders', style:gmStyle()}).addTo(map);
 }
+/* ---------- Trend per thema (CBS Regionale kerncijfers, sinds 1995) ---------- */
+const TR_GM=['GM0513','GM0627','GM1892','GM1901','GM1931'];
+const TR_KLEUR={GM0513:'#5b0065',GM0627:'#f2893a',GM1892:'#2f8f83',GM1901:'#c99700',GM1931:'#3d6ec9',regio:'#24112a',nl:'#9a8f9c'};
+let trMode='groei', trUit=null;
+function renderTrend(){
+  const B=$('trendBlok'), T=DATA.trends&&hasTheme()&&live?DATA.trends.themas[currentTheme().key]:null;
+  if(!T){ B.hidden=true; B.innerHTML=''; return; }
+  const t=currentTheme(), som=T.soort==='som', idx=som&&trMode==='groei';
+  const jaren=[]; for(let j=T.van;j<=T.tot;j++) jaren.push(j);
+  const reeksen=[...TR_GM.map(g=>({k:g,n:GM[g],v:T.r[g]})), {k:'regio',n:'Regio',v:T.r.regio}, {k:'nl',n:'Nederland',v:T.r.nl}]
+    .filter(r=>r.v&&r.v.some(x=>x!=null)&&!(som&&!idx&&r.k==='nl'));   // aantallen: Nederland past niet op dezelfde schaal
+  const basis=r=>r.v.find(x=>x!=null);
+  const val=(r,i)=>{ const x=r.v[i]; if(x==null) return null; return idx? x/basis(r)*100 : x; };
+  const fmt=v=>idx? (v>=100?'+':'−')+nl1.format(Math.abs(v-100))+'%' : t.fmt(v);
+  const alle=reeksen.flatMap(r=>r.v.map((_,i)=>val(r,i))).filter(x=>x!=null);
+  let lo=Math.min(...alle), hi=Math.max(...alle); const pad=(hi-lo)*0.08||1; lo-=pad; hi+=pad; if(!idx && lo>0 && lo<(hi-lo)*0.35) lo=0;
+  const W=320, H=170, L=4, R=4, Tp=8, Bt=18, X=i=>L+i*((W-L-R)/Math.max(1,jaren.length-1)), Y=v=>Tp+(hi-v)/(hi-lo)*(H-Tp-Bt);
+  const pad2=r=>r.v.map((_,i)=>{ const v=val(r,i); return v==null?null:[X(i),Y(v)]; }).reduce((s,p,i,a)=>p?s+(i&&a[i-1]?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1):s,'');
+  const ticks=[]; for(let j=Math.ceil(T.van/5)*5;j<=T.tot;j+=5) ticks.push(j);
+  const lijnen=reeksen.map(r=>{ const dik=r.k==='regio'?3:r.k==='nl'?1.8:2, uit=trUit&&trUit!==r.k;
+    return `<path d="${pad2(r)}" fill="none" stroke="${TR_KLEUR[r.k]}" stroke-width="${dik}" ${r.k==='nl'?'stroke-dasharray="4 3"':''} stroke-linejoin="round" stroke-linecap="round" opacity="${uit?0.15:1}" data-k="${r.k}"/>`; }).join('');
+  const nul=idx?`<line x1="${L}" x2="${W-R}" y1="${Y(100)}" y2="${Y(100)}" stroke="#e3d6e0"/>`:'';
+  const laatst=r=>{ for(let i=r.v.length-1;i>=0;i--) if(r.v[i]!=null) return i; return -1; };
+  const eerst=r=>r.v.findIndex(x=>x!=null);
+  const leg=reeksen.map(r=>{ const li=laatst(r), fi=eerst(r), v=r.v[li], d=(r.v[li]/r.v[fi]-1)*100;
+    const dTxt=isFinite(d)?(t.fmt(0).includes('%')&&!som? (r.v[li]-r.v[fi]>=0?'+':'−')+nl1.format(Math.abs(r.v[li]-r.v[fi]))+' %-pt' : (d>=0?'+':'−')+nl1.format(Math.abs(d))+'%'):'';
+    return `<button type="button" data-k="${r.k}" aria-pressed="${trUit===r.k}"><i style="background:${TR_KLEUR[r.k]}" class="${r.k==='nl'?'str':''}"></i><span>${esc(r.n)}</span><b>${idx?fmt(val(r,li)):t.fmt(v)}</b><small class="${d>0.05?'op':d<-0.05?'neer':''}" title="verandering sinds ${jaren[fi]}">${idx?'':dTxt}</small></button>`; }).join('');
+  B.hidden=false;
+  B.innerHTML=`<div class="tr-kop"><h3>Ontwikkeling ${T.van}–${T.tot}</h3>${som?`<div class="tr-wissel" role="group" aria-label="Weergave"><button type="button" data-m="waarde" aria-pressed="${!idx}">Aantal</button><button type="button" data-m="groei" aria-pressed="${idx}">Groei %</button></div>`:''}</div>
+    <div style="position:relative"><svg class="tr-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.label)} per gemeente, ${T.van} tot ${T.tot}">
+      ${ticks.map(j=>`<line x1="${X(j-T.van)}" x2="${X(j-T.van)}" y1="${Tp}" y2="${H-Bt}" stroke="#f1eaf0"/><text x="${X(j-T.van)}" y="${H-4}" text-anchor="${j===T.van?'start':X(j-T.van)>W-14?'end':'middle'}">${j}</text>`).join('')}
+      ${nul}${lijnen}<line class="tr-loop" x1="0" x2="0" y1="${Tp}" y2="${H-Bt}" stroke="#24112a" stroke-width="1" opacity="0"/></svg><div class="tr-tip" hidden></div></div>
+    <div class="tr-leg">${leg}</div>
+    <p class="tr-noot">${idx?`Groei ten opzichte van ${T.van}. `:''}Bron: CBS, Regionale kerncijfers. Vóór de fusies van Zuidplas (2010), Bodegraven-Reeuwijk (2011) en Krimpenerwaard (2015) opgeteld uit de oude gemeenten.${T.soort==='mediaan'?' Een mediaan is niet op te tellen: daarom geen cijfer voor de regio en voor Krimpenerwaard pas vanaf 2015.':''}${T.uitleg?' '+esc(T.uitleg[0].toUpperCase()+T.uitleg.slice(1))+'.':''}</p>`;
+  B.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ trMode=b.dataset.m; renderTrend(); });
+  B.querySelectorAll('.tr-leg [data-k]').forEach(b=>b.onclick=()=>{ trUit=trUit===b.dataset.k?null:b.dataset.k; renderTrend(); });
+  const svg=B.querySelector('svg'), tip=B.querySelector('.tr-tip'), loop=B.querySelector('.tr-loop');
+  const toon=e=>{ const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*W, i=Math.max(0,Math.min(jaren.length-1,Math.round((x-L)/((W-L-R)/Math.max(1,jaren.length-1)))));
+    loop.setAttribute('x1',X(i)); loop.setAttribute('x2',X(i)); loop.setAttribute('opacity',.35);
+    const rij=reeksen.map(s=>({s,v:val(s,i)})).filter(o=>o.v!=null).sort((a,b)=>b.v-a.v);
+    tip.innerHTML=`<b>${jaren[i]}</b>`+rij.map(o=>`<div><span><i style="background:${TR_KLEUR[o.s.k]}"></i>${esc(o.s.n)}</span><span>${idx?fmt(o.v):t.fmt(o.v)}</span></div>`).join('');
+    tip.hidden=false; const px=X(i)/W*r.width; tip.style.top='4px'; tip.style.left=Math.max(0, Math.min(r.width-tip.offsetWidth, px>r.width/2? px-tip.offsetWidth-10 : px+10))+'px'; };
+  svg.addEventListener('pointermove', toon); svg.addEventListener('pointerdown', toon);
+  svg.addEventListener('pointerleave', ()=>{ tip.hidden=true; loop.setAttribute('opacity',0); });
+}
 function restyle(){
   if(live) maakKlassen(currentTheme()); else { breaks=[]; klassen=[]; }
   if(buurtLayer) buurtLayer.setStyle(styleBuurt);
   renderLegend();
   renderCmpChart();
+  renderTrend();
 }
 
 /* ---------- Vergelijkingstabel ---------- */
