@@ -70,7 +70,7 @@ with sync_playwright() as p:
     check('knop Nieuw in de balk', pg.locator('#nwRail [data-p=nieuw]').is_visible())
     pg.click('#nwRail [data-p=nieuw]'); pg.wait_for_timeout(300)
     k = pg.locator('#nwPanelen [data-p=nieuw] .nwn-kaart').count()
-    check('paneel Nieuw toont lagen, thema’s en banen', k == len(LAGEN) + len(THEMAS) + 3, k)
+    check('paneel Nieuw toont lagen, thema’s en gemeentepagina-blokken', k == len(LAGEN) + len(THEMAS) + 5, k)
     pg.click('#nwPanelen [data-p=nieuw] [data-id=lyrLaad]'); pg.wait_for_timeout(200)
     check('klik zet laag aan', pg.evaluate("$('lyrLaad').checked") and pg.locator('#nwPanelen [data-id=lyrLaad][aria-pressed=true]').count() == 1)
     pg.click('#nwPanelen [data-p=nieuw] [data-k=el_efg]'); pg.wait_for_timeout(300)
