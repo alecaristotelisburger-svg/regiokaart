@@ -1793,6 +1793,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   #wissel .nieuwknop:hover{background:linear-gradient(90deg,#fbeaf5,#fff4ea) padding-box,linear-gradient(90deg,var(--accent),var(--magenta),var(--orange)) border-box}
   body.nieuw #panel,body.nieuw #toggle{display:none}
   body.nieuw{--rail:88px}
+  body.nieuw #vgl,body.nieuw #bw,body.nieuw #d3{left:var(--rail)}   /* menubalk blijft zichtbaar, zodat de knop ook weer sluit */
   body.nieuw #map{margin-left:var(--rail)}
   body.nieuw #wissel{display:none}
   body.nieuw #wissel.tekenen{display:flex;left:104px !important;top:68px}
@@ -1868,7 +1869,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   body.nieuw .leaflet-top.leaflet-right{top:auto;bottom:22px;right:0}
   body.nieuw .leaflet-top.leaflet-right .leaflet-control{margin:0 12px 0 0}
   body.nieuw .leaflet-control-zoom,body.nieuw .overzichtknop{border:0 !important;border-radius:12px !important;box-shadow:0 2px 10px rgba(40,0,50,.16);overflow:hidden;background:#fff}
-  body.nieuw .leaflet-control-zoom a,body.nieuw .overzichtknop a{width:46px !important;height:46px !important;line-height:46px !important;font:400 25px/46px Barlow,sans-serif !important;color:var(--accent) !important;border:0 !important;border-radius:0 !important;background:#fff}
+  body.nieuw .leaflet-control-zoom a,body.nieuw .overzichtknop a{width:46px !important;height:46px !important;line-height:46px !important;font:600 32px/46px Barlow,sans-serif !important;color:var(--accent) !important;border:0 !important;border-radius:0 !important;background:#fff}
   body.nieuw .leaflet-control-zoom a + a{border-top:1px solid var(--line) !important}
   body.nieuw .leaflet-control-zoom a:hover,body.nieuw .overzichtknop a:hover{background:var(--accent-soft) !important}
   body.nieuw .leaflet-control-zoom a.leaflet-disabled{color:#cbbcc7 !important;background:#fff}
@@ -2004,7 +2005,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   .vh-leg{position:absolute;right:16px;bottom:22px;z-index:500;max-width:270px;padding:10px 14px;max-height:50vh;overflow:auto}
   .vh-leg[hidden]{display:none}
   /* ---------- nieuwe huisstijl: naam, tabel, gemeentepagina, kaartverhaal (29-11-2026) ---------- */
-  #nwRail .nw-naam{font:700 15px "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.04em;color:var(--accent);margin:-6px 0 10px;text-transform:uppercase}
+  #nwRail .nw-naam{font:700 13px "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.03em;color:var(--accent);margin:-6px 0 10px;text-transform:uppercase}
   body.nieuw #wissel.tekenen{right:76px !important}
   body.nieuw.dataview #map{left:var(--rail);margin-left:0}
   body.nieuw.dataview #sheet{left:var(--rail)}
@@ -5849,9 +5850,6 @@ for(const id of ['nwPaneel','nwZoek','nwRail']) document.body.prepend($(id));
 $('nwLogo').innerHTML = svgKaartje('regio', VGL_A);
 $('nwLogo').onclick=()=>regioInBeeld(true);
 document.querySelectorAll('#nwRail [data-p]').forEach(b=>b.onclick=()=>nwPaneel(b.dataset.p));
-$('nwVgl').onclick=()=>{ nwPaneel(null); openVgl(); };
-$('nwBw').onclick=()=>{ nwPaneel(null); openBw(); };
-$('nw3d').onclick=()=>{ nwPaneel(null); open3D(); };
 $('nwTeken').onclick=()=>{ nwPaneel(null); $('btnTekenen').click(); };
 $('nwPaneelX').onclick=()=>nwPaneel(null);
 $('nwThemaKnop').onclick=()=>nwPaneel('themas');
@@ -5996,7 +5994,19 @@ function renderGp(){
 function openGp(g){ if(g) gpGm=g; nwPaneel(null); $('gp').hidden=false; renderGp(); $('gpInhoud').scrollTop=0; schrijfHash(); }
 function sluitGp(){ $('gp').hidden=true; schrijfHash(); }
 $('gpSluit').onclick=sluitGp;
-$('nwGm').onclick=()=>openGp();
+// menuknoppen die een pagina openen werken als aan/uit-knop; er staat steeds één pagina open (1-12-2026)
+const NW_PAGINAS = {nwGm:['gp', ()=>openGp(), ()=>sluitGp()], nwVgl:['vgl', ()=>openVgl(), ()=>sluitVgl()], nwBw:['bw', ()=>openBw(), ()=>sluitBw()],
+  nw3d:['d3', ()=>open3D(), ()=>sluit3D()], nwVerhalen:['vhKies', ()=>openVerhalen(), ()=>sluitVerhalen()]};
+function nwPaginaKnop(knop){
+  const [id, open, dicht] = NW_PAGINAS[knop];
+  if(!$(id).hidden){ dicht(); return; }
+  for(const [k,[id2,,dicht2]] of Object.entries(NW_PAGINAS)) if(k!==knop && !$(id2).hidden) dicht2();
+  nwPaneel(null); open();
+}
+for(const k of Object.keys(NW_PAGINAS)) $(k).onclick=()=>nwPaginaKnop(k);
+const nwPaginaStand = () => { for(const [k,[id]] of Object.entries(NW_PAGINAS)) $(k).setAttribute('aria-pressed', !$(id).hidden); };
+new MutationObserver(nwPaginaStand).observe(document.body, {subtree:true, attributes:true, attributeFilter:['hidden']});
+nwPaginaStand();
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('gp').hidden && $('vgl').hidden && $('bw').hidden && !window.presActief) sluitGp(); });
 
 /* ---------- Mijn kaartlagen (stap 1, zonder server; 30-11-2026, nieuwe huisstijl) ----------
@@ -6577,7 +6587,6 @@ function sluitVerhalen(){ $('vhKies').hidden=true; schrijfHash(); }
 $('vhSluit').onclick=sluitVerhaal;
 document.addEventListener('keydown', e=>{ if(e.key!=='Escape') return; if(!$('verhaal').hidden){ e.stopImmediatePropagation(); sluitVerhaal(); } else if(!$('vhKies').hidden){ e.stopImmediatePropagation(); sluitVerhalen(); } }, true);
 $('vhKiesSluit').onclick=sluitVerhalen;
-$('nwVerhalen').onclick=()=>{ if($('vhKies').hidden) openVerhalen(); else sluitVerhalen(); };
 
 /* ---------- Tabel in de nieuwe huisstijl: de databalk van de dataweergave (zonder lagen te verhuizen) ---------- */
 $('nwTabel').onclick=()=>{ nwPaneel(null); zetWeergave(!dataView); $('nwTabel').setAttribute('aria-pressed', dataView); };
