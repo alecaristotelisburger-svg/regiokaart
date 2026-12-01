@@ -22,8 +22,8 @@
 <!--LEAFLET_JS-->
 <style>
   :root{
-    --ink:#24112a; --ink2:#55475a; --muted:#857a89; --line:#ece4ea; --bg:#ffffff; --soft:#faf6f4;
-    --accent:#5b0065; --accent-soft:#f6eaf5; --warn:#9a4a00; --magenta:#ed56c2; --orange:#fc7c00; --cream:#fbf2ee;
+    --ink:#24112a; --ink2:#55475a; --muted:#6e6273; --line:#ece4ea; --bg:#ffffff; --soft:#faf6f4;
+    --accent:#5b0065; --accent-soft:#f6eaf5; --warn:#9a4a00; --magenta:#ed56c2; --magenta-tekst:#a8236f; --orange-tekst:#a84f00; --orange:#fc7c00; --cream:#fbf2ee;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;font:14px/1.45 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft)}
@@ -34,7 +34,7 @@
   header .logo{display:block;width:100%;height:auto;aspect-ratio:1200/382}
   header .htxt{padding:14px 20px 0}
   h1,h2,.kicker,.seg button,.pop h3{font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif}
-  header .kicker{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta);font-weight:700}
+  header .kicker{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta-tekst);font-weight:700}
   header h1{font-size:19.6px;margin:2px 0 4px;line-height:1.15;font-weight:700;color:var(--accent)}
   header p{margin:0;color:var(--ink2);font-size:13px}
   section{padding:14px 20px;border-bottom:1px solid var(--line)}
@@ -68,6 +68,8 @@
   .leaflet-popup-content{margin:12px 14px;font:13px/1.4 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-width:230px}
   .pop h3{margin:0 0 2px;font-size:15px}
   .pop .sub{color:var(--muted);font-size:12px;margin-bottom:8px}
+  /* buurtnaam blijft bovenaan staan als de pop-up scrolt (hij scrolt naar het gekozen thema) */
+  .leaflet-popup-scrolled .popkop{position:sticky;top:0;z-index:1;background:#fff;padding-bottom:2px;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
   .pop table td{padding:3px 2px}
   .pop tr.hl td{font-weight:700;color:var(--accent)}
   .pop .tr{display:block;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -83,6 +85,8 @@
   .maplegend img{display:block;max-width:180px}
   .kaartlegenda{background:#fff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.2);font-size:11.5px;color:var(--ink2);max-width:230px;max-height:52vh;overflow:auto}
   .kaartlegenda button.kl-kop{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:7px 10px;font-weight:700;color:var(--accent);cursor:pointer;font-size:12px}
+  .kaartlegenda button.kl-kop:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+  .kaartlegenda .kl-naam{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:220px}
   .kaartlegenda .kl-in{padding:0 10px 8px}
   .kaartlegenda.dicht .kl-in{display:none}
   .kaartlegenda .kl-t{font-weight:600;color:var(--ink);margin:6px 0 2px}
@@ -128,11 +132,11 @@
   .cmpchart .cb span{display:block;height:100%;border-radius:0 4px 4px 0;background:#8a2486}
   .cmpchart .cv{text-align:right;font-variant-numeric:tabular-nums}
   .cmpchart .crow.ref .cl{font-weight:600;color:var(--ink)}
-  .cmpchart .crow.ref .cb span{background:#857a89}
+  .cmpchart .crow.ref .cb span{background:#6e6273}
   .cmpchart .crow.reg .cb span{background:#5b0065}
   .cmpchart .crow.reg .cl{font-weight:700;color:var(--accent)}
   .cmpchart .sep{border-top:1px dashed var(--line);margin:4px 0}
-  .pop .grp td{padding-top:8px;color:#857a89;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-bottom:none}
+  .pop .grp td{padding-top:8px;color:#6e6273;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-bottom:none}
   .dlst{color:var(--accent);font-weight:600;margin-top:6px}
   #toggle{display:none}
   :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -168,7 +172,7 @@
   /* ---------- Dataweergave (alleen computer): kaart over de hele breedte, databalk onderaan ---------- */
   #wissel{position:absolute;z-index:1200;top:10px;left:54px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.18);padding:4px}
   #wissel .merk{display:none;font:700 15px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);padding-left:8px;line-height:1.15}
-  #wissel .merk small{display:block;font:600 10.5px Barlow,sans-serif;color:var(--magenta);letter-spacing:.08em;text-transform:uppercase}
+  #wissel .merk small{display:block;font:600 10.5px Barlow,sans-serif;color:var(--magenta-tekst);letter-spacing:.08em;text-transform:uppercase}
   body.dataview #wissel{padding:6px 6px 6px 6px}
   body.dataview #wissel .merk{display:block}
   .seg2{display:flex;background:var(--accent-soft);border-radius:8px;padding:3px}
@@ -305,7 +309,7 @@
   #tour{position:fixed;right:20px;top:50%;transform:translateY(-50%);width:310px;z-index:1400;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(40,0,50,.22);border-left:5px solid var(--magenta);padding:16px 18px 14px;font-family:Barlow,system-ui,sans-serif;color:var(--ink);animation:tourIn .35s ease}
   #tour.weg{opacity:0;transform:translate(30px,-50%);transition:opacity .3s,transform .3s}
   @keyframes tourIn{from{opacity:0;transform:translate(30px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
-  #tour .tour-stap{font:600 11px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--magenta)}
+  #tour .tour-stap{font:600 11px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--magenta-tekst)}
   #tour h3{font:700 18px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin:4px 0 6px}
   #tour p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
   #tour .tour-x{all:unset;position:absolute;top:8px;right:10px;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:4px}
@@ -445,7 +449,7 @@
   body.nieuw #legend{display:none}
   .nw-zoekthema input{width:100%;box-sizing:border-box;font:14px Barlow,sans-serif;border:1.5px solid #e4d9e2;border-radius:10px;padding:9px 12px;margin:4px 0 6px}
   .nw-groep{font:600 11px Barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
-  .nw-groep span{color:#b9a9b5;margin-left:2px}
+  .nw-groep span{color:#6e6273;margin-left:2px}
   .nw-chips{display:flex;flex-wrap:wrap;gap:5px}
   .nw-chips button{all:unset;cursor:pointer;font:500 12.5px/1.25 Barlow,sans-serif;border:1px solid #e4d9e2;border-radius:14px;padding:4px 10px;color:var(--ink)}
   .nw-chips button:hover{border-color:var(--accent)}
@@ -502,7 +506,7 @@
   body.nieuw .kaartlegenda .kl-r i{width:22px;height:13px;border-radius:4px;border:0;box-shadow:inset 0 0 0 1px rgba(40,0,50,.07)}
   body.nieuw .kaartlegenda .kl-n{font-size:11px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line);max-width:none}
   /* ---------- nieuw (29-11-2026): blok Nieuw, labels, paneel Nieuw, banen ---------- */
-  .nieuw-tag{display:inline-block;margin-left:6px;font:700 9.5px/1.5 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--magenta);border-radius:8px;padding:0 6px;vertical-align:1px}
+  .nieuw-tag{display:inline-block;margin-left:6px;font:700 9.5px/1.5 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--magenta-tekst);border-radius:8px;padding:0 6px;vertical-align:1px}
   .nieuw-blok{border:1.5px solid #f3c6e6;background:#fdf4fa;border-radius:12px;padding:8px 10px 4px;margin:6px 0 12px}
   .nieuw-blok{padding:0;margin:6px 0 12px} .nieuw-blok.open{padding-bottom:4px}
   .nieuw-kop{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:2px;width:100%;padding:8px 10px;font:600 12.5px Barlow,sans-serif;color:var(--accent);border-radius:11px}
@@ -520,7 +524,7 @@
   .nwn-kaart:hover{border-color:var(--accent)} .nwn-kaart:focus-visible{outline:2px solid var(--magenta)}
   .nwn-kaart[aria-pressed="true"]{background:var(--accent-soft);border-left-color:var(--accent)}
   .nwn-t{font:600 13.5px/1.25 Barlow,sans-serif;color:var(--accent)} .nwn-d{grid-column:1;font-size:12px;color:var(--ink2)} .nwn-b{grid-column:1;font-size:11px;color:var(--muted)}
-  .nwn-s{grid-column:2;grid-row:1/span 3;align-self:center;font:600 11.5px Barlow,sans-serif;color:var(--magenta);white-space:nowrap}
+  .nwn-s{grid-column:2;grid-row:1/span 3;align-self:center;font:600 11.5px Barlow,sans-serif;color:var(--magenta-tekst);white-space:nowrap}
   .nwn-kaart[aria-pressed="true"] .nwn-s{color:var(--accent)}
   .np-ster span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
   .fk-knoop{background:#fff;border:2px solid #2e7d4f;border-radius:50%;font:700 9.5px/16px Barlow,sans-serif;color:#2e7d4f;text-align:center}
@@ -614,10 +618,10 @@
   .vk-kaart{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:230px;padding:22px 22px 18px;background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(40,0,50,.08);border-top:7px solid var(--vk);transition:transform .15s,box-shadow .15s}
   .vk-kaart:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(40,0,50,.14)} .vk-kaart:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
   .vk-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;color:#fff;background:var(--vk);margin-bottom:6px}
-  .vk-kicker{font:600 11px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vk)}
+  .vk-kicker{font:600 11px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vk);color:color-mix(in srgb,var(--vk) 55%,#1d0a20)}
   .vk-titel{font:700 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
   .vk-kort{font-size:14px;line-height:1.45;color:var(--ink2);flex:1}
-  .vk-lees{font:600 13px Barlow,sans-serif;color:var(--vk)}
+  .vk-lees{font:600 13px Barlow,sans-serif;color:var(--vk);color:color-mix(in srgb,var(--vk) 55%,#1d0a20)}
   @media (max-width:1100px){ .vk-raster{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (prefers-reduced-motion: reduce){ .vk-kaart{transition:none} .vk-kaart:hover{transform:none} }
   #verhaal .vh-demo{color:var(--vh-kleur,var(--magenta));background:color-mix(in srgb,var(--vh-kleur,#ed56c2) 12%,#fff)}
@@ -681,10 +685,10 @@
   .vh-grid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr)}
   #vhTekst{overflow:auto;border-right:1px solid var(--line);scroll-behavior:smooth}
   .vh-intro{padding:36px 34px 20px} .vh-intro h2{font:700 34px/1.08 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin:8px 0 10px;text-wrap:balance} .vh-intro p{color:var(--ink2);font-size:15px;line-height:1.55}
-  .vh-demo{display:inline-block;font:600 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta);background:#fbe7f5;border-radius:10px;padding:2px 9px}
+  .vh-demo{display:inline-block;font:600 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta-tekst);background:#fbe7f5;border-radius:10px;padding:2px 9px}
   .vh-hfst{padding:30px 34px 170px;border-top:1px solid var(--line);opacity:.4;transition:opacity .3s}
   .vh-hfst.actief{opacity:1}
-  .vh-nr{font:600 11.5px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta)}
+  .vh-nr{font:600 11.5px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta-tekst)}
   .vh-hfst h3{font:700 27px/1.12 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin:6px 0 8px;text-wrap:balance}
   .vh-groot{font:700 38px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:#8a2486;margin:6px 0 10px} .vh-hfst p{font-size:15.5px;line-height:1.6;margin:0}
   .vh-slot{padding:30px 34px 60px;border-top:1px solid var(--line)}
@@ -710,7 +714,7 @@
   #bwInhoud{flex:1;overflow:auto;padding:18px 22px 40px}
   #bwInhoud>*{max-width:1180px;margin-left:auto;margin-right:auto}
   .bw-kop{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:center;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(40,0,50,.08);border-top:6px solid var(--accent);padding:18px 24px;margin-bottom:16px}
-  .bw-kicker{margin:0 0 4px;font:600 11.5px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta)}
+  .bw-kicker{margin:0 0 4px;font:600 11.5px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta-tekst)}
   .bw-kop h3{margin:0 0 8px;font:700 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
   .bw-kop-tekst p{margin:0 0 8px;font-size:14px;line-height:1.55;max-width:760px}
   .bw-kop-noot{color:var(--muted);font-size:12.5px !important}
@@ -826,10 +830,10 @@
   .vg-kaartje{width:96px;height:96px;flex:none}
   .vg-kop{min-height:96px}
   .vg-soort{font:600 11px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-  .vg-kies{font:700 18px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--k);border:1.5px solid #e4d9e2;border-radius:8px;padding:6px 10px;width:100%;max-width:330px;background:#fff}
+  .vg-kies{font:700 18px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--kt);border:1.5px solid #e4d9e2;border-radius:8px;padding:6px 10px;width:100%;max-width:330px;background:#fff}
   .vg-tegels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
   .vg-tegels div{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:11.5px;color:var(--muted);line-height:1.25}
-  .vg-tegels b{display:block;font:700 17px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--k)}
+  .vg-tegels b{display:block;font:700 17px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--kt)}
   .vg-wissel{all:unset;cursor:pointer;align-self:center;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(40,0,50,.15);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--accent)}
   .vg-wissel:hover{background:var(--accent);color:#fff}
   .vg-grafieken{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:1180px;margin:16px auto 0}
@@ -854,7 +858,7 @@
   .vg-tabel th{position:sticky;top:-18px;background:#fff;z-index:1;text-align:right;padding:9px 12px;border-bottom:2px solid var(--line);font:700 13px "Barlow Semi Condensed",Barlow,sans-serif}
   .vg-tabel td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
   .vg-tabel .vg-l{text-align:left;white-space:normal}
-  .vg-tabel .vg-a{color:#5b0065;font-weight:600}.vg-tabel .vg-b{color:#b05a00;font-weight:600}
+  .vg-tabel .vg-a{color:#5b0065;font-weight:600}.vg-tabel .vg-b{color:#a84f00;font-weight:600}
   .vg-tabel .vg-v{color:var(--ink2);width:110px}
   .vg-tabel .vg-balken{width:28%}
   .vg-balken div{height:7px;margin:2px 0;background:#f6f1f5;border-radius:3px;overflow:hidden}
@@ -1422,11 +1426,42 @@ const $ = id => document.getElementById(id);
 function setStatus(msg, warn){ const s=$('status'); s.textContent=msg; s.className='status'+(warn?' warn':''); }
 
 /* ---------- Kaart ---------- */
-const MOBIEL = window.innerWidth<=760;
+// telefoon of computer: één keer bij het laden gekozen. Een venster dat bij het laden nog geen breedte heeft (verborgen
+// tabblad, ingeklapt zijpaneel) telt als computer; wisselt het venster later van soort, dan laadt de pagina opnieuw (zie onder).
+const MOBIEL = window.innerWidth>0 && window.innerWidth<=760;
 // telefoon: regio zo groot mogelijk, boven het dichtgeklapte menu; computer: zoals voorheen
 const map = L.map('map',{zoomControl:true, attributionControl:true, preferCanvas:true, zoomSnap:0.25, zoomDelta:0.5, wheelPxPerZoomLevel:120});
-if(MOBIEL) map.fitBounds(L.geoJSON(DATA.gemeenten).getBounds(), {paddingTopLeft:[6,56], paddingBottomRight:[6,80]});
-else map.fitBounds([[51.88,4.52],[52.13,4.90]]);
+// Heeft de kaart bij het laden nog geen echte grootte (venster verborgen of 0 px hoog), dan geeft fitBounds een ongeldige
+// uitsnede (NaN) en loopt de achtergrondkaart vast. Dan eerst een vaste uitsnede, en de echte zodra de kaart zichtbaar wordt.
+// Pop-ups: nooit hoger dan de kaart (scrollen binnenin) en bij het verschuiven vrij van de knoppenbalk bovenaan en de legenda.
+const POP_BOVEN = MOBIEL ? 124 : 70, POP_ONDER = MOBIEL ? 72 : 24;   // telefoon: onder de zoomknoppen; computer: onder de knoppenbalk
+L.Popup.mergeOptions({autoPanPaddingTopLeft:L.point(16, POP_BOVEN), autoPanPaddingBottomRight:L.point(16, POP_ONDER)});
+{ const orig=L.Popup.prototype._updateLayout;
+  L.Popup.prototype._updateLayout=function(){
+    if(this._map){ const ruimte=this._map.getSize().y-POP_BOVEN-POP_ONDER-30;
+      if(this._maxHoogte===undefined) this._maxHoogte=this.options.maxHeight||null;
+      this.options.maxHeight=Math.max(150, Math.min(this._maxHoogte||Infinity, ruimte)); if(!isFinite(this.options.maxHeight)) this.options.maxHeight=null; }
+    orig.call(this); }; }
+const kaartMaatOk = () => { const s=map.getSize(); return s.x>40 && s.y>40; };
+function startUitsnede(){
+  if(MOBIEL) map.fitBounds(L.geoJSON(DATA.gemeenten).getBounds(), {paddingTopLeft:[6,56], paddingBottomRight:[6,80]});
+  else map.fitBounds([[51.88,4.52],[52.13,4.90]]);
+}
+let wachtOpMaat = !kaartMaatOk(), uitsnedeUitLink = false;
+const naMaat = [];   // wat moet wachten tot de kaart een grootte heeft (de achtergrondkaart)
+if(wachtOpMaat) map.setView([52.0, 4.71], 11); else startUitsnede();
+if(window.ResizeObserver) new ResizeObserver(()=>{
+  if(!kaartMaatOk()) return;
+  map.invalidateSize({pan:false});
+  if(wachtOpMaat){ wachtOpMaat=false; if(!uitsnedeUitLink) startUitsnede(); naMaat.splice(0).forEach(f=>f()); }
+}).observe(document.getElementById('map'));
+// venster wisselt van telefoon naar computer (of andersom): opnieuw laden met dezelfde kaart in de link
+let soortTimer=null;
+window.addEventListener('resize', ()=>{ clearTimeout(soortTimer); soortTimer=setTimeout(()=>{
+  const w=window.innerWidth; if(!w || (w<=760)===MOBIEL || document.body.classList.contains('presenteren')) return;
+  try{ history.replaceState(null,'',stateHash()); }catch(e){}
+  location.reload();
+}, 600); });
 // knop onder + en −: de hele regio precies in beeld, met een kleine rand (ook de beste uitsnede voor PDF en PNG)
 const REGIO_GRENS = L.geoJSON(DATA.gemeenten).getBounds();
 let overzichtStand = null;
@@ -1478,6 +1513,7 @@ let regioBg = null, regioBgLaadt = null, regioTegelOk = false;
 const achtergrondOk = () => basemap==='kaart' ? (regioTegelOk || tileOk>0) : tileOk>0;
 // 'Kaart' = de eigen kaartstijl; lukt die niet (geen WebGL), dan de grijze BRT-tegels
 function kaartAan(){
+  if(wachtOpMaat){ if(!naMaat.includes(kaartAan)) naMaat.push(kaartAan); return; }
   regioBgMaak().then(l=>{ if(basemap==='kaart' && !map.hasLayer(l)){ map.removeLayer(brt); l.addTo(map); } })
     .catch(()=>{ if(basemap==='kaart' && !map.hasLayer(brt)) brt.addTo(map).bringToBack(); });
 }
@@ -1604,7 +1640,7 @@ function popupHtml(f){
   }
   const inw = clean(p.aantal_inwoners);
   const klein = live && inw!==null && inw<100 ? `<div class="popklein">Kleine buurt (${nl0.format(inw)} inwoners): percentages en gemiddelden zijn hier onzeker. Het CBS rondt aantallen af op vijftallen; één huishouden of één verzorgingshuis maakt al veel verschil.</div>` : '';
-  return `<div class="pop"><h3>${nameOf(f)}</h3><div class="sub">${gmOf(f)}${p.wijknaam?' · wijk '+p.wijknaam:''}</div>${klein}<table>${rows}</table></div>`;
+  return `<div class="pop"><div class="popkop"><h3>${nameOf(f)}</h3><div class="sub">${gmOf(f)}${p.wijknaam?' · wijk '+p.wijknaam:''}</div></div>${klein}<table>${rows}</table></div>`;
 }
 
 function drawBuurten(){
@@ -1780,7 +1816,7 @@ function busPopup(latlng, onlyIfHits){
     if(near) hits.push(p); });
   if(onlyIfHits && !hits.length) return false;
   hits.sort((a,b)=>a.ref.length-b.ref.length || a.ref.localeCompare(b.ref));
-  L.popup({maxWidth:340}).setLatLng(latlng).setContent(`<div class="pop"><h3>${hits.length} ${hits.length===1?'buslijn':'buslijnen'} hier</h3><table>${hits.map(p=>`<tr><td><b>Lijn ${p.ref}</b> ${p.route}<br><span style="color:#857a89;font-size:11.5px">${p.op.replace(';',' / ')}${p.brand?' · '+p.brand:''}${p.spits?' · spits '+p.spits:''}${p.dal?', dal '+p.dal:''} · stopt in ${p.gms}</span></td></tr>`).join('')}</table></div>`).openOn(map);
+  L.popup({maxWidth:340}).setLatLng(latlng).setContent(`<div class="pop"><h3>${hits.length} ${hits.length===1?'buslijn':'buslijnen'} hier</h3><table>${hits.map(p=>`<tr><td><b>Lijn ${p.ref}</b> ${p.route}<br><span style="color:#6e6273;font-size:11.5px">${p.op.replace(';',' / ')}${p.brand?' · '+p.brand:''}${p.spits?' · spits '+p.spits:''}${p.dal?', dal '+p.dal:''} · stopt in ${p.gms}</span></td></tr>`).join('')}</table></div>`).openOn(map);
   return true;
 }
 const busStops = L.geoJSON(DATA.busstops, {pane:'ov', pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:3.5,color:BUS_RAND,weight:1.5,fillColor:BUS,fillOpacity:1}),
@@ -1828,8 +1864,10 @@ for(const f of DATA.voorz.features){
   vzGroups[p.c].addLayer(m);
 }
 // buurtvenster: scroll naar de regel van het gekozen thema (de lijst is lang)
-map.on('popupopen', e=>{ const c=e.popup.getElement().querySelector('.leaflet-popup-content'), h=c && c.querySelector('tr.hl');
-  if(h && hasTheme()) c.scrollTop += h.getBoundingClientRect().top - c.getBoundingClientRect().top - c.clientHeight/2 + h.offsetHeight/2; });
+map.on('popupopen', ()=>{ if(MOBIEL && !legendaDicht){ legendaDicht=true; updateMapLegend(); } });   // telefoon: pop-up niet onder de legenda
+map.on('popupopen', e=>{ const c=e.popup.getElement().querySelector('.leaflet-popup-content'), h=c && c.querySelector('tr.hl'), kop=c && c.querySelector('.popkop');
+  const k = kop ? kop.offsetHeight : 0;
+  if(h && hasTheme()) c.scrollTop += h.getBoundingClientRect().top - c.getBoundingClientRect().top - k - (c.clientHeight-k)/2 + h.offsetHeight/2; });
 
 // Locaties bij de afstandsthema's: "Toon ziekenhuizen op de kaart" enz. Data: scripts/locaties.py (OSM, regio + 5 km).
 const LOCS = {
@@ -2430,7 +2468,7 @@ $('lyrBag').addEventListener('change', e=>{
 const kaartLegenda = L.control({position:'topright'});
 kaartLegenda.onAdd = ()=>{ const d=L.DomUtil.create('div','kaartlegenda'); d.id='kaartLegenda'; L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d; };
 kaartLegenda.addTo(map);
-let legendaDicht = false;
+let legendaDicht = MOBIEL;   // op de telefoon ingeklapt: anders bedekt hij een derde van de kaart
 function updateMapLegend(){
   const d=$('kaartLegenda'); let h='';
   if(themed() && klassen.length){ const t=currentTheme();
@@ -2457,7 +2495,8 @@ function updateMapLegend(){
   if($('lyrLoc').checked && currentLoc()) h+=`<div class="kl-r" style="margin-top:6px"><i style="background:${LOC_GEEL};border:2px solid ${LOC_C};border-radius:50%;width:10px"></i>${currentLoc().mv}</div>`;
   if(typeof nieuwTel==='function' && $('nieuwAantal')) nieuwTel();
   d.style.display = h ? '' : 'none'; d.classList.toggle('dicht', legendaDicht);
-  d.innerHTML = h ? `<button class="kl-kop" aria-expanded="${!legendaDicht}">Legenda <span aria-hidden="true">${legendaDicht?'▸':'▾'}</span></button><div class="kl-in">${h}</div>` : '';
+  const kopTekst = legendaDicht && themed() && klassen.length ? `<span class="kl-naam">Legenda · ${currentTheme().label}</span>` : 'Legenda';
+  d.innerHTML = h ? `<button class="kl-kop" aria-expanded="${!legendaDicht}">${kopTekst} <span aria-hidden="true">${legendaDicht?'▸':'▾'}</span></button><div class="kl-in">${h}</div>` : '';
   const k=d.querySelector('.kl-kop'); if(k) k.onclick=()=>{ legendaDicht=!legendaDicht; updateMapLegend(); };
 }
 ['theme','lyrSnap','lyrFill','lyrNet','lyrBag','lyrErf','lyrLoc','lyrNnn','lyrN2k','lyrAhn','lyrKlim','lyrOng','lyrRoads','lyrOv','lyrKer','lyrBedr','lyrEn','lyrBod'].forEach(id=>$(id).addEventListener('change', updateMapLegend));
@@ -2559,7 +2598,7 @@ const today = () => new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'
 const stamp = () => new Date().toISOString().slice(0,10);
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
 const hex = h => [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-const PURPLE='#5b0065', INK='#24112a', MUTED='#857a89';
+const PURPLE='#5b0065', INK='#24112a', MUTED='#6e6273';
 function pdfText(s){ return String(s).replace(/[–—−]/g,'-').replace(/±/g,'+/-').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/·/g,'·').replace(/≥/g,'>=').replace(/³/g,'3').replace(/²/g,'2'); }
 
 /* ---------- Kaart naar canvas ---------- */
@@ -3854,7 +3893,7 @@ if(MOBIEL) $('btnPresenteren').hidden=true;
 /* ---------- Vergelijken: twee gebieden naast elkaar (gemeenten, regio, Zuid-Holland, Nederland), met grafieken ---------- */
 const VGL_GEBIEDEN = [...Object.entries(GM).map(([c,n])=>({k:c, naam:n, soort:'Gemeente'})),
   {k:'regio', naam:'Regio Midden-Holland', soort:'Regio (vijf gemeenten)'}, {k:'zh', naam:'Zuid-Holland', soort:'Provincie'}, {k:'nl', naam:'Nederland', soort:'Land'}];
-const VGL_A='#5b0065', VGL_B='#fc7c00';
+const VGL_A='#5b0065', VGL_B='#fc7c00', VGL_B_TEKST='#a84f00';   // fel oranje voor vlakken, donkerder voor tekst (contrast 4,5:1)
 let vglL='regio', vglR='nl', vglAlleenVerschil=false;
 // thema's in de vergelijking: null = alle; anders een Set met sleutels (bewaard in deze browser)
 const VGL_OPSLAG='regiokaart-vergelijk-themas-v1';
@@ -3974,7 +4013,7 @@ function svgKaartje(g, kleur){
 }
 function vglKaart(g, kleur, kant){
   const i=vglInfo(g), kern=[['aantal_inwoners','Inwoners'],['bevolkingsdichtheid_inwoners_per_km2','Inwoners per km²'],['gemiddelde_woningwaarde','Gem. WOZ-waarde'],['percentage_personen_65_jaar_en_ouder','65-plussers']];
-  return `<div class="vg-gebied" style="--k:${kleur}">
+  return `<div class="vg-gebied" style="--k:${kleur};--kt:${kleur===VGL_B?VGL_B_TEKST:kleur}">
     <div class="vg-kop">${svgKaartje(g,kleur)}<div><div class="vg-soort">${i.soort}${g==='zh'?' · 50 gemeenten':g==='nl'?' · 342 gemeenten':''}</div>
       <select class="vg-kies" data-kant="${kant}" aria-label="Gebied ${kant==='L'?'links':'rechts'}">${VGL_GEBIEDEN.map(x=>`<option value="${x.k}" ${x.k===g?'selected':''}>${x.naam}</option>`).join('')}</select></div></div>
     <div class="vg-tegels">${kern.map(([k,l])=>{ const t=THEMES.find(x=>x.key===k), v=vglRuw(g,k); return `<div><b>${v==null?'–':t.fmt(v)}</b>${l}</div>`; }).join('')}</div></div>`;
@@ -4015,7 +4054,7 @@ function renderVgl(){
       <label class="vg-filter"><input type="checkbox" id="vgFilter" ${vglAlleenVerschil?'checked':''}> Alleen grote verschillen (≥ 15% of ≥ 3 procentpunt)</label>
       <button type="button" class="btn licht" id="vgCsv">Tabel als CSV</button><button type="button" class="btn licht" id="vgPrint">Afdrukken of PDF</button></div>
     <div class="vg-nav">${tab.groepen.map((g,i)=>`<a href="#vg-g-${i+1}" data-i="${i+1}">${esc(g)}</a>`).join('')}</div>
-    <table class="vg-tabel"><thead><tr><th class="vg-l">Kerncijfer</th><th class="vg-a" style="color:${VGL_A}">${esc(A.naam)}</th><th></th><th class="vg-b" style="color:${VGL_B}">${esc(B.naam)}</th><th class="vg-v">Verschil</th></tr></thead><tbody>${tab.html}</tbody></table>
+    <table class="vg-tabel"><thead><tr><th class="vg-l">Kerncijfer</th><th class="vg-a" style="color:${VGL_A}">${esc(A.naam)}</th><th></th><th class="vg-b" style="color:${VGL_B_TEKST}">${esc(B.naam)}</th><th class="vg-v">Verschil</th></tr></thead><tbody>${tab.html}</tbody></table>
     <p class="vg-noot">Gemeenten: de officiële gemeentecijfers van de bron (CBS ${KWB_JAREN}, GGD, politie); regio, Zuid-Holland en Nederland op dezelfde manier uit de gemeentecijfers. Alleen reistijd, Leefbaarometer en ongevallen zijn opgeteld uit de buurten. Verschil = ${esc(A.naam)} ten opzichte van ${esc(B.naam)}: bij percentages in procentpunten, anders in procenten. Bij absolute aantallen geen verschil (gebieden zijn verschillend groot).</p>`;
   const I=$('vglInhoud');
   I.querySelectorAll('.vg-kies').forEach(s=>s.onchange=()=>{ if(s.dataset.kant==='L') vglL=s.value; else vglR=s.value; renderVgl(); schrijfHash(); });
@@ -5179,7 +5218,7 @@ function leesHash(h=location.hash, volledig=false){
   fire('lyrFill', lagen.includes('fill'));
   if($('lyrSnap').checked && !q.get('achtergrond')) setBasemap('geen');   // overzichtskaart altijd zonder achtergrond
   if(lagen.includes('net')) netLayer.setStyle(netStyle);
-  const v=(q.get('kaart')||'').split('/').map(Number); if(v.length===3 && v.every(isFinite)) map.setView([v[1],v[2]], v[0]);
+  const v=(q.get('kaart')||'').split('/').map(Number); if(v.length===3 && v.every(isFinite)){ map.setView([v[1],v[2]], v[0]); uitsnedeUitLink=true; }
   updateMapLegend();
 }
 try{ leesHash(); }catch(e){ console.warn('Link kon niet worden gelezen', e); }
