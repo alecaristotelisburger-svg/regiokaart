@@ -11,7 +11,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True); ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1');localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")
     pg = ctx.new_page(); fout = []; pg.on('pageerror', lambda e: fout.append(str(e)))
-    pg.goto(U); pg.wait_for_timeout(1500)
+    pg.goto(U + '#achtergrond=kaart'); pg.wait_for_timeout(1500)   # zonder link opent de kaart met 'Regio in één oogopslag' zonder achtergrond (review 8)
     pg.wait_for_timeout(6000)
     check('Kaart = eigen stijl, tegels geladen', pg.evaluate("basemap==='kaart' && !!regioBg && map.hasLayer(regioBg) && regioTegelOk && !map.hasLayer(brt)"))
     check('drie knoppen', pg.evaluate("[...document.querySelectorAll('#secAchtergrond .seg button')].map(b=>b.dataset.bm).join()") == 'kaart,sat,geen')
