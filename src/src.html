@@ -3700,6 +3700,7 @@ function tkZetTool(t){
   tkHandvatten(); tkSyncBalk();
 }
 document.querySelectorAll('#tekenBalk [data-tool]').forEach(b=>b.addEventListener('click', ()=>tkZetTool(b.dataset.tool)));
+$('tekenBalk').inert=true;   // dicht = niet met Tab bereikbaar
 document.querySelectorAll('#tekenBalk .tk-dikte').forEach(b=>b.addEventListener('click', ()=>{ const w=+b.dataset.w;
   if(tkTool==='selecteer' && tkItems[tkSel]){ tkSnap(); tkItems[tkSel].w=w; tkTeken(); tkBewaar(); } else tkDikte=w; tkSyncBalk(); }));
 document.querySelectorAll('#tekenBalk .tk-kleur').forEach(b=>b.addEventListener('click', ()=>{ const c=b.dataset.c;
@@ -3708,7 +3709,7 @@ $('tkOngedaan').addEventListener('click', ()=>{ tkOngedaan(); tkSyncBalk(); });
 $('tkWis').addEventListener('click', ()=>{ if(tkItems.length && confirm('Alle tekeningen van de kaart wissen?')){ tkSnap(); tkItems=[]; tkSel=-1; tkTeken(); tkBewaar(); tkSyncBalk(); } });
 $('btnTekenen').addEventListener('click', ()=>{
   const open=!$('wissel').classList.contains('tekenen');
-  $('wissel').classList.toggle('tekenen', open); $('btnTekenen').setAttribute('aria-pressed', open); $('tekenBalk').setAttribute('aria-hidden', !open);
+  $('wissel').classList.toggle('tekenen', open); $('btnTekenen').setAttribute('aria-pressed', open); $('tekenBalk').setAttribute('aria-hidden', !open); $('tekenBalk').inert=!open;
   tkZetTool('hand');   // na openen eerst niets tekenen: kies zelf een gereedschap
 });
 document.addEventListener('keydown', e=>{
@@ -4472,6 +4473,8 @@ function zetStijl(aan, stil){
   if(!stil) schrijfHash();
 }
 // de balk links met het regiokaartje als logo
+// toetsenbord: menu, zoekveld en paneel staan vóór de kaart in de Tab-volgorde (ze staan vast op het scherm, de plek in de pagina maakt voor het beeld niet uit)
+for(const id of ['nwPaneel','nwZoek','nwRail']) document.body.prepend($(id));
 $('nwLogo').innerHTML = svgKaartje('regio', VGL_A);
 $('nwLogo').onclick=()=>regioInBeeld(true);
 document.querySelectorAll('#nwRail [data-p]').forEach(b=>b.onclick=()=>nwPaneel(b.dataset.p));
