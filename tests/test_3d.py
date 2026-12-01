@@ -8,7 +8,7 @@ def check(n, c, i=''):
     (ok if c else mis).append(n); print(('  ok   ' if c else '  FOUT ') + n, '' if c else i)
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-    ctx = b.new_context(viewport={'width': 1440, 'height': 900}); ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1')}catch(e){}")
+    ctx = b.new_context(viewport={'width': 1440, 'height': 900}); ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1');localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")
     pg = ctx.new_page(); fout = []; pg.on('pageerror', lambda e: fout.append(str(e)))
     pg.goto(U); pg.wait_for_timeout(1500)
     check('MapLibre geladen (voor de achtergrondkaart)', pg.evaluate('typeof maplibregl') == 'object')

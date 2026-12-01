@@ -4477,6 +4477,16 @@ function nwBuurt(f){
   $('nwVglGm').onclick=()=>{ vglL=g; vglR='regio'; openVgl(); };
   $('nwGmPag').onclick=()=>openGp(g);
 }
+// Standaard op de computer: de nieuwe huisstijl (sinds de review van 1-12-2026). Wie 'Oude weergave' kiest, houdt die in
+// deze browser (localStorage). Een link met stijl=oud of stijl=nieuw gaat altijd voor. Telefoon: altijd de oude vorm.
+const STIJL_KEY='regiokaart-stijl-v1';
+function startInNieuw(uitLink){
+  if(MOBIEL) return false;
+  if(uitLink==='nieuw') return true; if(uitLink==='oud') return false;
+  let voorkeur=null; try{ voorkeur=localStorage.getItem(STIJL_KEY); }catch(e){}
+  return voorkeur!=='oud';
+}
+function stijlOnthouden(v){ try{ localStorage.setItem(STIJL_KEY, v); }catch(e){} }
 function zetStijl(aan, stil){
   if(MOBIEL) aan=false;
   if(aan===nwAan) return; nwAan=aan;
@@ -4496,10 +4506,10 @@ $('nwVgl').onclick=()=>{ nwPaneel(null); openVgl(); };
 $('nwBw').onclick=()=>{ nwPaneel(null); openBw(); };
 $('nw3d').onclick=()=>{ nwPaneel(null); open3D(); };
 $('nwTeken').onclick=()=>{ nwPaneel(null); $('btnTekenen').click(); };
-$('nwOud').onclick=()=>zetStijl(false);
+$('nwOud').onclick=()=>{ stijlOnthouden('oud'); zetStijl(false); };
 $('nwPaneelX').onclick=()=>nwPaneel(null);
 $('nwThemaKnop').onclick=()=>nwPaneel('themas');
-$('btnNieuw').onclick=()=>zetStijl(true);
+$('btnNieuw').onclick=()=>{ stijlOnthouden('nieuw'); zetStijl(true); };
 $('theme').addEventListener('change', ()=>{ if(nwAan) nwChip(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && nwAan && nwOpen && !window.presActief && $('vgl').hidden && $('bw').hidden && $('d3').hidden) nwPaneel(null); });
 if(MOBIEL) $('btnNieuw').hidden=true;
@@ -5243,7 +5253,7 @@ function stateHash(){
   if(basemap!=='kaart') q.set('achtergrond', basemap);
   if(dataView) q.set('weergave','data');
   if(progKeuze) q.set('programma', progKeuze);
-  if(nwAan) q.set('stijl','nieuw');
+  if(nwAan) q.set('stijl','nieuw'); else if(!MOBIEL) q.set('stijl','oud');
   if(nwAan && !$('gp').hidden) q.set('gemeente', gpGm);
   if(!$('vgl').hidden) q.set('vergelijk', vglL+'~'+vglR);
   if(nwAan && !$('verhaal').hidden && vhId!=='demo') q.set('verhaal', vhId); else if(nwAan && !$('vhKies').hidden) q.set('verhaal', 'alle');
@@ -5256,7 +5266,7 @@ function leesHash(h=location.hash, volledig=false){
   if(volledig){ if(!q.get('thema') && hasTheme()){ $('theme').value=''; $('theme').dispatchEvent(new Event('change')); }
     if(!q.get('achtergrond') && basemap!=='kaart') setBasemap('kaart'); }
   const fire=(id,v)=>{ if($(id).checked!==v){ $(id).checked=v; $(id).dispatchEvent(new Event('change')); } };
-  if(q.get('stijl')==='nieuw' && !volledig) zetStijl(true, true);
+  if(!volledig && startInNieuw(q.get('stijl'))) zetStijl(true, true);
   if(q.get('weergave')==='data' && !volledig) zetWeergave(true, true);
   if(q.get('gemeente') && GM[q.get('gemeente')] && !volledig && nwAan) setTimeout(()=>openGp(q.get('gemeente')),0);
   if(q.get('verhaal') && !volledig && nwAan){ const v=q.get('verhaal'); setTimeout(()=>{ openVerhalen(); if(v!=='alle') openVerhaal(v); },0); }
@@ -5277,7 +5287,7 @@ function leesHash(h=location.hash, volledig=false){
   const v=(q.get('kaart')||'').split('/').map(Number); if(v.length===3 && v.every(isFinite)){ map.setView([v[1],v[2]], v[0]); uitsnedeUitLink=true; }
   updateMapLegend();
 }
-try{ leesHash(); }catch(e){ console.warn('Link kon niet worden gelezen', e); }
+try{ leesHash(); if(!location.hash.slice(1) && startInNieuw(null)) zetStijl(true, true); }catch(e){ console.warn('Link kon niet worden gelezen', e); }
 // Zonder link: openen met 'Regio in één oogopslag' (namen, water, wegen) in plaats van een lege kaart. Kiest iemand een
 // thema, dan gaat die overzichtslaag weer uit en komt de gewone achtergrondkaart terug.
 let startOverzicht=false;

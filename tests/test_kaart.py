@@ -14,6 +14,7 @@ async def main():
     async with async_playwright() as p:
         br = await p.chromium.launch()
         ctx = await br.new_context(viewport={'width': 1400, 'height': 900}, accept_downloads=True)
+        await ctx.add_init_script("try{localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")   # deze test gaat over de oude weergave
         pg = await ctx.new_page()
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))

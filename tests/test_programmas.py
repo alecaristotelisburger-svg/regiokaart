@@ -6,7 +6,7 @@ ok=[];mis=[]
 def check(n,c,i=''):
     (ok if c else mis).append(n); print(('  ok   ' if c else '  FOUT ')+n, '' if c else i)
 with sync_playwright() as p:
-    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1440,'height':900}); ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1')}catch(e){}"); pg=ctx.new_page()
+    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1440,'height':900}); ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1');localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}"); pg=ctx.new_page()
     fout=[]; pg.on('pageerror', lambda e: fout.append(str(e)))
     pg.goto(U); pg.wait_for_timeout(1500)
     print('  ontbrekende thema-sleutels:', pg.evaluate("PROGRAMMAS.flatMap(p=>p.themas.filter(k=>!THEMES.some(t=>t.key===k)))"), '| lagen:', pg.evaluate("PROGRAMMAS.flatMap(p=>p.lagen.map(l=>l[0]).filter(id=>!document.getElementById(id)))"))
