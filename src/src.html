@@ -4034,14 +4034,16 @@ function svgTrend(){
   const I=[['Inwoners','aantal_inwoners'],['Huishoudens','aantal_huishoudens'],['Woningen','woningvoorraad'],['WOZ-waarde','gemiddelde_woningwaarde']];
   const rij=I.map(([l,k])=>[l, vglTrend(vglL,k), vglTrend(vglR,k)]);
   if(rij.every(r=>r[1]==null && r[2]==null)) return '<p class="note">De verandering over vijf jaar is alleen beschikbaar voor de gemeenten en de regio.</p>';
+  // één kant zonder cijfers (Zuid-Holland, Nederland): geen lege balken met 'n.v.t.', maar alleen de andere kant en één zin
+  const leegL=rij.every(r=>r[1]==null), leegR=rij.every(r=>r[2]==null);
   const max=Math.max(1,...rij.flatMap(r=>[Math.abs(r[1]||0),Math.abs(r[2]||0)])), W=460, lab=86, bw=W-lab-56, h=18, gap=10; let y=4, out='';
   for(const [l,a,b] of rij){
     out+=`<text x="${lab-8}" y="${y+h}" class="vg-as" text-anchor="end">${l}</text>`;
-    [[a,VGL_A,0],[b,VGL_B,h/2+1]].forEach(([v,c,dy])=>{ const w=v==null?0:Math.abs(v)/max*bw;
+    [[a,VGL_A,0],[b,VGL_B,h/2+1]].filter(([v],i)=>!(i===0?leegL:leegR)).forEach(([v,c,dy])=>{ const w=v==null?0:Math.abs(v)/max*bw;
       out+=`<rect x="${lab}" y="${y+dy+2}" width="${w.toFixed(1)}" height="${h/2-1}" rx="2" fill="${v!=null&&v<0?'#b2302a':c}"/><text x="${lab+w+5}" y="${y+dy+h/2}" class="vg-w">${v==null?'n.v.t.':teken(v,nl1v)+'%'}</text>`; });
     y+=h+gap;
   }
-  return `<svg viewBox="0 0 ${W} ${y}" class="vg-svg" role="img" aria-label="Verandering in vijf jaar">${out}</svg><p class="vg-noot">Verandering ${TJ}–${KJ} (CBS, 1 januari). Voor Zuid-Holland en Nederland niet beschikbaar.</p>`;
+  return `<svg viewBox="0 0 ${W} ${y}" class="vg-svg" role="img" aria-label="Verandering in vijf jaar">${out}</svg><p class="vg-noot">Verandering ${TJ}–${KJ} (CBS, 1 januari).${leegL||leegR?` Voor ${esc(vglInfo(leegL?vglL:vglR).naam)} is deze verandering niet beschikbaar (alleen voor de gemeenten en de regio).`:''}</p>`;
 }
 // kaartje: welk gebied is gekozen (gemeente/regio: de vijf gemeenten; Zuid-Holland: de provincie; Nederland: alle provincies)
 const vglRingen = f => (f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).map(p=>p[0]);
