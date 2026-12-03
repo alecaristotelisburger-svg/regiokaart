@@ -41,7 +41,7 @@ with sync_playwright() as p:
     z0=pg.evaluate("document.querySelector('.leaflet-control-zoom').getBoundingClientRect().top"); pg.click('#nwTeken'); pg.wait_for_timeout(500)
     check('tekenbalk rechtsboven, zoomknoppen verspringen niet', pg.evaluate("document.querySelector('.leaflet-control-zoom').getBoundingClientRect().top")==z0 and pg.evaluate("document.getElementById('wissel').getBoundingClientRect().right")>1200)
     pg.click('#nwTeken'); pg.wait_for_timeout(300)
-    pg.click('#nwGm'); pg.wait_for_timeout(500); check('gemeentepagina', pg.is_visible('#gp') and 'Gouda' in pg.inner_text('.gp-kop h2'))
+    pg.click('#nwGm'); pg.wait_for_timeout(500); check('gemeentepagina', pg.is_visible('#gp') and 'Regio Midden-Holland' in pg.inner_text('.gp-kop h2'))
     pg.click('#gpKeuze [data-g=GM1931]'); pg.wait_for_timeout(300); check('andere gemeente kiezen', 'Krimpenerwaard' in pg.inner_text('.gp-kop h2') and len(pg.query_selector_all('.gp-bw > div'))==11)
     pg.wait_for_timeout(400); check('gemeentepagina in de link', 'gemeente=GM1931' in pg.evaluate('location.hash'))
     pg.click('#gpSluit'); pg.wait_for_timeout(300)
