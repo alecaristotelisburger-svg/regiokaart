@@ -24,6 +24,29 @@ herr_zonder = [t for t in zonder if I[t['key']]['herrekend']]
 bereik_fout = {k: r['bereik'] for k, r in I.items() if not r['bereik_ok']}
 n_uitschieter = sum(1 for r in I.values() if r['uitschieters'])
 
+# ---------- hoe precies is 'gelijk'? ----------
+def stap(x):   # zelfde regel als in valideer.py: hoe nauwkeurig is het officiële cijfer gepubliceerd?
+    if x is None: return 0
+    if abs(x - round(x)) < 1e-9: return 1 if abs(x) < 1000 else 10 if abs(x - round(x, -1)) < 1e-9 else 1
+    if abs(x * 10 - round(x * 10)) < 1e-6: return 0.1
+    return 0
+cellen = [(r, c, g) for r in G for c, g in list(r['gemeenten'].items()) + ([('NL', r['nl'])] if r['nl'] else []) if g and g['oordeel']]
+exact = [x for x in cellen if abs(x[2]['kaart'] - x[2]['officieel']) <= stap(x[2]['officieel']) / 2 + 1e-9]
+marge = [x for x in cellen if x not in exact]
+def verschil_tekst(x):
+    r, c, g = x; d = abs(g['kaart'] - g['officieel'])
+    eenheid = ' procentpunt' if r['procent'] else ''
+    return f"{nl(d, 2 if d < 1 else 1)}{eenheid} ({e(r['label'].lower())}, {GMS.get(c, 'Nederland')}: {nl(g['kaart'], 2)} tegen {nl(g['officieel'], 2)})"
+grootste = max(marge, key=lambda x: abs(x[2]['kaart'] - x[2]['officieel']) / abs(x[2]['officieel'] or 1)) if marge else None
+afgeleid_n = sum(1 for r in G if r['bron'].startswith('berekend') or 'berekend' in r['bron'])
+oud_rel = sorted(((abs(g['buurtsom'] - g['officieel']) / abs(g['officieel']) * 100, r, c, g) for r in G for c, g in r['gemeenten'].items()
+                  if g['buurtsom'] is not None and g['officieel']), key=lambda x: -x[0])
+oud_max = oud_rel[0] if oud_rel else None
+oud_top = []
+for x in oud_rel:
+    if x[1]['label'].lower() not in oud_top: oud_top.append(x[1]['label'].lower())
+    if len(oud_top) == 3: break
+
 # ---------- voorbeelden oud/nieuw ----------
 vb = sorted(oud_afw, key=lambda x: -abs(x[2]['buurtsom'] - x[2]['officieel']) / abs(x[2]['officieel']))
 gezien, voorbeelden = set(), []
@@ -75,7 +98,7 @@ per_bron = {}
 for t in zonder: per_bron.setdefault(bron_van(t['key'])['id'], []).append(t)
 WAAROM = {'pzh': 'Alleen per buurt gepubliceerd (modelschattingen en analyses van onderzoeksbureaus).',
           'lbm': 'Alleen per buurt; de kaart weegt per gemeente naar inwoners.',
-          'osrm': 'Zelf berekend: routes over OpenStreetMap vanaf het middelpunt van de buurt. Er bestaat geen officieel cijfer.',
+          'osrm': 'Zelf berekend: routes over OpenStreetMap vanaf een vast punt binnen elke buurt. Er bestaat geen officieel cijfer.',
           'ov': 'Zelf berekend uit de dienstregeling. Er bestaat geen officieel cijfer.',
           'pbl': 'Rekenmodel van het PBL per buurt; geen gemeentecijfer in dezelfde vorm.',
           'ongevallen': 'Zelf geteld uit de ongevallenregistratie (BRON).',
@@ -97,12 +120,15 @@ for b in BRONNEN:
     dd = datetime.date.fromisoformat(d).strftime('%-d-%-m-%Y') if d else '–'
     act += f"<tr><td><b>{e(b['naam'])}</b><br><span class='fijn' style='white-space:normal'>{e(b['lev'])}</span></td><td>{e(b['jaar'])}</td><td class='num'>{dd}</td><td class='bron'>{e(b['ververs'])}</td></tr>"
 
-bereik_txt = ('Alle thema’s binnen het mogelijke bereik.' if not bereik_fout else
+bereik_txt = ('Alle thema’s vallen binnen het mogelijke bereik.' if not bereik_fout else
               'Buiten het verwachte bereik: ' + ', '.join(next(t['label'] for t in KAART if t['key'] == k) + f' ({w})' for k, w in bereik_fout.items()) + '.')
 vandaag = datetime.date.today().strftime('%-d-%-m-%Y')
 VUL = {'N': n, 'GELIJK': n_gelijk, 'ALLE': n_alle, 'OUD_GELIJK': oud_gelijk, 'OUD_THEMAS': oud_themas, 'VOORBEELDEN': rij_vb, 'TABEL': tabel, 'NIET': niet_html,
        'NIET_N': len(zonder), 'HERR_N': len(herr), 'HERR_OK': herr_ok, 'HERR_ZONDER': len(herr_zonder), 'BEREIK': e(bereik_txt), 'UITSCHIETERS': n_uitschieter,
-       'ACTUEEL': act, 'BUURTEN': v['buurten'], 'DATUM': vandaag}
+       'ACTUEEL': act, 'BUURTEN': v['buurten'], 'DATUM': vandaag,
+       'VERGELIJKINGEN': len(cellen), 'EXACT': len(exact), 'MARGE_N': len(marge), 'MARGE_MAX': verschil_tekst(grootste) if grootste else '–', 'AFGELEID_N': afgeleid_n,
+       'OUD_MAX': (f"{nl(oud_max[0], 0)}% ({e(oud_max[1]['label'].lower())} in {GMS[oud_max[2]]}: {nl(oud_max[3]['buurtsom'], 1)} tegen {nl(oud_max[3]['officieel'], 1)})" if oud_max else '–'),
+       'OUD_MAX_PCT': (f"{nl(oud_max[0], 0)}%" if oud_max else '–'), 'OUD_TOP': e(', '.join(oud_top))}
 uit = open(os.path.join(ROOT, 'rapporten', 'datakwaliteit.sjabloon.html')).read()
 for k, w in VUL.items(): uit = uit.replace('{{' + k + '}}', str(w))
 assert '{{' not in uit, uit[uit.index('{{'):uit.index('{{') + 30]

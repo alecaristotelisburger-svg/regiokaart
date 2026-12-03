@@ -30,6 +30,7 @@ with sync_playwright() as p:
         regio: t.trend ? trendWaarde(null, t.key.slice(3)) : gebiedWaarde('regio', t, false),
         nl: DATA.ref && DATA.ref.nl ? (DATA.ref.nl[t.key] ?? null) : null, zh: DATA.ref && DATA.ref.zh ? (DATA.ref.zh[t.key] ?? null) : null,
         nb: buurten.features.filter(f=>{ const v=f.properties[t.key]; return v!=null && v>-99990; }).length,
+        negok: isTr(t.key), negweg: buurten.features.filter(f=>{ const v=f.properties[t.key]; return typeof v==='number' && v<0 && v>-99990 && cleanK(f.properties,t.key)===null; }).length,
         pct: (()=>{ try{ return /%/.test(t.fmt(50)); }catch(e){ return false; } })(), eenheid: (()=>{ try{ return t.fmt(1234.5); }catch(e){ return ''; } })(),
         officieel: Object.fromEntries(Object.keys(GM).map(c=>[c, !!(GEBIED[c] && !t.trend && (t.key in GEBIED[c]))])),
         buurt: t.trend ? null : buurten.features.map(f=>{ const p=f.properties, a=t.agg||{}; return {c:p.buurtcode, n:p.buurtnaam, g:p.gemeentecode, inw:clean(p.aantal_inwoners),
@@ -220,9 +221,10 @@ for t in kaart:
             if h is not None or kw is not None: verschil.append(h is not None and kw is not None and abs(h - kw) <= max(1e-6, 1e-6 * abs(kw)))
         if verschil: r['herrekend'] = len(verschil); r['herrekend_ok'] = all(verschil)
         vals = [x['v'] for x in rows if x['v'] is not None]
-        neg_ok = k.startswith(('tr_', 'lbm_', 'bereik_ov_tr')) or k == 'pbl_meerkost'
+        neg_ok = t['negok']   # thema's die negatief mogen zijn (isTr in de pagina)
         if k == 'bereik_ov_tr': t['pct'] = False   # verandering in procenten: mag negatief en boven 100
-        if t['pct'] and any(v < -1e-9 or v > 100 + 1e-9 for v in vals): r['bereik_ok'] = False; r['bereik'] = 'percentage buiten 0–100'
+        if t.get('negweg'): r['bereik_ok'] = False; r['bereik'] = f"{t['negweg']} negatieve bronwaarden vallen weg"
+        elif t['pct'] and any(v < -1e-9 or v > 100 + 1e-9 for v in vals): r['bereik_ok'] = False; r['bereik'] = 'percentage buiten 0–100'
         elif not neg_ok and any(v < -1e-9 for v in vals): r['bereik_ok'] = False; r['bereik'] = 'negatieve waarde'
         groot = [x for x in rows if (x['inw'] or 0) >= 50]
         r['dekking'] = [sum(1 for x in groot if x['v'] is not None), len(groot)]

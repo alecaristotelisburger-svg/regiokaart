@@ -1291,7 +1291,10 @@ for(const i of TREND.ind){
     note:(i.key==='gemiddelde_woningwaarde' ? 'Procentuele verandering van de gemiddelde WOZ-waarde' : wat)+` tussen ${TJ} en ${KJ} (CBS, peildatum 1 januari). Alleen buurten waarvan de grens niet veranderde (${N_VERGELIJKBAAR} van de ${NB}); buurten met weinig inwoners of woningen vallen af. Grijs: geen vergelijking mogelijk.${i.soort==='pp'?' Het CBS rondt de aandelen per buurt af op hele procenten, dus een verschil van 1 procentpunt telt als vrijwel gelijk.':''}`});
 }
 for(const f of DATA.buurten.features){ const tr=TREND.buurt[f.properties.buurtcode]; if(!tr) continue; f.properties.tr_ok=true; for(const k in tr) f.properties['tr_'+k]=tr[k]; }
-const isTr = k => k.startsWith('tr_') || k.startsWith('eigen_') || k.startsWith('lbm_');  // waarden mogen negatief zijn
+// thema's waarvan de waarde negatief mag zijn (anders maakt clean() er 'geen waarde' van): veranderingen, eigen data,
+// Leefbaarometer (afwijking van NL), SES-score (0 = gemiddelde) en de verandering van het aantal banen per OV
+const NEG_OK = new Set(['ses_totaal','bereik_ov_tr']);
+const isTr = k => k.startsWith('tr_') || k.startsWith('eigen_') || k.startsWith('lbm_') || NEG_OK.has(k);
 // zoals clean(), maar veranderingen mogen negatief zijn
 const cleanK = (p,k) => isTr(k) ? (typeof p[k]==='number' ? p[k] : null) : clean(p[k]);
 const baseSpec = k => ({key:k, ...((DATA.spec[k]&&DATA.spec[k].agg)||{type:'sum'})});
@@ -1434,6 +1437,10 @@ if(DATA.prov && DATA.prov.buurt){ for(const f of DATA.buurten.features){ const x
   for(const [na, items] of Object.entries(EXTRA5)){ const i=THEMES.findIndex(t=>t.key===na); THEMES.splice(i<0?THEMES.length:i+1, 0, ...items); }
 }
 if(DATA.ref) for(const d of [DATA.gezondheid, DATA.politie, DATA.statline, DATA.bwextra]){ Object.assign(DATA.ref.zh, d.ref.zh); Object.assign(DATA.ref.nl, d.ref.nl); }
+// jaar van de cijfers voor thema's die het niet zelf meekrijgen (staat in Vergelijken, de grafiek en de downloads)
+{ const J = k => /^soc_(wmo|jeugdzorg|armoede)/.test(k) ? 2024 : /^soc_(laag_inkomen|inkomen)/.test(k) ? 2023 : k.startsWith('ggd_') ? 2024
+    : k.startsWith('pol_') ? 2025 : k.startsWith('sl_') ? 2024 : k.startsWith('lbm_') ? LBM_J : k==='ong_aantal' ? '2022–2024' : null;
+  for(const t of THEMES) if(!t.jaar && !t.trend){ const j=J(t.key); if(j) t.jaar=j; } }
 
 // verandering voor een gemeente (code 'GM0513') of de hele regio (null): huidig jaar uit de buurten, basisjaar uit trend.json
 function trendWaarde(code, k){
@@ -3802,7 +3809,7 @@ function breekTekst(c, txt, max){ const out=[]; let r=''; for(const w of txt.spl
 async function maakNotaKaart(){
   const F=NK_FORMATEN[$('nkFormaat').value], s=2, t=currentTheme();
   const titel = $('nkTitel').value.trim() || (themed() ? t.label+' per buurt' : 'Regio Midden-Holland');
-  const sub = [themed() ? (t.trend ? `Verandering ${TJ}–${KJ}` : (t.jaar ? 'CBS '+t.jaar : '')) : '', 'Regio Midden-Holland', today()].filter(Boolean).join(' · ');
+  const sub = [themed() ? (t.trend ? `Verandering ${TJ}–${KJ}` : (t.jaar ? 'cijfers '+t.jaar : '')) : '', 'Regio Midden-Holland', today()].filter(Boolean).join(' · ');
   let tilesNote='';
   const kaart = await kaartOpFormaat(F.w, F.h, $('nkRegio').checked, ()=>{
     let k=mapToCanvas(s,true); try{ k.toDataURL('image/png').length; }catch(e){ k=mapToCanvas(s,false); tilesNote=' De achtergrondkaart kon niet worden meegenomen.'; }

@@ -40,7 +40,7 @@
   </div>
 
   <div class="antwoorden">
-    <div class="antwoord"><p class="v">Thema’s</p><p class="a">{{N_THEMA}}</p><p>Per buurt, gemeente, regio, Zuid-Holland en Nederland, op dezelfde manier berekend.</p></div>
+    <div class="antwoord"><p class="v">Thema’s</p><p class="a">{{N_THEMA}}</p><p>Per buurt, gemeente en regio; waar de bron het toelaat ook voor Zuid-Holland en Nederland, op dezelfde manier berekend.</p></div>
     <div class="antwoord"><p class="v">Buurten</p><p class="a">{{N_BUURT}}</p><p>CBS-buurtindeling {{KJ}} in vijf gemeenten: Bodegraven-Reeuwijk, Gouda, Krimpenerwaard, Waddinxveen en Zuidplas.</p></div>
     <div class="antwoord"><p class="v">Bronnen</p><p class="a">{{N_BRON}} groepen</p><p>Vooral CBS, RIVM/GGD, politie, PBL en de provincie. Alles open data.</p></div>
   </div>
@@ -66,7 +66,7 @@
     <p>Data komt op twee manieren in de kaart:</p>
     <ul>
       <li><b>Vooraf verwerkt</b> (alle thema’s per buurt en de meeste kaartlagen): Python-scripts halen de bron op, bewaren het ruwe antwoord in <code>bron-downloads/</code>, rekenen en schrijven <code>data/*.json</code>. <code>scripts/bouw_kaart.py</code> zet die bestanden in de pagina. Wat je op de kaart ziet, is dus een vaste momentopname.</li>
-      <li><b>Live</b> (alleen beeld, geen cijfers): achtergrondkaart en luchtfoto (PDOK), hoogte (AHN), klimaat (Klimaateffectatlas), leefomgeving (RIVM), bestemmingsplannen, bodemkaarten en bouwjaar van panden (BAG). Die worden als WMS- of WFS-tegels opgevraagd op het moment dat je ze aanzet.</li>
+      <li><b>Live</b> (alleen beeld, geen cijfers): achtergrondkaart en luchtfoto (PDOK), hoogte (AHN), klimaat (Klimaateffectatlas), leefomgeving (RIVM), bestemmingsplannen, bodemkaarten en bouwjaar van panden (BAG). Die worden opgevraagd op het moment dat je ze aanzet: als kaartbeeld (WMS of vectortegels) of, bij de BAG, als objecten (WFS).</li>
     </ul>
   </div>
   <div class="stroom" aria-label="Van bron naar kaart">
@@ -81,12 +81,12 @@
 
     <h2 id="gebieden">2. Gebieden en sleutels</h2>
     <div class="kaartjes">
-      <div class="kaartje"><h3>Buurt</h3><p>Sleutel <code>buurtcode</code> (CBS, bijv. <code>BU05130101</code>). Buurtindeling {{KJ}}: {{N_BUURT}} buurten. Nieuw in {{KJ}}: {{NIEUWE_BUURTEN}}. Grenzen vereenvoudigd (ca. 4 m) voor de bestandsgrootte.</p></div>
+      <div class="kaartje"><h3>Buurt</h3><p>Sleutel <code>buurtcode</code> (CBS, bijv. <code>BU05130101</code>). Buurtindeling {{KJ}}: {{N_BUURT}} buurten. Nieuw in {{KJ}}: {{NIEUWE_BUURTEN}}. Grenzen vereenvoudigd (enkele meters) voor de bestandsgrootte; gebruik ze niet voor oppervlakteberekeningen.</p></div>
       <div class="kaartje"><h3>Gemeente</h3><p><code>gemeentecode</code>: GM0513 Gouda, GM0627 Waddinxveen, GM1892 Zuidplas, GM1901 Bodegraven-Reeuwijk, GM1931 Krimpenerwaard.</p></div>
       <div class="kaartje"><h3>Regio</h3><p>De vijf gemeenten samen. Geen officiële CBS-indeling: de kaart rekent de regio uit de vijf gemeentecijfers, met dezelfde regel als Zuid-Holland en Nederland.</p></div>
-      <div class="kaartje"><h3>Zuid-Holland en Nederland</h3><p>Uit de cijfers van alle gemeenten. Zuid-Holland = de gemeenten waarvan het middelpunt in de provinciegrens ligt (CBS-grens 2024). Nederland is uit alle gemeenten berekend en gecontroleerd tegen het officiële landcijfer; alleen voor adressendichtheid, die niet optelbaar is, staat het officiële CBS-cijfer.</p></div>
+      <div class="kaartje"><h3>Zuid-Holland en Nederland</h3><p>Uit de cijfers van alle gemeenten. Zuid-Holland = de gemeenten waarvan een punt binnen de gemeente in de provinciegrens van 2024 ligt. Nederland is uit alle gemeenten berekend en, waar het CBS een landcijfer publiceert, daartegen gecontroleerd. Alleen voor de omgevingsadressendichtheid, die niet optelbaar is, staat het officiële CBS-cijfer zelf.</p></div>
     </div>
-    <p>Het <b>jaar verschilt per thema</b>. Het CBS vult de Kerncijfers Wijken en Buurten per jaargang in stappen: eerst bevolking en wonen, later inkomen, zorg en afstanden. De kaart neemt per kenmerk het nieuwste jaar dat gevuld is ({{KJ}}, anders het jaar ervoor). Het jaar per thema staat in het woordenboek en in <code>data/kwb_jaar.json</code>.</p>
+    <p>Het <b>jaar verschilt per thema</b>. Het CBS vult de Kerncijfers Wijken en Buurten per jaargang in stappen: eerst bevolking en wonen, later inkomen, zorg en afstanden. De kaart neemt per kenmerk het nieuwste jaar dat voor de buurten in de regio gevuld is ({{KJ}}, anders het jaar ervoor). Het jaar per thema staat in het woordenboek en in <code>data/kwb_jaar.json</code>.</p>
 
     <h2 id="bronnen">3. Bronnen</h2>
     <p>Per bron: wie levert het, welke tabel of welk adres, welk jaar, welk script het ophaalt en verwerkt, en hoe vaak er nieuwe cijfers komen. CBS-tabelcodes zijn op te zoeken in <a href="https://opendata.cbs.nl/statline/" rel="noopener">StatLine</a> (<code>https://opendata.cbs.nl/ODataApi/odata/&lt;code&gt;</code>). Tabellen van RIVM/GGD en politie staan op <code>dataderden.cbs.nl</code>.</p>
@@ -101,13 +101,13 @@
     <h3>Buurtcijfers (<code>scripts/kwb_jaar.py</code>)</h3>
     <ol class="stappen">
       <li>Ophalen: buurtgrenzen en -kenmerken van PDOK (<code>wijken-en-buurten-{{KJ}}</code>) en de CBS-tabellen voor het nieuwe en het vorige jaar, voor de buurten van de regio en alle gemeenten van Nederland.</li>
-      <li>Koppelen: de kaart gebruikt de PDOK-veldnamen (bijv. <code>percentage_koopwoningen</code>). De bijbehorende kolom in de CBS-tabel wordt automatisch gevonden door de waarden van alle gemeenten in beide bronnen te vergelijken (WOZ: ≥ 80% gelijk, de rest ≥ 90%).</li>
+      <li>Koppelen: de kaart gebruikt de PDOK-veldnamen (bijv. <code>percentage_koopwoningen</code>). De bijbehorende kolom in de CBS-tabel wordt automatisch gevonden door de waarden van 2024 per buurt in beide bronnen te vergelijken: de kolom waarbij minstens 80% van de buurten (op de afronding na) gelijk is. Niet 100%, omdat het CBS bijvoorbeeld WOZ-waarden achteraf herziet.</li>
       <li>Per kenmerk het nieuwste gevulde jaar kiezen; het gekozen jaar per kenmerk gaat naar <code>kwb_jaar.json</code>.</li>
-      <li>Percentages naar leeftijd, herkomst en huishoudens per gemeente opnieuw uitrekenen uit de CBS-aantallen, omdat PDOK die per gemeente afrondt op vijftallen.</li>
+      <li>Percentages naar leeftijd, herkomst en huishoudens per gemeente opnieuw uitrekenen uit de CBS-aantallen, omdat PDOK die per gemeente afrondt.</li>
       <li>Afgeleide kenmerken maken (zie <a href="#afgeleid">6</a>) en <code>scripts/ref.py</code> draaien voor gemeente, regio, Zuid-Holland en Nederland.</li>
     </ol>
     <h3>Ontbrekend en geheim</h3>
-    <p>Het CBS geeft <code>-99997</code> (geheim, te weinig waarnemingen) of <code>-99995</code> (onbekend). In de kaart wordt elke negatieve waarde <code>null</code> (functie <code>clean()</code>), behalve bij thema’s die negatief mogen zijn (veranderingen en Leefbaarometer). Een buurt zonder waarde is grijs en telt bij het optellen niet mee, ook niet in het gewicht.</p>
+    <p>Het CBS geeft <code>-99997</code> (geheim, te weinig waarnemingen) of <code>-99995</code> (onbekend). In de kaart wordt elke negatieve waarde <code>null</code> (functie <code>clean()</code>), behalve bij thema’s die negatief mogen zijn: veranderingen, Leefbaarometer, de SES-score en de verandering van banen per OV (<code>isTr</code> en <code>NEG_OK</code>). Een buurt zonder waarde is grijs en telt bij het optellen niet mee, ook niet in het gewicht.</p>
     <h3>Overige thema’s</h3>
     <p>Sociaal domein, gezondheid, politie, StatLine, Leefbaarometer, reistijden en de provinciale thema’s worden per buurt op <code>buurtcode</code> aan de buurten gehangen. Waar de bron een andere code gebruikt, wordt die omgezet (bijv. TNO-energiearmoede: <code>BC…</code> → <code>BU…</code>). Bronnen met de buurtindeling 2024 hebben voor de drie nieuwe buurten van {{KJ}} geen waarde.</p>
     <h3>Opnieuw draaien</h3>
@@ -125,31 +125,31 @@ python3 scripts/rapport_expert.py         # deze pagina en de downloads</code></
     <div class="formule">G = Σ<sub>b</sub> x<sub>b</sub></div>
     <h3>Gewogen gemiddelde ({{N_W}} thema’s): percentages en gemiddelden</h3>
     <div class="formule">G = Σ<sub>b</sub> x<sub>b</sub> · w<sub>b</sub>  /  Σ<sub>b</sub> w<sub>b</sub></div>
-    <p>Het gewicht <var>w</var> is de groep waarop het percentage betrekking heeft: inwoners (leeftijd, herkomst, gezondheid), huishoudens (eenpersoonshuishoudens, inkomen), woningen (WOZ, koop/huur, energie). Waar de juiste groep niet per buurt bestaat, is een benadering gebruikt, bijvoorbeeld kinderen tot 15 jaar voor jeugdzorg (jongeren tot 18). Per gemeente maakt dat niet uit (daar staat het officiële cijfer), alleen voor de regio, Zuid-Holland en Nederland.</p>
+    <p>Het gewicht <var>w</var> is de groep waarop het percentage of gemiddelde betrekking heeft: inwoners (leeftijd, herkomst, inkomen per inwoner), huishoudens (eenpersoonshuishoudens, laag inkomen), woningen (WOZ, koop/huur, energie). Waar de juiste groep niet per buurt bestaat, is een benadering gebruikt: inwoners van 0–14 jaar voor jeugdzorg (jongeren tot 18), inwoners van 15 jaar en ouder voor de GGD-cijfers (18+), alle inwoners voor arbeidsparticipatie en zelfstandigen (15–75 jaar). Per gemeente maakt dat niet uit, want daar staat het officiële cijfer; alleen voor de regio, Zuid-Holland en Nederland.</p>
     <h3>Teller / noemer ({{N_R}} thema’s): ‘per 1.000’ en verhoudingen</h3>
     <div class="formule">G = Σ<sub>b</sub> teller<sub>b</sub>  /  Σ<sub>b</sub> noemer<sub>b</sub>  ×  m</div>
     <p>Voorbeelden: bevolkingsdichtheid = inwoners / landoppervlakte (ha) × 100; bedrijven per 1.000 inwoners; energielabel A of B = woningen met A/B / woningen met een label × 100. Zo weegt een grote buurt vanzelf zwaarder.</p>
     <h3>Gemeente en regio: het officiële cijfer gaat voor</h3>
-    <p>Voor {{N_OFF}} thema’s publiceert de bron zelf een gemeentecijfer. Dat staat op de kaart, niet de optelling van de buurten. Reden: het CBS rondt buurtcijfers af en houdt kleine buurten geheim; opgeteld wijkt dat tot enkele procenten af. De regio wordt dan uit de vijf gemeentecijfers berekend met de regel hierboven. In de pagina: <code>gebiedWaarde(g, thema)</code>, met de officiële cijfers in <code>GEBIED</code> (uit het veld <code>gebied</code> van <code>ref.json</code>, <code>sociaal.json</code>, <code>gezondheid.json</code>, <code>politie.json</code>, <code>statline.json</code> en <code>bwextra.json</code>). Heeft de bron geen gemeentecijfer, dan wordt opgeteld uit de buurten.</p>
-    <p>Voorbeeld, 65-plussers in Gouda ({{KJ}}): het CBS-aantal 65-plussers gedeeld door het aantal inwoners geeft {{VB_GOUDA}}%. Dat staat op de kaart.</p>
+    <p>Voor {{N_OFF}} thema’s heeft de bron een gemeentecijfer. Dat staat op de kaart, niet de optelling van de buurten. Reden: het CBS rondt aantallen per buurt af op vijftallen en houdt kleine buurten geheim; opgeteld wijkt dat soms flink af van het echte gemeentecijfer. Van deze {{N_OFF}} zijn er {{N_OFF_GECONTROLEERD}} automatisch tegen de bron gecontroleerd; samen met drie trendthema’s geeft dat de {{N_GECONTROLEERD}} thema’s in de datacheck. De regio wordt dan uit de vijf gemeentecijfers berekend met de regel hierboven. In de pagina: <code>gebiedWaarde(g, thema)</code>, met de officiële cijfers in <code>GEBIED</code> (uit het veld <code>gebied</code> van <code>ref.json</code>, <code>sociaal.json</code>, <code>gezondheid.json</code>, <code>politie.json</code>, <code>statline.json</code> en <code>bwextra.json</code>). Heeft de bron geen gemeentecijfer, dan wordt opgeteld uit de buurten.</p>
+    <p>Voorbeeld, 65-plussers in Gouda ({{KJ}}): het CBS-aantal 65-plussers gedeeld door het aantal inwoners van Gouda geeft {{VB_GOUDA}}%. Dat staat op de kaart, niet het gewogen gemiddelde van de buurtpercentages.</p>
     <h3>Vergelijkingsvariant</h3>
-    <p>Bij absolute aantallen (inwoners, bedrijven, nieuwbouw) is een vergelijking tussen gemeenten en Nederland niet zinvol. Sommige thema’s hebben daarom een tweede regel <code>cmp</code> (bijv. nieuwbouw per 1.000 woningen) die in de grafieken en in Vergelijken wordt gebruikt; bij <code>cmp: null</code> toont de kaart geen Zuid-Holland en Nederland.</p>
+    <p>Bij absolute aantallen (inwoners, bedrijven, nieuwbouw) is een vergelijking tussen gemeenten en Nederland niet zinvol. Sommige thema’s hebben daarom een tweede regel <code>cmp</code> (bijv. nieuwbouw per 1.000 woningen) die in de grafieken en in Vergelijken wordt gebruikt. Bij <code>cmp: null</code> toont de kaart geen Zuid-Holland en Nederland: bij totalen, en bij thema’s waarvoor geen provincie- of landcijfer bestaat.</p>
 
     <h2 id="afgeleid">6. Afgeleide cijfers en modellen</h2>
     <div class="kaartjes">
       <div class="kaartje"><h3>Per 1.000 met een drempel</h3><p>WW- en bijstandsuitkeringen, misdrijven en overlast per 1.000 inwoners: alleen voor buurten vanaf 200 inwoners. Nieuwbouw per 1.000 woningen: buurten vanaf 50 woningen. Arbeidsongeschiktheid: vanaf 100 inwoners. Kleinere buurten krijgen geen cijfer, omdat één persoon dan te veel verschil maakt.</p></div>
-      <div class="kaartje"><h3>Verandering in vijf jaar</h3><p>{{TJ}} (CBS 84799NED) tegen {{KJ}}. Per buurt alleen als de buurtcode gelijk is én de landoppervlakte minder dan 3% of 2 ha veranderde; anders is de grens verschoven. Aantallen en WOZ in procenten, aandelen in procentpunten. Per gemeente en regio: alle buurten van {{TJ}} opgeteld met dezelfde regels.</p></div>
+      <div class="kaartje"><h3>Verandering in vijf jaar</h3><p>{{TJ}} (CBS 84799NED) tegen {{KJ}}. Per buurt alleen als de buurtcode gelijk is én de landoppervlakte hooguit 3% of 2 ha veranderde (de grootste van de twee); anders is de grens verschoven. Aantallen en WOZ in procenten, aandelen in procentpunten. Per gemeente en regio: zowel {{TJ}} als {{KJ}} opgeteld uit alle buurten met de regels van <code>spec.json</code>, dus niet het officiële gemeentecijfer.</p></div>
       <div class="kaartje"><h3>Lange reeksen (1995–nu)</h3><p>CBS 70072ned per gemeente. Vóór een herindeling worden de oude gemeenten opgeteld (Zuidplas 2010, Bodegraven-Reeuwijk 2011, Krimpenerwaard 2015). Regels: som, teller/noemer, gewogen of mediaan (mediaan: geen regiocijfer). Een reeks die in het laatste jaar meer dan 6% afwijkt van het kaartcijfer heeft een andere definitie en wordt weggelaten.</p></div>
-      <div class="kaartje"><h3>Brede welvaart</h3><p>Elf dimensies (RaboResearch). Per indicator wordt de gemeentewaarde geplaatst in de verdeling over alle 342 gemeenten: zes even grote klassen (sextielen) geven score 0–5, omgedraaid als lager gunstiger is. Dimensie = gemiddelde van de indicatoren; ontbrekend verlaagt de dekking, niet de score; geen totaalcijfer. Versie 1.0, <code>scripts/brede_welvaart.py</code>.</p></div>
-      <div class="kaartje"><h3>Reistijd fiets en auto</h3><p>OSRM (routes over OpenStreetMap) vanaf het representatieve punt van de buurt naar het dichtstbijzijnde station, de dichtstbijzijnde middelbare school (fiets) en ziekenhuis (auto). Gemeente en regio: gewogen naar inwoners. Een model: geen wachttijden, geen verkeersdrukte.</p></div>
+      <div class="kaartje"><h3>Brede welvaart</h3><p>Elf dimensies (RaboResearch). Per indicator wordt de gemeentewaarde geplaatst in de verdeling over alle 342 gemeenten: zes even grote klassen (sextielen) geven score 0–5, omgedraaid als lager gunstiger is. De regio wordt tegen dezelfde gemeenteverdeling gezet; dat is een benadering, want een regio middelt uitersten uit. Dimensie = gemiddelde van de indicatoren; ontbrekend verlaagt de dekking, niet de score; geen totaalcijfer. Versie 1.0, <code>scripts/brede_welvaart.py</code>.</p></div>
+      <div class="kaartje"><h3>Reistijd fiets en auto</h3><p>OSRM (routes over OpenStreetMap) vanaf het representatieve punt van de buurt naar het snelst bereikbare station en de snelst bereikbare middelbare school (fiets) en ziekenhuis (auto), gekozen uit alle locaties van die soort in de regio en tot 5 km daarbuiten (OpenStreetMap). Gemeente en regio: gewogen naar inwoners. Een model: geen wachttijden, geen verkeersdrukte.</p></div>
       <div class="kaartje"><h3>OV-reistijd</h3><p>Connection Scan Algorithm, achterwaarts over de dienstregeling (GTFS): hoeveel minuten vóór 9:00 je moet vertrekken om om 9:00 op het station te zijn, op een gewone dinsdag. Lopen naar de halte tot 1,2 km, 2 minuten overstaptijd.</p></div>
       <div class="kaartje"><h3>Gezondheid (GGD)</h3><p>Modelschattingen per buurt (small area estimation) uit de Gezondheidsmonitor, 18 jaar en ouder. Geschikt voor het patroon, niet voor één buurt. Gemeentecijfers zijn de officiële GGD-cijfers.</p></div>
       <div class="kaartje"><h3>Leefbaarometer</h3><p>Afwijking van het Nederlandse gemiddelde (0); positief is beter. Per gemeente gewogen naar inwoners: een benadering, de Leefbaarometer zelf publiceert geen gemeentecijfer in deze vorm.</p></div>
     </div>
 
     <h2 id="kleuren">7. Kleuren op de kaart</h2>
-    <p>Gewone thema’s: de buurten met een waarde worden gesorteerd en in <b>vijf even grote groepen</b> verdeeld (kwintielen), van licht naar donker <span class="ramp" aria-hidden="true">{{RAMP}}</span>. Grenzen: de waarden op 20, 40, 60 en 80% van de gesorteerde lijst; dubbele grenzen worden samengevoegd, dus soms zijn er minder dan vijf klassen. De kleur is dus <b>relatief binnen de regio</b>: donker betekent ‘hoger dan de andere buurten’, niet ‘hoog’.</p>
-    <p>Veranderingen en Leefbaarometer: rood is daling of onder het gemiddelde, licht is ‘vrijwel gelijk’ (een vaste band rond 0), paars is stijging of erboven; rood in twee en paars in drie even grote groepen. Code: <code>computeBreaks</code> en <code>maakKlassen</code> in <code>src/src.html</code>.</p>
+    <p>Gewone thema’s: de buurten met een waarde worden gesorteerd en in <b>vijf even grote groepen</b> verdeeld (kwintielen), van licht naar donker <span class="ramp" aria-hidden="true">{{RAMP}}</span>. Grenzen: de waarden op 20, 40, 60 en 80% van de gesorteerde lijst; dubbele grenzen worden samengevoegd, dus soms zijn er minder dan vijf klassen. Een waarde precies op een grens valt in de lagere klasse; bij gelijke waarden zijn de groepen niet precies even groot. Ook heel kleine buurten tellen mee. De kleur is dus <b>relatief binnen de regio</b>: donker betekent ‘hoger dan de andere buurten’, niet ‘hoog’.</p>
+    <p>Veranderingen en Leefbaarometer: rood is daling of onder het gemiddelde, licht is ‘vrijwel gelijk’ (een vaste band rond 0), paars is stijging of erboven; rood in twee en paars in drie even grote groepen (bij weinig buurten minder). Code: <code>computeBreaks</code> en <code>maakKlassen</code> in <code>src/src.html</code>.</p>
 
     <h2 id="woordenboek">8. Gegevenswoordenboek</h2>
     <p>Alle {{N_THEMA}} thema’s. ‘Gemeente’: <i>officieel</i> = het gemeentecijfer van de bron, <i>uit buurten</i> = opgeteld met de rekenregel. De sleutel is de kolomnaam in de downloads. Ook als <a href="downloads/gegevenswoordenboek.csv">CSV</a>.</p>
@@ -163,7 +163,7 @@ python3 scripts/rapport_expert.py         # deze pagina en de downloads</code></
 
   <div class="lees">
     <h2 id="downloads">9. Downloads</h2>
-    <p>Alles wat in de kaart staat, in gewone formaten. CSV met komma als scheidingsteken en punt als decimaal (UTF-8). In een Nederlandse Excel: <i>Gegevens → Uit tekst/CSV</i> en kies komma. Lege cel = geen waarde (geheim, te klein of niet gemeten).</p>
+    <p>Alles wat in de kaart staat, in gewone formaten. CSV met komma als scheidingsteken en punt als decimaal (UTF-8). In een Nederlandse Excel: <i>Gegevens → Van tekst/CSV</i> en kies komma als scheidingsteken. Lege cel = geen waarde (geheim, te klein of niet gemeten).</p>
     <div class="dl">
       <a href="downloads/buurtcijfers.csv" download><b>buurtcijfers.csv</b><span>Alle {{N_THEMA}} thema’s per buurt ({{N_BUURT}} rijen) · {{KB_BUURT}}</span></a>
       <a href="downloads/gebieden.csv" download><b>gebieden.csv</b><span>Alle thema’s per gemeente, regio, Zuid-Holland en Nederland · {{KB_GEB}}</span></a>
@@ -182,7 +182,7 @@ k, w = 'percentage_personen_65_jaar_en_ouder', 'aantal_inwoners'
 d = b.dropna(subset=[k, w])
 uit_buurten = (d[k] * d[w]).groupby(d.gemeentecode).sum() / d[w].groupby(d.gemeentecode).sum()
 print(pd.DataFrame({'uit buurten': uit_buurten, 'kaart (officieel)': g[k]}).dropna())</code></pre>
-    <p>Kleine verschillen zijn normaal: het CBS rondt de buurtpercentages af en houdt kleine buurten geheim. Daarom staat voor gemeenten het officiële cijfer op de kaart. In QGIS: open <code>buurten.geojson</code> en kies <i>Symbologie → Gradueel → Kwantiel (gelijk aantal)</i> met vijf klassen voor dezelfde indeling als de kaart.</p>
+    <p>Kleine verschillen zijn normaal: het CBS rondt aantallen per buurt af op vijftallen en houdt kleine buurten geheim. Daarom staat voor gemeenten het officiële cijfer op de kaart. In QGIS: open <code>buurten.geojson</code> en kies <i>Symbologie → Gradueel → Kwantiel (gelijk aantal)</i> met vijf klassen voor een vergelijkbare indeling als de kaart (QGIS legt de grenzen iets anders).</p>
     <p>De gegevens kun je ook rechtstreeks uit de pagina halen: open de kaart, dan in de console van de browser <code>DATA</code> (alle bestanden), <code>THEMES</code> (de thema’s) en <code>gebiedWaarde('GM0513', THEMES[2])</code> (een gemeentecijfer zoals de kaart het toont).</p>
 
     <h2 id="kwaliteit">11. Controle en kwaliteit</h2>
