@@ -1,7 +1,7 @@
 """Test van het blok Programma's: thema-knoppen, vinkjes, thema-knoppen, link en telefoon. Gebruik: .venv/bin/python tests/test_programmas.py"""
 import sys
 from playwright.sync_api import sync_playwright
-import os; S=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(__file__),'uit'); os.makedirs(S,exist_ok=True); U='file:///Users/alecburger/MEGA/regiokaart/regiokaart-midden-holland.html'
+import os; S=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(__file__),'uit'); os.makedirs(S,exist_ok=True); import os; U='file://'+os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'regiokaart-midden-holland.html')
 ok=[];mis=[]
 def check(n,c,i=''):
     (ok if c else mis).append(n); print(('  ok   ' if c else '  FOUT ')+n, '' if c else i)

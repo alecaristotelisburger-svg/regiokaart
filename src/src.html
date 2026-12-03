@@ -27,6 +27,12 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;font:14px/1.45 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft)}
+  /* Op de computer alles op 80% (zoals browserzoom 80%, op verzoek 3-12-2026). Telefoon en afdrukken op 100%.
+     Code die schermposities (getBoundingClientRect, clientX) met CSS-maten mengt, deelt door zf(). */
+  @media (min-width:761px){ html{zoom:.8}
+    /* 3D (MapLibre) rekent muisposities zonder zoom: daar weer op 100%; in de nieuwe huisstijl begint hij naast de menubalk */
+    #d3{zoom:1.25} body.nieuw #d3{left:calc(var(--rail) * .8)} }
+  @media print{ html{zoom:1} }
   #app{display:flex;height:100%}
   #panel{width:360px;flex:none;background:var(--bg);border-right:1px solid var(--line);overflow-y:auto;z-index:1000}
   #map{flex:1;height:100%;background:#f4eeeb}
@@ -424,7 +430,7 @@
   #wissel.tekenen .meer,body.nieuw #wissel .meer,body.presenteren #wissel .meer{display:none !important}
   #wissel.tekenen #btnVergelijken,#wissel.tekenen #btnBW,#wissel.tekenen #btn3D,#wissel.tekenen #btnPresenteren,#wissel.tekenen #btnNieuw{display:none}
   /* oude weergave: de legenda rechtsboven onder de menubalk, die op laptopschermen tot over de legenda kan lopen */
-  body:not(.nieuw):not(.dataview):not(.presenteren) .leaflet-top.leaflet-right{top:50px}
+  body:not(.nieuw):not(.dataview):not(.presenteren) .leaflet-top.leaflet-right{top:0}
   @media (max-width:760px){ body:not(.nieuw) .leaflet-top.leaflet-right{top:0 !important} }
   /* ---------- nieuwe huisstijl (body.nieuw) ---------- */
   #wissel .nieuwknop{border-color:var(--magenta);color:var(--accent);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--accent),var(--magenta),var(--orange)) border-box;border:1.5px solid transparent}
@@ -1469,6 +1475,8 @@ function setStatus(msg, warn){ const s=$('status'); s.textContent=msg; s.classNa
 // telefoon of computer: één keer bij het laden gekozen. Een venster dat bij het laden nog geen breedte heeft (verborgen
 // tabblad, ingeklapt zijpaneel) telt als computer; wisselt het venster later van soort, dan laadt de pagina opnieuw (zie onder).
 const MOBIEL = window.innerWidth>0 && window.innerWidth<=760;
+// zoomfactor van de pagina (CSS zoom 0,8 op de computer): schermposities / zf() = CSS-pixels
+const zf = () => { const z=parseFloat(getComputedStyle(document.documentElement).zoom); return z>0 ? z : 1; };
 // telefoon: regio zo groot mogelijk, boven het dichtgeklapte menu; computer: zoals voorheen
 const map = L.map('map',{zoomControl:true, attributionControl:true, preferCanvas:true, zoomSnap:0.25, zoomDelta:0.5, wheelPxPerZoomLevel:120});
 // Heeft de kaart bij het laden nog geen echte grootte (venster verborgen of 0 px hoog), dan geeft fitBounds een ongeldige
@@ -1907,7 +1915,7 @@ for(const f of DATA.voorz.features){
 map.on('popupopen', ()=>{ if(MOBIEL && !legendaDicht){ legendaDicht=true; updateMapLegend(); } });   // telefoon: pop-up niet onder de legenda
 map.on('popupopen', e=>{ const c=e.popup.getElement().querySelector('.leaflet-popup-content'), h=c && c.querySelector('tr.hl'), kop=c && c.querySelector('.popkop');
   const k = kop ? kop.offsetHeight : 0;
-  if(h && hasTheme()) c.scrollTop += h.getBoundingClientRect().top - c.getBoundingClientRect().top - k - (c.clientHeight-k)/2 + h.offsetHeight/2; });
+  if(h && hasTheme()) c.scrollTop += (h.getBoundingClientRect().top - c.getBoundingClientRect().top)/zf() - k - (c.clientHeight-k)/2 + h.offsetHeight/2; });
 
 // Locaties bij de afstandsthema's: "Toon ziekenhuizen op de kaart" enz. Data: scripts/locaties.py (OSM, regio + 5 km).
 const LOCS = {
@@ -2538,6 +2546,7 @@ function updateMapLegend(){
   const kopTekst = legendaDicht && themed() && klassen.length ? `<span class="kl-naam">Legenda · ${currentTheme().label}</span>` : 'Legenda';
   d.innerHTML = h ? `<button class="kl-kop" aria-expanded="${!legendaDicht}">${kopTekst} <span aria-hidden="true">${legendaDicht?'▸':'▾'}</span></button><div class="kl-in">${h}</div>` : '';
   const k=d.querySelector('.kl-kop'); if(k) k.onclick=()=>{ legendaDicht=!legendaDicht; updateMapLegend(); };
+  if(window.wisselPassen){ clearTimeout(window._wpT); window._wpT=setTimeout(window.wisselPassen, 0); }   // knoppenbalk mag niet onder de legenda
 }
 ['theme','lyrSnap','lyrFill','lyrNet','lyrBag','lyrErf','lyrLoc','lyrNnn','lyrN2k','lyrAhn','lyrKlim','lyrOng','lyrRoads','lyrOv','lyrKer','lyrBedr','lyrEn','lyrBod'].forEach(id=>$(id).addEventListener('change', updateMapLegend));
 document.querySelectorAll('input[name=netmode]').forEach(i=>i.addEventListener('change', updateMapLegend));
@@ -2643,7 +2652,10 @@ function pdfText(s){ return String(s).replace(/[–—−]/g,'-').replace(/±/g,
 
 /* ---------- Kaart naar canvas ---------- */
 function mapToCanvas(scale, withTiles){
-  const cont = map.getContainer(), R = cont.getBoundingClientRect();
+  const cont = map.getContainer(), R0 = cont.getBoundingClientRect(), Z = (R0.width/cont.offsetWidth) || 1;
+  // schermposities naar CSS-pixels (de pagina staat op de computer op zoom 0,8)
+  const bcr = el => { const r=el.getBoundingClientRect(); return {left:r.left/Z, top:r.top/Z, right:r.right/Z, bottom:r.bottom/Z, width:r.width/Z, height:r.height/Z}; };
+  const R = bcr(cont);
   const W = Math.round(R.width*scale), H = Math.round(R.height*scale);
   const cv = document.createElement('canvas'); cv.width=W; cv.height=H;
   const ctx = cv.getContext('2d'); ctx.fillStyle='#f4eeeb'; ctx.fillRect(0,0,W,H);
@@ -2652,7 +2664,7 @@ function mapToCanvas(scale, withTiles){
      .filter(el=> withTiles || el.tagName==='CANVAS')
      .map((el,i)=>({el,i,z:zOf(el)})).sort((a,b)=>a.z-b.z || a.i-b.i);
   for(const {el} of els){
-    const r = el.getBoundingClientRect(); if(!r.width||!r.height) continue;
+    const r = bcr(el); if(!r.width||!r.height) continue;
     let op=1, n=el; while(n && n!==cont){ const o=parseFloat(getComputedStyle(n).opacity); if(!isNaN(o)) op*=o; n=n.parentElement; }
     ctx.globalAlpha = op;
     ctx.drawImage(el, (r.left-R.left)*scale, (r.top-R.top)*scale, r.width*scale, r.height*scale);
@@ -2660,7 +2672,7 @@ function mapToCanvas(scale, withTiles){
   ctx.globalAlpha=1;
   // stationsnamen
   for(const t of cont.querySelectorAll('.leaflet-tooltip.stlabel')){
-    const r=t.getBoundingClientRect(); if(r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
+    const r=bcr(t); if(r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
     const x=(r.left-R.left)*scale, y=(r.top-R.top)*scale;
     ctx.fillStyle='rgba(255,255,255,.92)'; ctx.fillRect(x,y,r.width*scale,r.height*scale);
     ctx.fillStyle=INK; ctx.font=`600 ${11.5*scale}px Barlow, Helvetica, Arial, sans-serif`; ctx.textBaseline='middle';
@@ -2670,7 +2682,7 @@ function mapToCanvas(scale, withTiles){
   const snapDonker = !!cont.querySelector('.leaflet-pane.snap-sat');
   for(const t of cont.querySelectorAll('.snap-l')){
     if(t.style.visibility==='hidden') continue;
-    const r=t.getBoundingClientRect(); if(!r.width || r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
+    const r=bcr(t); if(!r.width || r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
     const cs=getComputedStyle(t), fs=parseFloat(cs.fontSize)*scale, lh=(parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.05)*scale;
     const lines=t.innerText.split('\n').filter(Boolean);
     ctx.save(); ctx.translate((r.left+r.width/2-R.left)*scale, (r.top+r.height/2-R.top)*scale); ctx.rotate((parseFloat(t.dataset.r)||0)*Math.PI/180);
@@ -2690,7 +2702,7 @@ function mapToCanvas(scale, withTiles){
   }
   // eigen kaartlagen: pins (divIcons) als druppel met witte stip
   for(const t of cont.querySelectorAll('.ml-pin')){
-    const r=t.getBoundingClientRect(); if(!r.width || r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
+    const r=bcr(t); if(!r.width || r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
     const w=r.width*scale, cx=(r.left-R.left)*scale+w/2, cy=(r.top-R.top)*scale+w/2, rr=w/2;
     ctx.beginPath(); ctx.arc(cx,cy,rr,Math.PI*0.75,Math.PI*2.25); ctx.lineTo(cx,cy+rr*1.55); ctx.closePath();
     ctx.fillStyle=t.dataset.c||PURPLE; ctx.fill(); ctx.lineWidth=2*scale; ctx.strokeStyle='#fff'; ctx.stroke();
@@ -2698,7 +2710,7 @@ function mapToCanvas(scale, withTiles){
   }
   // tekeningen: tekstblokjes
   for(const t of cont.querySelectorAll('.tk-tekst')){
-    const r=t.getBoundingClientRect(); if(!r.width || r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
+    const r=bcr(t); if(!r.width || r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom) continue;
     const cs=getComputedStyle(t), x=(r.left-R.left)*scale, y=(r.top-R.top)*scale, w=r.width*scale, h=r.height*scale, fs=parseFloat(cs.fontSize)*scale;
     ctx.fillStyle=cs.backgroundColor; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x,y,w,h,6*scale) : ctx.rect(x,y,w,h); ctx.fill();
     if(cs.backgroundColor==='rgb(255, 255, 255)'){ ctx.strokeStyle='#cccccc'; ctx.lineWidth=scale; ctx.stroke(); }
@@ -3018,7 +3030,7 @@ $('btnProfPdf').addEventListener('click', exportProfilePdf);
     const box=sec.querySelector('.klap-in');
     const dichtHoogte=()=>{ // alle blokken even hoog: de eerste twee balken van 'Bedrijven per sector'
       const ref=$('klapSecIn'), last=ref.querySelectorAll('#sectors .bar')[1];
-      return last ? Math.ceil(last.getBoundingClientRect().bottom - ref.getBoundingClientRect().top) : 50; };
+      return last ? Math.ceil((last.getBoundingClientRect().bottom - ref.getBoundingClientRect().top)/zf()) : 50; };
     const zet=open=>{ sec.classList.toggle('open',open);
       sec.querySelectorAll('.klapkop').forEach(b=>b.setAttribute('aria-expanded',open));
       sec.querySelector('.klapmeer').textContent = open ? 'Inklappen' : 'Toon alles';
@@ -3399,11 +3411,11 @@ if(!MOBIEL){
   // slepen aan de greep; klikken wisselt tussen half en vol
   const greep=$('sheet').querySelector('.greep'); let sleep=null;
   greep.addEventListener('pointerdown', e=>{ sleep={y:e.clientY, h:$('sheet').offsetHeight, bewogen:false}; greep.setPointerCapture(e.pointerId); });
-  greep.addEventListener('pointermove', e=>{ if(!sleep) return; const d=sleep.y-e.clientY; if(Math.abs(d)>4) sleep.bewogen=true; if(!sleep.bewogen) return;
-    const h=Math.max(70, Math.min(window.innerHeight-120, sleep.h+d)); document.documentElement.style.setProperty('--sheet', h+'px'); });
+  greep.addEventListener('pointermove', e=>{ if(!sleep) return; const d=(sleep.y-e.clientY)/zf(); if(Math.abs(d)>4) sleep.bewogen=true; if(!sleep.bewogen) return;
+    const h=Math.max(70, Math.min(window.innerHeight/zf()-120, sleep.h+d)); document.documentElement.style.setProperty('--sheet', h+'px'); });
   greep.addEventListener('pointerup', ()=>{ if(!sleep) return; const b=sleep.bewogen; sleep=null;
     if(!b){ dvHoogteZet(dvHoogte==='vol'?'half':'vol'); return; }
-    const h=$('sheet').offsetHeight/window.innerHeight; dvHoogte = h<0.2?'dicht':h>0.65?'vol':'half';
+    const h=$('sheet').offsetHeight*zf()/window.innerHeight; dvHoogte = h<0.2?'dicht':h>0.65?'vol':'half';
     document.querySelectorAll('.standen button').forEach(x=>x.classList.toggle('aan', x.dataset.h===dvHoogte)); map.invalidateSize(); });
   greep.addEventListener('keydown', e=>{ if(e.key==='ArrowUp') dvHoogteZet(dvHoogte==='dicht'?'half':'vol'); if(e.key==='ArrowDown') dvHoogteZet(dvHoogte==='vol'?'half':'dicht'); });
   buurtLayer.on('mouseover', e=>dvRijLicht(e.layer.feature.properties.buurtcode,true));
@@ -3431,7 +3443,7 @@ function tourTeken(){
   tourWijs.forEach(e=>e.classList.remove('tour-wijs'));
   tourWijs = s.el().filter(Boolean); tourWijs.forEach(e=>e.classList.add('tour-wijs'));
   const doel = s.scroll && s.scroll();   // paneel scrolt mee naar wat oplicht
-  if(doel && s.blok==='start'){ const P=$('panel'); P.scrollTo({top: doel.getBoundingClientRect().top - P.getBoundingClientRect().top + P.scrollTop - 20, behavior:'smooth'}); }
+  if(doel && s.blok==='start'){ const P=$('panel'); P.scrollTo({top: (doel.getBoundingClientRect().top - P.getBoundingClientRect().top)/zf() + P.scrollTop - 20, behavior:'smooth'}); }
   else if(doel) doel.scrollIntoView({behavior:'smooth', block:'center'});
   tourDuur = tourStap===0 ? TOUR_MS_START : TOUR_MS; tourRest=tourDuur; tourVorige=performance.now();   // elke stap krijgt weer de volle tijd
 }
@@ -3472,7 +3484,9 @@ function wisselPassen(){
   const w=$('wissel'), m=$('wisselMeer'); if(!w || !m || w.hidden || MOBIEL || document.body.classList.contains('nieuw')) return;
   for(const id of WISSEL_KNOPPEN) if($(id)) w.insertBefore($(id), m);   // eerst alles terug in de balk
   m.hidden=true; $('meerLijst').hidden=true; $('btnMeer').setAttribute('aria-expanded','false');
-  const past=()=>w.getBoundingClientRect().right <= window.innerWidth-12;
+  const leg=document.querySelector('.leaflet-top.leaflet-right .kaartlegenda'), lr=leg && leg.offsetParent ? leg.getBoundingClientRect() : null;
+  const grens = lr && lr.width ? lr.left : window.innerWidth;   // de legenda staat rechtsboven in de hoek: de balk mag er niet onder
+  const past=()=>w.getBoundingClientRect().right <= grens-12;
   if(past()) return;
   m.hidden=false;
   for(const id of MEER_EERST){ const b=$(id); if(!b || b.hidden) continue;
@@ -3602,7 +3616,7 @@ function tkTeken(){
 // kader en handvatten van het geselecteerde item (alleen op het scherm, niet in de export)
 function tkKader(it){
   if(it.t==='tekst'){ const el=map.getContainer().querySelector(`.tk-tekst[data-i="${tkItems.indexOf(it)}"]`); if(!el) return null;
-    const r=el.getBoundingClientRect(), R=map.getContainer().getBoundingClientRect(); return {x0:r.left-R.left, y0:r.top-R.top, x1:r.right-R.left, y1:r.bottom-R.top}; }
+    const r=el.getBoundingClientRect(), R=map.getContainer().getBoundingClientRect(), z=zf(); return {x0:(r.left-R.left)/z, y0:(r.top-R.top)/z, x1:(r.right-R.left)/z, y1:(r.bottom-R.top)/z}; }
   let ps=it.pts.map(PT);
   if(it.t==='cirkel'){ const c=ps[0], r=c.distanceTo(ps[1]); ps=[L.point(c.x-r,c.y-r), L.point(c.x+r,c.y+r)]; }
   const xs=ps.map(p=>p.x), ys=ps.map(p=>p.y), m=it.w/2+4;
