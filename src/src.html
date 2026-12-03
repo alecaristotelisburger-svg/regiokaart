@@ -663,6 +663,7 @@
   .gp-keuze button{all:unset;cursor:pointer;font:600 13px Barlow,sans-serif;color:var(--accent);padding:5px 12px;border-radius:15px}
   .gp-keuze button[aria-pressed="true"]{background:var(--accent);color:#fff}
   .gp-keuze button:focus-visible{outline:2px solid var(--magenta)}
+  .gp-keuze button.gp-regio{margin-left:8px;position:relative} .gp-keuze button.gp-regio::before{content:"";position:absolute;left:-6px;top:6px;bottom:6px;border-left:1px solid #d9cdd6}
   #gpDl{margin:0 0 0 auto;font-size:12px} .gp-balk .tk-knop{font-size:20px;width:36px;height:36px}
   #gpInhoud{flex:1;overflow:auto;padding:22px 26px 40px}
   #gpInhoud>*{max-width:1180px;margin-left:auto;margin-right:auto}
@@ -1712,7 +1713,7 @@ function drawGemeenten(){
   gmLayer = L.geoJSON(gemeenten,{pane:'borders', style:gmStyle()}).addTo(map);
 }
 /* ---------- Trend per thema (CBS Regionale kerncijfers, sinds 1995) ---------- */
-const TR_GM=['GM0513','GM0627','GM1892','GM1901','GM1931'];
+const TR_GM=Object.keys(GM);   // alfabetisch, zoals in Vergelijken
 const TR_KLEUR={GM0513:'#5b0065',GM0627:'#f2893a',GM1892:'#2f8f83',GM1901:'#c99700',GM1931:'#3d6ec9',regio:'#24112a',nl:'#9a8f9c'};
 let trMode='groei', trUit=null;
 function renderTrend(){
@@ -4260,7 +4261,7 @@ if(MOBIEL) $('btn3D').hidden=true;
 /* ---------- Brede welvaart: regiothermometer (data/bw.json, scripts/brede_welvaart.py) en thermostaat ----------
    Thermometer = hoe het inwoners vergaat: 11 dimensies (RaboResearch), score 0–5 t.o.v. alle Nederlandse gemeenten.
    Thermostaat = hoe ver de besluiten van de regio per programma zijn (eigen invoer, in deze browser of uit data/thermostaat.json). */
-const BW = DATA.bw, BW_VOLG = ['regio','GM0513','GM0627','GM1892','GM1901','GM1931'];
+const BW = DATA.bw, BW_VOLG = ['regio', ...Object.keys(GM)];   // regio, dan de gemeenten alfabetisch
 const BW_NAAM = g => g==='regio' ? 'Regio' : g==='zh' ? 'Zuid-Holland' : g==='nl' ? 'Nederland' : GM[g];
 const BW_KLEUR = {basis:'#c8553d', functioneel:'#e8c87a', excellent:'#5b0065'};
 const BW_TREDEN = ['basis','functioneel','excellent'];
@@ -4532,15 +4533,19 @@ if(MOBIEL) $('btnNieuw').hidden=true;
 
 /* ---------- Gemeentepagina (nieuwe huisstijl, 29-11-2026): één pagina per gemeente ---------- */
 let gpGm='GM0513';
-const GP_VOLG=['GM0513','GM0627','GM1892','GM1901','GM1931'];
+const GP_VOLG=[...Object.keys(GM), 'regio'];   // gemeenten alfabetisch (zoals in Vergelijken), de regio achteraan
+const GP_REGIO = () => gpGm==='regio';
+const GP_NAAM = g => g==='regio' ? 'Regio Midden-Holland' : GM[g];
+const gpFeats = () => GP_REGIO() ? buurten.features : gmFeats(gpGm);
 function gpTegel(key, label){
   const t=THEMES.find(x=>x.key===key); if(!t) return '';
   const v=gebiedWaarde(gpGm,t,false), r=gebiedWaarde('regio',t,false), n=DATA.ref&&DATA.ref.nl?DATA.ref.nl[key]:null;
   const vgl = (a,b)=> a==null||b==null ? '' : Math.abs(a-b)/Math.abs(b) < 0.02 ? 'gelijk aan' : a>b ? 'hoger dan' : 'lager dan';
-  return `<div class="gp-tegel"><b>${v==null?'–':t.fmt(v)}</b><span>${esc(label)}</span><small>regio ${r==null?'–':t.fmt(r)} · NL ${n==null?'–':t.fmt(n)}</small></div>`;
+  const z=DATA.ref&&DATA.ref.zh?DATA.ref.zh[key]:null;
+  return `<div class="gp-tegel"><b>${v==null?'–':t.fmt(v)}</b><span>${esc(label)}</span><small>${GP_REGIO()?`Zuid-Holland ${z==null?'–':t.fmt(z)}`:`regio ${r==null?'–':t.fmt(r)}`} · NL ${n==null?'–':t.fmt(n)}</small></div>`;
 }
 function gpPrognose(){
-  const p=PROG.gm[gpGm]; if(!p) return '';
+  const p=GP_REGIO() ? PROG.regio : PROG.gm[gpGm]; if(!p) return '';
   const J=Object.keys(p.p).map(Number).filter(j=>j>=2024).sort((a,b)=>a-b), v=J.map(j=>p.p[j]), lo=Math.min(...v), hi=Math.max(...v);
   const W=320, H=90, X=j=>8+(j-J[0])/(J[J.length-1]-J[0])*(W-16), Y=x=>H-14-(x-lo)/((hi-lo)||1)*(H-30);
   const groei=(p.p[2040]/p.p[2024]-1)*100;
@@ -4551,16 +4556,16 @@ function gpPrognose(){
 }
 function gpTrend(){
   const I=[['aantal_inwoners','Inwoners','p'],['woningvoorraad','Woningen','p'],['gemiddelde_woningwaarde','WOZ-waarde','p'],['percentage_personen_65_jaar_en_ouder','65-plussers','pp']];
-  return `<div class="gp-blok"><h3>Verandering in vijf jaar (${TJ}–${KJ})</h3><div class="gp-trend">${I.map(([k,l,s])=>{ const v=trendWaarde(gpGm,k), r=trendWaarde(null,k);
-    return `<div><span>${l}</span><b class="${v>0?'op':v<0?'neer':''}">${v==null?'–':(v>0?'▲ ':v<0?'▼ ':'')+teken(v,nl1v)+(s==='pp'?' %-punt':'%')}</b><small>regio ${r==null?'–':teken(r,nl1v)+(s==='pp'?' %-punt':'%')}</small></div>`; }).join('')}</div></div>`;
+  return `<div class="gp-blok"><h3>Verandering in vijf jaar (${TJ}–${KJ})</h3><div class="gp-trend">${I.map(([k,l,s])=>{ const v=trendWaarde(GP_REGIO()?null:gpGm,k), r=trendWaarde(null,k);
+    return `<div><span>${l}</span><b class="${v>0?'op':v<0?'neer':''}">${v==null?'–':(v>0?'▲ ':v<0?'▼ ':'')+teken(v,nl1v)+(s==='pp'?' %-punt':'%')}</b>${GP_REGIO()?'':`<small>regio ${r==null?'–':teken(r,nl1v)+(s==='pp'?' %-punt':'%')}</small>`}</div>`; }).join('')}</div></div>`;
 }
 function gpWelvaart(){
   return `<div class="gp-blok gp-breed"><h3>Brede welvaart <small>vergeleken met alle Nederlandse gemeenten</small></h3><div class="gp-bw">${BW.dimensies.map(d=>{ const s=d.per_gebied[gpGm].score;
     return `<div><span>${esc(d.naam)}</span>${bwVakjes(s)}</div>`; }).join('')}</div><button type="button" class="btn licht" id="gpNaarBw">Naar de thermometer</button></div>`;
 }
 function gpBuurten(){
-  if(!hasTheme()) return `<div class="gp-blok"><h3>Buurten</h3><p class="note">Kies een thema om de buurten van ${esc(GM[gpGm])} te rangschikken.</p></div>`;
-  const t=currentTheme(), r=gmFeats(gpGm).map(f=>({f,v:cleanK(f.properties,t.key),i:clean(f.properties.aantal_inwoners)})).filter(x=>x.v!=null && (x.i==null||x.i>=100)).sort((a,b)=>b.v-a.v);
+  if(!hasTheme()) return `<div class="gp-blok"><h3>Buurten</h3><p class="note">Kies een thema om de buurten van ${esc(GP_NAAM(gpGm))} te rangschikken.</p></div>`;
+  const t=currentTheme(), r=gpFeats().map(f=>({f,v:cleanK(f.properties,t.key),i:clean(f.properties.aantal_inwoners)})).filter(x=>x.v!=null && (x.i==null||x.i>=100)).sort((a,b)=>b.v-a.v);
   const rij=x=>`<li><button type="button" data-b="${x.f.properties.buurtcode}">${esc(nameOf(x.f))}</button><b>${t.fmt(x.v)}</b></li>`;
   return `<div class="gp-blok"><h3>Buurten: ${esc(t.label.toLowerCase())}</h3><div class="gp-top"><div><h4>Hoogst</h4><ol>${r.slice(0,4).map(rij).join('')}</ol></div><div><h4>Laagst</h4><ol>${r.slice(-4).reverse().map(rij).join('')}</ol></div></div><p class="note">Buurten met minstens 100 inwoners. Klik op een naam om hem op de kaart te zien.</p></div>`;
 }
@@ -4580,9 +4585,9 @@ function gpJeugd(){
   const J=DATA.meer&&DATA.meer.jeugd; if(!J||!J.gebied[gpGm]) return '';
   const g=J.gebied[gpGm], r=J.gebied.regio, nl=J.gebied.nl, f=v=>v==null?'–':nl0.format(v)+'%';
   return `<div class="gp-blok" id="gpJeugd"><h3>Jongeren <span class="nieuw-tag">Nieuw</span> <small>GGD Gezondheidsmonitor Jeugd ${J.jaar}</small></h3>
-    <table class="gp-tab"><thead><tr><th></th><th>${esc(GM[gpGm])}</th><th>Regio</th><th>NL</th></tr></thead><tbody>${J.indicatoren.map(i=>{ const v=g[i.k], n=nl&&nl[i.k];
+    <table class="gp-tab"><thead><tr><th></th><th>${esc(GP_NAAM(gpGm))}</th>${GP_REGIO()?'':'<th>Regio</th>'}<th>NL</th></tr></thead><tbody>${J.indicatoren.map(i=>{ const v=g[i.k], n=nl&&nl[i.k];
       const kl=v==null||n==null||Math.abs(v-n)<2?'':((v>n)===!!i.goed?'beter':'slechter');
-      return `<tr><td>${esc(i.n)}</td><td class="${kl}">${f(v)}</td><td>${f(r&&r[i.k])}</td><td>${f(n)}</td></tr>`; }).join('')}</tbody></table>
+      return `<tr><td>${esc(i.n)}</td><td class="${kl}">${f(v)}</td>${GP_REGIO()?'':`<td>${f(r&&r[i.k])}</td>`}<td>${f(n)}</td></tr>`; }).join('')}</tbody></table>
     <p class="note" style="margin:8px 0 0">Scholieren in klas 2 en 4 van het voortgezet onderwijs, naar woongemeente. Paars: gunstiger dan Nederland, rood: ongunstiger (verschil van 2 procentpunt of meer). Regio is een benadering.</p></div>`;
 }
 function gpWerk(){
@@ -4609,7 +4614,25 @@ function gpLijnen(jaren, reeksen, hoog, opt={}){
     ${eind.map(e=>`<text x="${x(e.i)+5}" y="${e.ty}" class="gp-as" style="fill:${e.k};font-weight:600">${opt.fmt(e.v)}</text>`).join('')}
     <text x="12" y="${H-1}" class="gp-as">${jaren[0]}</text><text x="${x(jaren.length-1)}" y="${H-1}" text-anchor="end" class="gp-as">${jaren[jaren.length-1]}</text></svg>`;
 }
+function gpPendelRegio(){
+  const P=DATA.pendel, R=P&&P.regio; if(!R) return '';
+  const i=P.jaren.length-1, jr=P.jaren[i], C=['#5b0065','#e6dde4'], k=v=>nl0.format(Math.round(v*10)*100), pc=(a,b)=>Math.round(100*a/b);
+  const deel=r=>({t:R[r].totaal[i], d:[R[r].binnen[i], Math.max(0,R[r].totaal[i]-R[r].binnen[i])]});
+  const U=deel('uit'), I=deel('in');
+  const stapel=(titel,D,lab)=>`<div class="gp-stapel"><span>${titel}<b>${k(D.t)}</b></span><div class="st">${D.d.map((v,j)=>`<i style="width:${100*v/D.t}%;background:${C[j]}" title="${lab[j]}: ${pc(v,D.t)}%"></i>`).join('')}</div>
+    <span style="margin-top:3px">${D.d.map((v,j)=>`<small>${lab[j]} ${pc(v,D.t)}%</small>`).join('')}</span></div>`;
+  const s0=P.jaren.findIndex((_,j)=>R.uit.totaal[j]!=null);
+  return `<div class="gp-blok gp-vol" id="gpPendel"><h3>Woon-werkverkeer <small>CBS, banen van werknemers, december ${jr}</small></h3>
+    <p class="gp-groot">${pc(U.d[0],U.t)}%<small>van de werkende inwoners van de regio werkt in de regio zelf</small></p>
+    ${stapel('Waar werken de inwoners?', U, ['in de regio','buiten de regio'])}
+    ${stapel('Waar wonen de werknemers in de regio?', I, ['in de regio','buiten de regio'])}
+    <p style="margin:4px 0 6px;font-size:13.5px"><b>${Math.round(100*I.t/U.t)} banen per 100 werkende inwoners.</b></p>
+    <div class="gp-leg"><span><i class="l" style="background:#5b0065"></i>werkende inwoners</span><span><i class="l" style="background:#f2893a"></i>banen in de regio</span></div>
+    ${gpLijnen(P.jaren.slice(s0), [{v:R.uit.totaal.slice(s0),kleur:'#5b0065'},{v:R.in.totaal.slice(s0),kleur:'#f2893a'}], 100, {vanNul:false, fmt:k})}
+    <p class="note" style="margin:10px 0 0">Aantal banen van werknemers, afgerond op honderdtallen; zelfstandigen tellen niet mee.</p></div>`;
+}
 function gpPendel(){
+  if(GP_REGIO()) return gpPendelRegio();
   const P=DATA.pendel; if(!P||!P.gemeenten[gpGm]) return '';
   const o=P.gemeenten[gpGm], i=P.jaren.length-1, jr=P.jaren[i], naam=GM[gpGm], C=['#5b0065','#d995ce','#e6dde4'];
   const k=v=>nl0.format(Math.round(v*10)*100), pc=(a,b)=>Math.round(100*a/b);
@@ -4618,7 +4641,7 @@ function gpPendel(){
   const stapel=(titel,D,lab)=>`<div class="gp-stapel"><span>${titel}<b>${k(D.t)}</b></span><div class="st">${D.d.map((v,j)=>`<i style="width:${100*v/D.t}%;background:${C[j]}" title="${lab[j]}: ${pc(v,D.t)}%"></i>`).join('')}</div>
     <span style="margin-top:3px">${D.d.map((v,j)=>`<small>${lab[j]} ${pc(v,D.t)}%</small>`).join('')}</span></div>`;
   const per100=Math.round(100*I.t/U.t);
-  const rij=x=>`<li class="${GP_VOLG.includes(x[0])?'rg':''}"><span>${esc(x[1])}</span><b>${k(x[2])}</b></li>`;
+  const rij=x=>`<li class="${GM[x[0]]?'rg':''}"><span>${esc(x[1])}</span><b>${k(x[2])}</b></li>`;
   return `<div class="gp-blok gp-vol" id="gpPendel"><h3>Woon-werkverkeer <span class="nieuw-tag">Nieuw</span> <small>CBS, banen van werknemers, december ${jr}</small></h3>
     <div class="gp-pd"><div>
       <p class="gp-groot">${inRegio}%<small>van de werkende inwoners van ${esc(naam)} werkt in de regio Midden-Holland (eigen gemeente ${pc(U.d[0],U.t)}%)</small></p>
@@ -4634,8 +4657,10 @@ function gpPendel(){
     <p class="note" style="margin:10px 0 0">Aantal banen van werknemers, afgerond op honderdtallen; zelfstandigen tellen niet mee. Paars in de lijsten: gemeenten van de regio. Het CBS wisselde in 2021 van tabel; de totalen lopen door, de verdeling over gemeenten geven we alleen voor ${jr}.</p></div>`;
 }
 function gpStudie(){
-  const S=DATA.pendel&&DATA.pendel.studenten, s=S&&S[gpGm]; if(!s) return '';
-  const i=S.jaren.length-1, naam=GM[gpGm], nl=S.NL01, T=['mbo','hbo','wo'], kl={mbo:'#f2893a',hbo:'#bb55ae',wo:'#5b0065'}, nm={mbo:'mbo',hbo:'hbo',wo:'universiteit (wo)'};
+  const S=DATA.pendel&&DATA.pendel.studenten; if(!S) return '';
+  const som=k=>S.jaren.map((_,j)=>{ const w=Object.keys(GM).map(g=>S[g]&&S[g][k]?S[g][k][j]:null); return w.some(x=>x==null)?null:w.reduce((a,b)=>a+b,0); });
+  const s=GP_REGIO() ? {mbo:som('mbo'), hbo:som('hbo'), wo:som('wo'), vo:som('vo')} : S[gpGm]; if(!s) return '';
+  const i=S.jaren.length-1, naam=GP_NAAM(gpGm), nl=S.NL01, T=['mbo','hbo','wo'], kl={mbo:'#f2893a',hbo:'#bb55ae',wo:'#5b0065'}, nm={mbo:'mbo',hbo:'hbo',wo:'universiteit (wo)'};
   const tot=T.reduce((a,t)=>a+s[t][i],0), nlTot=T.reduce((a,t)=>a+nl[t][i],0);
   const A=T.map(t=>({t, a:100*s[t][i]/tot, nl:100*nl[t][i]/nlTot})), max=Math.max(...A.map(x=>Math.max(x.a,x.nl)));
   const eerste=S.jaren.findIndex((_,j)=>T.every(t=>s[t][j]!=null)), J=S.jaren.slice(eerste).map(j=>j.slice(0,4));
@@ -4648,17 +4673,17 @@ function gpStudie(){
     <p class="note" style="margin:6px 0 0">Naar woongemeente op 1 oktober: wie in ${esc(naam)} woont en elders studeert, telt hier mee. Het streepje is Nederland.</p></div>`;
 }
 function renderGp(){
-  const naam=GM[gpGm], inw=gebiedWaarde(gpGm, THEMES.find(t=>t.key==='aantal_inwoners'), false);
-  $('gpKeuze').innerHTML=GP_VOLG.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===gpGm}">${esc(GM[g])}</button>`).join('');
-  $('gpInhoud').innerHTML=`<div class="gp-kop"><div class="gp-kaartje">${svgKaartje(gpGm, VGL_A)}</div><div><p class="bw-kicker">Gemeente in Regio Midden-Holland</p><h2>${esc(naam)}</h2>
-      <p>${nl0.format(inw)} inwoners · ${gmFeats(gpGm).length} buurten · cijfers ${KWB_JAREN}</p>
-      <div class="gp-acties"><button type="button" class="btn" id="gpKaart">Bekijk op de kaart</button><button type="button" class="btn licht" id="gpVgl">Vergelijk met de regio</button><button type="button" class="btn licht" id="gpPdf">Gemeenteprofiel (PDF)</button></div></div></div>
+  const naam=GP_NAAM(gpGm), inw=gebiedWaarde(gpGm, THEMES.find(t=>t.key==='aantal_inwoners'), false);
+  $('gpKeuze').innerHTML=GP_VOLG.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===gpGm}"${g==='regio'?' class="gp-regio"':''}>${esc(g==='regio'?'Regio':GM[g])}</button>`).join('');
+  $('gpInhoud').innerHTML=`<div class="gp-kop"><div class="gp-kaartje">${svgKaartje(gpGm, VGL_A)}</div><div><p class="bw-kicker">${GP_REGIO()?'Vijf gemeenten samen':'Gemeente in Regio Midden-Holland'}</p><h2>${esc(naam)}</h2>
+      <p>${nl0.format(inw)} inwoners · ${GP_REGIO()?'5 gemeenten · ':''}${gpFeats().length} buurten · cijfers ${KWB_JAREN}</p>
+      <div class="gp-acties"><button type="button" class="btn" id="gpKaart">Bekijk op de kaart</button><button type="button" class="btn licht" id="gpVgl">${GP_REGIO()?'Vergelijk met Zuid-Holland':'Vergelijk met de regio'}</button>${GP_REGIO()?'':`<button type="button" class="btn licht" id="gpPdf">Gemeenteprofiel (PDF)</button>`}</div></div></div>
     <div class="gp-tegels">${gpTegel('aantal_inwoners','inwoners')}${gpTegel('gemiddelde_woningwaarde','gemiddelde WOZ-waarde')}${gpTegel('percentage_personen_65_jaar_en_ouder','is 65 jaar of ouder')}${gpTegel('soc_inkomen_inw','inkomen per inwoner')}${gpTegel('ggd_eenzaam','voelt zich eenzaam')}${gpTegel('ggd_gezond','ervaart goede gezondheid')}</div>
     <div class="gp-raster">${gpWelvaart()}${gpTrend()}${gpPrognose()}${gpBanen()}${gpWerk()}${gpStudie()}${gpJeugd()}${gpPendel()}${gpBuurten()}</div>`;
   $('gpKeuze').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ gpGm=b.dataset.g; renderGp(); schrijfHash(); });
-  $('gpKaart').onclick=()=>{ sluitGp(); map.fitBounds(L.geoJSON({type:'FeatureCollection',features:gmFeats(gpGm)}).getBounds(),{padding:[20,20]}); };
-  $('gpVgl').onclick=()=>{ vglL=gpGm; vglR='regio'; openVgl(); };
-  $('gpPdf').onclick=()=>{ $('profGm').value=gpGm; dlTarget='gpDl'; $('btnProfPdf').click(); };
+  $('gpKaart').onclick=()=>{ sluitGp(); map.fitBounds(L.geoJSON({type:'FeatureCollection',features:gpFeats()}).getBounds(),{padding:[20,20]}); };
+  $('gpVgl').onclick=()=>{ vglL=gpGm; vglR=GP_REGIO()?'zh':'regio'; openVgl(); };
+  if($('gpPdf')) $('gpPdf').onclick=()=>{ $('profGm').value=gpGm; dlTarget='gpDl'; $('btnProfPdf').click(); };
   $('gpNaarBw').onclick=()=>openBw();
   $('gpInhoud').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{ const f=buurten.features.find(x=>x.properties.buurtcode===b.dataset.b); sluitGp();
     map.fitBounds(L.geoJSON(f).getBounds(),{maxZoom:15}); if(nwAan) nwBuurt(f); });
@@ -5295,7 +5320,7 @@ function leesHash(h=location.hash, volledig=false){
   const fire=(id,v)=>{ if($(id).checked!==v){ $(id).checked=v; $(id).dispatchEvent(new Event('change')); } };
   if(!volledig && startInNieuw(q.get('stijl'))) zetStijl(true, true);
   if(q.get('weergave')==='data' && !volledig) zetWeergave(true, true);
-  if(q.get('gemeente') && GM[q.get('gemeente')] && !volledig && nwAan) setTimeout(()=>openGp(q.get('gemeente')),0);
+  if(q.get('gemeente') && (GM[q.get('gemeente')] || q.get('gemeente')==='regio') && !volledig && nwAan) setTimeout(()=>openGp(q.get('gemeente')),0);
   if(q.get('verhaal') && !volledig && nwAan){ const v=q.get('verhaal'); setTimeout(()=>{ openVerhalen(); if(v!=='alle') openVerhaal(v); },0); }
   if(q.get('vergelijk') && !volledig){ const [l,r]=q.get('vergelijk').split('~'); if(vglInfo(l)&&vglInfo(r)){ vglL=l; vglR=r; setTimeout(openVgl,0); } }
   if(q.get('programma') && PROGRAMMAS.some(x=>x.k===q.get('programma'))){ progKeuze=q.get('programma'); renderProg(); }

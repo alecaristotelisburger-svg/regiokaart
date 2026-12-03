@@ -9,7 +9,7 @@ from bronnen import BRONNEN, bron_van, opgehaald
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 v = json.load(open(os.path.join(ROOT, 'tests', 'uit', 'validatie.json')))
-GMS = {'GM0513': 'Gouda', 'GM1892': 'Zuidplas', 'GM1901': 'Bodegraven-Reeuwijk', 'GM1931': 'Krimpenerwaard', 'GM0627': 'Waddinxveen'}
+GMS = {'GM1901': 'Bodegraven-Reeuwijk', 'GM0513': 'Gouda', 'GM1931': 'Krimpenerwaard', 'GM0627': 'Waddinxveen', 'GM1892': 'Zuidplas'}   # alfabetisch
 e = html.escape
 def nl(x, d=1):
     if x is None: return '–'

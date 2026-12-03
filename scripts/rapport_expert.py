@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 e = html.escape
-GMS = {'GM0513': 'Gouda', 'GM1892': 'Zuidplas', 'GM1901': 'Bodegraven-Reeuwijk', 'GM1931': 'Krimpenerwaard', 'GM0627': 'Waddinxveen'}
+GMS = {'GM1901': 'Bodegraven-Reeuwijk', 'GM0513': 'Gouda', 'GM1931': 'Krimpenerwaard', 'GM0627': 'Waddinxveen', 'GM1892': 'Zuidplas'}   # alfabetisch
 # leesbare namen voor gewichten, tellers en noemers (de veldnaam staat in de CSV-kolom 'formule_velden')
 W_NAAM = {'aantal_inwoners': 'inwoners', 'woningvoorraad': 'woningen', 'aantal_huishoudens': 'huishoudens', 'oppervlakte_land_in_ha': 'landoppervlakte (ha)',
           'soc_inw23': 'inwoners 2023', 'soc_inw24': 'inwoners 2024', 'soc_hh23': 'huishoudens 2023', 'soc_jeugd_w': 'inwoners 0–14 jaar (benadering voor jongeren tot 18)',
