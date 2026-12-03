@@ -48,7 +48,7 @@ with sync_playwright() as p:
     ll = pg.evaluate('JSON.stringify(tkItems[2].pts)'); pg.evaluate('map.setZoom(map.getZoom()+1); 0'); pg.wait_for_timeout(600)
     check('zoomen verandert de tekening niet', pg.evaluate('JSON.stringify(tkItems[2].pts)') == ll); pg.evaluate('regioInBeeld(false); 0'); pg.wait_for_timeout(400)
     # gevoeligheid
-    pg.click('[data-tool=selecteer]'); v=pg.evaluate('JSON.stringify(tkItems)'); k=pg.evaluate("(()=>{const q=map.latLngToContainerPoint(L.latLng(...tkItems[1].pts[0])); const r=map.getContainer().getBoundingClientRect(); return [q.x+r.left,q.y+r.top]})()")
+    pg.click('[data-tool=selecteer]'); v=pg.evaluate('JSON.stringify(tkItems)'); k=pg.evaluate("(()=>{const q=map.latLngToContainerPoint(L.latLng(...tkItems[1].pts[0])); const r=map.getContainer().getBoundingClientRect(); const z=zf(); return [q.x*z+r.left,q.y*z+r.top]})()")
     pg.mouse.move(k[0],k[1]); pg.mouse.down(); pg.mouse.move(k[0]+2,k[1]+1); pg.mouse.up(); check('trilling van 2 px verschuift niets', pg.evaluate('JSON.stringify(tkItems)')==v)
     c=pg.evaluate("(()=>{const a=map.latLngToContainerPoint(L.latLng(...tkItems[1].pts[0])), b=map.latLngToContainerPoint(L.latLng(...tkItems[1].pts[1])); const r=map.getContainer().getBoundingClientRect(); return [(a.x+b.x)/2+r.left,(a.y+b.y)/2+r.top]})()")
     pg.mouse.click(c[0],c[1]); check('klik midden in de rechthoek pakt de rechthoek niet', pg.evaluate('tkSel')!=1)
@@ -62,7 +62,7 @@ with sync_playwright() as p:
     check(f'trackpad zoomt even rustig als zonder tekenen ({met} / {zonder})', abs(met-zonder)<=0.25)
     # gum en ongedaan maken
     pg.click('[data-tool=gum]'); a0=n(); pg.mouse.move(600,250); pg.mouse.down(); pg.mouse.move(1200,750,steps=25); pg.mouse.up(); check('gum veegt niet alles weg', n()==a0)
-    pg.click('[data-tool=gum]'); a = n(); pt = pg.evaluate("(()=>{const q=map.latLngToContainerPoint(L.latLng(...tkItems[3].pts[0])); const r=map.getContainer().getBoundingClientRect(); return [q.x+r.left,q.y+r.top]})()")
+    pg.click('[data-tool=gum]'); a = n(); pt = pg.evaluate("(()=>{const q=map.latLngToContainerPoint(L.latLng(...tkItems[3].pts[0])); const r=map.getContainer().getBoundingClientRect(); const z=zf(); return [q.x*z+r.left,q.y*z+r.top]})()")
     pg.mouse.click(pt[0], pt[1]); pg.wait_for_timeout(100); check('gum wist de pijl', n() == a - 1)
     pg.keyboard.press('Meta+z'); pg.wait_for_timeout(100); check('ongedaan maken zet hem terug', n() == a)
     # bewaren in de browser
