@@ -4,8 +4,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 {{STIJL}}
 <style>
-  /* aanvullingen voor de expertpagina */
-  .pagina{max-width:1040px}
+  /* aanvullingen voor de expertpagina: alles even breed, iets grotere en dikkere letter (3-12-2026, op verzoek) */
+  .pagina{max-width:1080px}
+  .lees{max-width:none}
+  body{font:500 17px/1.65 var(--romp);color:var(--tekst)}
+  :root{--zacht:#55475a}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --zacht:#d2c3cf } }
+  :root[data-theme="dark"]{ --zacht:#d2c3cf }
+  .intro{font-size:19px} p,li{max-width:none}
+  b,strong{font-weight:600}
+  .fijn{font-size:13.5px;font-weight:500}
+  td{font-size:14.5px} th{font-size:12.5px}
+  h3{font-size:18.5px}
+  .kaartjes.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kaartje p{margin:0}
+  .kaartje{overflow-wrap:break-word;hyphens:auto}
+  .kaartjes.vier .kaartje{font-size:15.5px}
+  .inhoud{columns:3}
   code{font:13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;background:var(--vlak);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
   pre{background:var(--vlak);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;margin:10px 0 16px}
   pre code{background:none;padding:0}
@@ -17,7 +32,7 @@
   .stap span{font-size:13px;color:var(--zacht);display:block;overflow-wrap:anywhere}
   .stap:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--magenta);font-weight:700}
   .formule{font:15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;background:var(--vlak);border-left:3px solid var(--paars);border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0 14px;overflow-x:auto;white-space:nowrap}
-  .kaartjes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+  .kaartjes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
   .kaartje{border:1px solid var(--lijn);border-radius:10px;padding:14px 16px;min-width:0}
   .kaartje h3{margin-top:0}
   .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
@@ -30,7 +45,8 @@
   #bronTabel th:nth-child(1){width:22%} #bronTabel th:nth-child(2){width:36%} #bronTabel th:nth-child(3){width:26%} #bronTabel th:nth-child(4){width:16%}
   #woordTabel td, #bronTabel td{overflow-wrap:anywhere}
   #woordTabel .fijn, #bronTabel .fijn{white-space:normal}
-  @media (max-width:760px){ .stroom,.kaartjes,.dl{grid-template-columns:1fr} .stap:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:none} .inhoud{columns:1} }
+  @media (max-width:980px){ .kaartjes.vier{grid-template-columns:repeat(2,minmax(0,1fr))} .inhoud{columns:2} }
+  @media (max-width:760px){ .stroom,.kaartjes,.kaartjes.vier,.dl{grid-template-columns:1fr} .stap:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:none} .inhoud{columns:1} }
 </style>
 <main class="pagina">
   <div class="lees">
@@ -80,11 +96,11 @@
     <p>De broncode van de pagina staat in <code>src/src.html</code>. Elk thema is daar één regel in de lijst <code>THEMES</code>: sleutel, naam, groep, opmaak, rekenregel (<code>agg</code>), jaar en toelichting. Het gegevenswoordenboek hieronder is uit die lijst gemaakt.</p>
 
     <h2 id="gebieden">2. Gebieden en sleutels</h2>
-    <div class="kaartjes">
+    <div class="kaartjes vier">
       <div class="kaartje"><h3>Buurt</h3><p>Sleutel <code>buurtcode</code> (CBS, bijv. <code>BU05130101</code>). Buurtindeling {{KJ}}: {{N_BUURT}} buurten. Nieuw in {{KJ}}: {{NIEUWE_BUURTEN}}. Grenzen vereenvoudigd (enkele meters) voor de bestandsgrootte; gebruik ze niet voor oppervlakteberekeningen.</p></div>
       <div class="kaartje"><h3>Gemeente</h3><p><code>gemeentecode</code>: GM0513 Gouda, GM0627 Waddinxveen, GM1892 Zuidplas, GM1901 Bodegraven-Reeuwijk, GM1931 Krimpenerwaard.</p></div>
       <div class="kaartje"><h3>Regio</h3><p>De vijf gemeenten samen. Geen officiële CBS-indeling: de kaart rekent de regio uit de vijf gemeentecijfers, met dezelfde regel als Zuid-Holland en Nederland.</p></div>
-      <div class="kaartje"><h3>Zuid-Holland en Nederland</h3><p>Uit de cijfers van alle gemeenten. Zuid-Holland = de gemeenten waarvan een punt binnen de gemeente in de provinciegrens van 2024 ligt. Nederland is uit alle gemeenten berekend en, waar het CBS een landcijfer publiceert, daartegen gecontroleerd. Alleen voor de omgevingsadressendichtheid, die niet optelbaar is, staat het officiële CBS-cijfer zelf.</p></div>
+      <div class="kaartje"><h3>Zuid-Holland en Nederland</h3><p>Berekend uit de cijfers van alle gemeenten. Zuid-Holland: de gemeenten binnen de provinciegrens van 2024. Nederland is gecontroleerd tegen het officiële landcijfer; voor de adressendichtheid, die niet optelbaar is, staat dat landcijfer zelf op de kaart.</p></div>
     </div>
     <p>Het <b>jaar verschilt per thema</b>. Het CBS vult de Kerncijfers Wijken en Buurten per jaargang in stappen: eerst bevolking en wonen, later inkomen, zorg en afstanden. De kaart neemt per kenmerk het nieuwste jaar dat voor de buurten in de regio gevuld is ({{KJ}}, anders het jaar ervoor). Het jaar per thema staat in het woordenboek en in <code>data/kwb_jaar.json</code>.</p>
 
