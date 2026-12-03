@@ -29,7 +29,12 @@ with sync_playwright() as p:
         buurtsom:Object.fromEntries(Object.keys(GM).map(c=>[c, t.trend ? null : themeValue(gmFeats(c), t, false)])),
         regio: t.trend ? trendWaarde(null, t.key.slice(3)) : gebiedWaarde('regio', t, false),
         nl: DATA.ref && DATA.ref.nl ? (DATA.ref.nl[t.key] ?? null) : null, zh: DATA.ref && DATA.ref.zh ? (DATA.ref.zh[t.key] ?? null) : null,
-        nb: buurten.features.filter(f=>{ const v=f.properties[t.key]; return v!=null && v>-99990; }).length}))""")
+        nb: buurten.features.filter(f=>{ const v=f.properties[t.key]; return v!=null && v>-99990; }).length,
+        negok: isTr(t.key), negweg: buurten.features.filter(f=>{ const v=f.properties[t.key]; return typeof v==='number' && v<0 && v>-99990 && cleanK(f.properties,t.key)===null; }).length,
+        pct: (()=>{ try{ return /%/.test(t.fmt(50)); }catch(e){ return false; } })(), eenheid: (()=>{ try{ return t.fmt(1234.5); }catch(e){ return ''; } })(),
+        officieel: Object.fromEntries(Object.keys(GM).map(c=>[c, !!(GEBIED[c] && !t.trend && (t.key in GEBIED[c]))])),
+        buurt: t.trend ? null : buurten.features.map(f=>{ const p=f.properties, a=t.agg||{}; return {c:p.buurtcode, n:p.buurtnaam, g:p.gemeentecode, inw:clean(p.aantal_inwoners),
+          v:cleanK(p,t.key), w:a.w?clean(p[a.w]):null, num:a.num?clean(p[a.num]):null, den:a.den?clean(p[a.den]):null}; })}))""")
     totaal_buurten = pg.evaluate('buurten.features.length')
     b.close()
 K = {t['key']: t for t in kaart}
@@ -86,7 +91,9 @@ for k, veld in PCT.items():
     bronnaam[k] = f'CBS {j}, berekend uit de aantallen per gemeente (PDOK rondt het percentage af)'
 # afgeleid in buurt_props
 for k, (teller, noemer, f) in {'bedrijven_per_1000_inwoners': ('aantal_bedrijfsvestigingen', 'aantal_inwoners', 1000),
-                               'nieuwbouw_per_1000_woningen': ('aantal_nieuwbouwwoningen', 'woningvoorraad', 1000)}.items():
+                               'nieuwbouw_per_1000_woningen': ('aantal_nieuwbouw_woningen', 'woningvoorraad', 1000),
+                               'ww_per_1000': ('aantal_personen_met_een_ww_uitkering_totaal', 'aantal_inwoners', 1000),
+                               'bijstand_per_1000': ('aantal_personen_met_een_alg_bijstandsuitkering_tot', 'aantal_inwoners', 1000)}.items():
     for c in list(GMS) + ['NL']:
         a, n = off[teller].get(c), off[noemer].get(c)
         if a is not None and n: off[k][c] = a / n * f
@@ -106,6 +113,8 @@ GGD = {'GoedErvarenGezondheid_4': 'ggd_gezond', 'HoogRisicoAngststoornisOfDepres
        'MoeiteMetRondkomen_32': 'ggd_rondkomen', 'Overgewicht_33': 'ggd_overgewicht', 'RooktTabak_35': 'ggd_roken', 'VoldoetAanDeBeweegrichtlijn_40': 'ggd_bewegen',
        'ErnstigeGeluidhinderWegverkeer_45': 'ggd_geluid', 'TevredenMetDeWoonomgeving_57': 'ggd_woonomgeving', 'KanGoedVerkoelingVindenBinnen_59': 'ggd_verkoeling'}
 gg = {code(r): r for r in B('rivm-ggd-gezondheid-2024')['g'] + NLOFF['50150NED']}
+GGD.update({'EenOfMeerLangdurigeAandoeningen_5': 'ggd_langdurig', 'MatigVeelRegieOverHetEigenLeven_24': 'ggd_regie', 'HogeVeerkracht_23': 'ggd_veerkracht',
+            'KrijgtSteunVanAnderen_29': 'ggd_steun', 'TevredenMetDeWoning_56': 'ggd_woning', 'TevredenMetHetGroenInDeOmgeving_58': 'ggd_groen'})
 for veld, k in GGD.items():
     for c in list(GMS) + ['NL']:
         v = getal((gg.get(c) or {}).get(veld))
@@ -177,8 +186,58 @@ for t in kaart:
     rij['slechtst'] = 'groot' if 'groot' in oo else 'klein' if 'klein' in oo else 'gelijk' if oo else None
     uit.append(rij)
 niet = [t['key'] for t in kaart if t['key'] not in {r['key'] for r in uit}]
+
+# ---------- 4. interne controles (voor álle thema's, vooral voor de thema's zonder officieel gemeentecijfer) ----------
+#  a. herberekening: het gemeente- en regiocijfer opnieuw uitgerekend in Python uit de buurtwaarden, met de regel uit spec.json
+#     (som / gewogen gemiddelde / teller-noemer), onafhankelijk van de JavaScript in de pagina;
+#  b. bereik: percentages tussen 0 en 100, geen negatieve aantallen, afstanden of minuten (veranderingen mogen negatief zijn);
+#  c. dekking: hoeveel buurten met minstens 50 inwoners een waarde hebben;
+#  d. uitschieters: buurtwaarden (buurten vanaf 100 inwoners) verder dan 3 x de interkwartielafstand buiten het middenveld.
+def herreken(rows, agg):
+    t = agg.get('type')
+    if t == 'sum':
+        v = [r['v'] for r in rows if r['v'] is not None]; return sum(v) if v else None
+    if t == 'w':
+        a = [(r['v'], r['w']) for r in rows if r['v'] is not None and r['w']]; w = sum(x[1] for x in a); return sum(x * y for x, y in a) / w if w else None
+    if t == 'ratio':
+        a = [(r['num'], r['den']) for r in rows if r['num'] is not None and r['den']]; d = sum(x[1] for x in a); return sum(x[0] for x in a) / d * agg.get('mult', 1) if d else None
+    return None
+def kwartiel(v, q):
+    v = sorted(v); i = (len(v) - 1) * q; lo = int(i); return v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (i - lo)
+intern = {}
+for t in kaart:
+    k, rows = t['key'], t.get('buurt')
+    r = {'herrekend': None, 'herrekend_ok': None, 'bereik_ok': True, 'bereik': '', 'dekking': None, 'uitschieters': []}
+    if rows:
+        agg = t['agg'] or {}
+        verschil = []
+        for c in GMS:
+            if t['officieel'].get(c): continue          # gemeentecijfer komt van de bron (zie hierboven), niet uit de buurten
+            h, kw = herreken([x for x in rows if x['g'] == c], agg), t['gm'][c]
+            if h is None and kw is None: continue
+            verschil.append(abs((h or 0) - (kw or 0)) <= max(1e-6, 1e-6 * abs(kw or 1)) if (h is not None and kw is not None) else False)
+        if not any(t['officieel'].values()):
+            h, kw = herreken(rows, agg), t['regio']
+            if h is not None or kw is not None: verschil.append(h is not None and kw is not None and abs(h - kw) <= max(1e-6, 1e-6 * abs(kw)))
+        if verschil: r['herrekend'] = len(verschil); r['herrekend_ok'] = all(verschil)
+        vals = [x['v'] for x in rows if x['v'] is not None]
+        neg_ok = t['negok']   # thema's die negatief mogen zijn (isTr in de pagina)
+        if k == 'bereik_ov_tr': t['pct'] = False   # verandering in procenten: mag negatief en boven 100
+        if t.get('negweg'): r['bereik_ok'] = False; r['bereik'] = f"{t['negweg']} negatieve bronwaarden vallen weg"
+        elif t['pct'] and any(v < -1e-9 or v > 100 + 1e-9 for v in vals): r['bereik_ok'] = False; r['bereik'] = 'percentage buiten 0–100'
+        elif not neg_ok and any(v < -1e-9 for v in vals): r['bereik_ok'] = False; r['bereik'] = 'negatieve waarde'
+        groot = [x for x in rows if (x['inw'] or 0) >= 50]
+        r['dekking'] = [sum(1 for x in groot if x['v'] is not None), len(groot)]
+        bv = [x for x in rows if x['v'] is not None and (x['inw'] or 0) >= 100]
+        if len(bv) >= 20 and not t['agg'].get('type') == 'sum':
+            q1, q3 = kwartiel([x['v'] for x in bv], .25), kwartiel([x['v'] for x in bv], .75); iqr = q3 - q1
+            if iqr > 0:
+                r['uitschieters'] = [{'buurt': x['n'], 'gemeente': GMS.get(x['g'], x['g']), 'waarde': x['v']} for x in sorted(bv, key=lambda x: -abs(x['v'] - (q1 + q3) / 2))
+                                     if x['v'] > q3 + 3 * iqr or x['v'] < q1 - 3 * iqr][:5]
+    intern[k] = r
 os.makedirs(P('tests', 'uit'), exist_ok=True)
-json.dump({'gecontroleerd': uit, 'niet_te_controleren': niet, 'buurten': totaal_buurten, 'kaart': kaart}, open(P('tests', 'uit', 'validatie.json'), 'w'), ensure_ascii=False, indent=1)
+for t in kaart: t.pop('buurt', None)
+json.dump({'gecontroleerd': uit, 'niet_te_controleren': niet, 'intern': intern, 'buurten': totaal_buurten, 'kaart': kaart}, open(P('tests', 'uit', 'validatie.json'), 'w'), ensure_ascii=False, indent=1)
 
 tel = collections.Counter(r['slechtst'] for r in uit)
 oud = collections.Counter(('groot' if any(g['oordeel_buurtsom']=='groot' for g in r['gemeenten'].values()) else 'klein' if any(g['oordeel_buurtsom']=='klein' for g in r['gemeenten'].values()) else 'gelijk') for r in uit)
@@ -191,3 +250,7 @@ for r in sorted(uit, key=lambda r: {'groot': 0, 'klein': 1, 'gelijk': 2}.get(r['
     for c, g in r['gemeenten'].items(): print(f"   {GMS[c]:20} kaart {f(g['kaart']):>10}  officieel {f(g['officieel']):>10}  {g['oordeel']}")
     if r['nl']: print(f"   {'Nederland':20} kaart {f(r['nl']['kaart']):>10}  officieel {f(r['nl']['officieel']):>10}  {r['nl']['oordeel']}")
 print('\nniet te controleren:', niet)
+ti = [k for k, r in intern.items() if r['herrekend']]
+print(f"\nherberekening: {sum(1 for k in ti if intern[k]['herrekend_ok'])} van {len(ti)} thema's gelijk", [k for k in ti if not intern[k]['herrekend_ok']])
+print('bereik niet in orde:', {k: r['bereik'] for k, r in intern.items() if not r['bereik_ok']})
+print('thema\'s met uitschieters:', {k: [u['buurt'] for u in r['uitschieters']] for k, r in intern.items() if r['uitschieters']})

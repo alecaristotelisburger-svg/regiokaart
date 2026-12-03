@@ -1533,6 +1533,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   .popklein{margin:6px 0 4px;padding:6px 8px;background:#fff4e5;border-left:3px solid #fc7c00;border-radius:4px;font-size:12.5px;line-height:1.35;color:#5a3b00}
   .kl-n{font-size:12px;line-height:1.3;color:var(--muted);margin-top:5px;max-width:210px}
   .bronkwal{margin:0 0 8px;line-height:1.45}
+  .data-info{padding-bottom:22px}
+  .data-info .note{margin:0 0 10px}
+  .data-knop{display:block;text-align:center;text-decoration:none;margin:0 0 8px}
+  .data-knop:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
   .klapmeer{margin-top:8px;font-size:12.5px;padding:6px 11px;border-radius:7px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   /* ---------- Dataweergave (alleen computer): kaart over de hele breedte, databalk onderaan ---------- */
@@ -2410,7 +2414,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <section class="klap" id="klapBron">
       <h2><button class="klapkop" aria-expanded="false" aria-controls="klapBronIn">Bronnen <span class="pijl" aria-hidden="true">▾</span></button></h2>
       <div class="klap-in" id="klapBronIn">
-      <p class="note bronkwal"><b>Kloppen de cijfers?</b> De gemeentecijfers zijn gecontroleerd tegen wat het CBS, de GGD en de politie zelf per gemeente publiceren: alle 80 controleerbare thema’s zijn gelijk (op de afronding na). Gemeente, regio, Zuid-Holland en Nederland zijn op dezelfde manier berekend, dus onderling vergelijkbaar. Let op: de jaren verschillen per thema (zie de toelichting), heel kleine buurten geven onzekere percentages, en de buurtkleuren zijn relatief binnen de regio. Data uit OpenStreetMap is niet volledig. <a href="https://alecaristotelisburger-svg.github.io/regiokaart/rapporten/datakwaliteit.html" target="_blank" rel="noopener">Lees het controlerapport</a>.</p>
+      <p class="note bronkwal"><b>Kloppen de cijfers?</b> De gemeentecijfers zijn gecontroleerd tegen wat het CBS, de GGD en de politie zelf per gemeente publiceren: alle 89 controleerbare thema’s zijn gelijk (op de afronding na); de overige thema’s zijn op andere manieren nagerekend. Gemeente, regio, Zuid-Holland en Nederland zijn op dezelfde manier berekend, dus onderling vergelijkbaar. Let op: de jaren verschillen per thema (zie de toelichting), heel kleine buurten geven onzekere percentages, en de buurtkleuren zijn relatief binnen de regio. Data uit OpenStreetMap is niet volledig. <a href="https://alecaristotelisburger-svg.github.io/regiokaart/rapporten/datakwaliteit.html" target="_blank" rel="noopener">Bekijk de datacheck</a>.</p>
       <ul class="src">
         <li>Buurtcijfers en grenzen: CBS Kerncijfers Wijken en Buurten <span class="kwbjaren"></span> (CBS StatLine en PDOK, CC BY 4.0); per thema staat het jaar in de toelichting</li>
         <li>Hoogte: AHN, Rijkswaterstaat, via PDOK (CC0)</li>
@@ -2444,6 +2448,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <p class="note">De buurtcijfers zitten in de pagina zelf. Achtergrondkaart, satelliet, NAP-hoogte, klimaatkaarten en bouwjaar worden live opgehaald bij de bron.</p>
       </div>
       <button class="btn klapmeer" aria-controls="klapBronIn">Toon alles</button>
+    </section>
+
+    <section id="secDataInfo" class="data-info" aria-labelledby="dataInfoKop">
+      <h2 id="dataInfoKop">Over de data</h2>
+      <p class="note">Hoe betrouwbaar zijn de cijfers, en hoe zijn ze gemaakt?</p>
+      <a class="btn data-knop" href="https://alecaristotelisburger-svg.github.io/regiokaart/rapporten/datakwaliteit.html" target="_blank" rel="noopener">Kloppen de cijfers? Bekijk de datacheck</a>
+      <a class="btn licht data-knop" href="https://alecaristotelisburger-svg.github.io/regiokaart/rapporten/data-expert.html" target="_blank" rel="noopener">Voor de data-expert</a>
     </section>
   </aside>
   <div id="map"></div>
@@ -2646,7 +2657,10 @@ for(const i of TREND.ind){
     note:(i.key==='gemiddelde_woningwaarde' ? 'Procentuele verandering van de gemiddelde WOZ-waarde' : wat)+` tussen ${TJ} en ${KJ} (CBS, peildatum 1 januari). Alleen buurten waarvan de grens niet veranderde (${N_VERGELIJKBAAR} van de ${NB}); buurten met weinig inwoners of woningen vallen af. Grijs: geen vergelijking mogelijk.${i.soort==='pp'?' Het CBS rondt de aandelen per buurt af op hele procenten, dus een verschil van 1 procentpunt telt als vrijwel gelijk.':''}`});
 }
 for(const f of DATA.buurten.features){ const tr=TREND.buurt[f.properties.buurtcode]; if(!tr) continue; f.properties.tr_ok=true; for(const k in tr) f.properties['tr_'+k]=tr[k]; }
-const isTr = k => k.startsWith('tr_') || k.startsWith('eigen_') || k.startsWith('lbm_');  // waarden mogen negatief zijn
+// thema's waarvan de waarde negatief mag zijn (anders maakt clean() er 'geen waarde' van): veranderingen, eigen data,
+// Leefbaarometer (afwijking van NL), SES-score (0 = gemiddelde) en de verandering van het aantal banen per OV
+const NEG_OK = new Set(['ses_totaal','bereik_ov_tr']);
+const isTr = k => k.startsWith('tr_') || k.startsWith('eigen_') || k.startsWith('lbm_') || NEG_OK.has(k);
 // zoals clean(), maar veranderingen mogen negatief zijn
 const cleanK = (p,k) => isTr(k) ? (typeof p[k]==='number' ? p[k] : null) : clean(p[k]);
 const baseSpec = k => ({key:k, ...((DATA.spec[k]&&DATA.spec[k].agg)||{type:'sum'})});
@@ -2789,6 +2803,10 @@ if(DATA.prov && DATA.prov.buurt){ for(const f of DATA.buurten.features){ const x
   for(const [na, items] of Object.entries(EXTRA5)){ const i=THEMES.findIndex(t=>t.key===na); THEMES.splice(i<0?THEMES.length:i+1, 0, ...items); }
 }
 if(DATA.ref) for(const d of [DATA.gezondheid, DATA.politie, DATA.statline, DATA.bwextra]){ Object.assign(DATA.ref.zh, d.ref.zh); Object.assign(DATA.ref.nl, d.ref.nl); }
+// jaar van de cijfers voor thema's die het niet zelf meekrijgen (staat in Vergelijken, de grafiek en de downloads)
+{ const J = k => /^soc_(wmo|jeugdzorg|armoede)/.test(k) ? 2024 : /^soc_(laag_inkomen|inkomen)/.test(k) ? 2023 : k.startsWith('ggd_') ? 2024
+    : k.startsWith('pol_') ? 2025 : k.startsWith('sl_') ? 2024 : k.startsWith('lbm_') ? LBM_J : k==='ong_aantal' ? '2022–2024' : null;
+  for(const t of THEMES) if(!t.jaar && !t.trend){ const j=J(t.key); if(j) t.jaar=j; } }
 
 // verandering voor een gemeente (code 'GM0513') of de hele regio (null): huidig jaar uit de buurten, basisjaar uit trend.json
 function trendWaarde(code, k){
@@ -5157,7 +5175,7 @@ function breekTekst(c, txt, max){ const out=[]; let r=''; for(const w of txt.spl
 async function maakNotaKaart(){
   const F=NK_FORMATEN[$('nkFormaat').value], s=2, t=currentTheme();
   const titel = $('nkTitel').value.trim() || (themed() ? t.label+' per buurt' : 'Regio Midden-Holland');
-  const sub = [themed() ? (t.trend ? `Verandering ${TJ}–${KJ}` : (t.jaar ? 'CBS '+t.jaar : '')) : '', 'Regio Midden-Holland', today()].filter(Boolean).join(' · ');
+  const sub = [themed() ? (t.trend ? `Verandering ${TJ}–${KJ}` : (t.jaar ? 'cijfers '+t.jaar : '')) : '', 'Regio Midden-Holland', today()].filter(Boolean).join(' · ');
   let tilesNote='';
   const kaart = await kaartOpFormaat(F.w, F.h, $('nkRegio').checked, ()=>{
     let k=mapToCanvas(s,true); try{ k.toDataURL('image/png').length; }catch(e){ k=mapToCanvas(s,false); tilesNote=' De achtergrondkaart kon niet worden meegenomen.'; }
@@ -5783,7 +5801,7 @@ function nwBouwPanelen(){
   $('nwPres').onclick=()=>{ nwPaneel(null); $('btnPresenteren').click(); };
   $('nwLink').onclick=()=>$('btnDeel').click();
   vak('info').innerHTML=`<p class="nw-intro">Bodegraven-Reeuwijk, Gouda, Krimpenerwaard, Waddinxveen en Zuidplas. Kies een thema en klik op een buurt voor de kerncijfers.</p>`;
-  nwVerplaats($('status'), vak('info')); nwVerplaats($('klapBron'), vak('info'));
+  nwVerplaats($('status'), vak('info')); nwVerplaats($('klapBron'), vak('info')); nwVerplaats($('secDataInfo'), vak('info'));
   vak('info').querySelector('.nw-intro').insertAdjacentHTML('afterend', `<section class="nw-oudblok"><h2>Weergave</h2><p class="note" style="margin:0 0 8px">Liever de vertrouwde weergave met het paneel links? Je keuze wordt in deze browser onthouden.</p><button type="button" class="btn licht" id="nwOud">Terug naar de oude weergave</button></section>`);
   $('nwOud').onclick=()=>{ stijlOnthouden('oud'); zetStijl(false); };
   nwVerplaats($('zoek'), $('nwZoekVak')); nwVerplaats($('zoekRes'), $('nwZoekVak'));
