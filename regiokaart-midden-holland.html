@@ -5898,7 +5898,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && nwAan && nwOpen
 if(MOBIEL) $('btnNieuw').hidden=true;
 
 /* ---------- Gemeentepagina (nieuwe huisstijl, 29-11-2026): één pagina per gemeente ---------- */
-let gpGm='GM0513';
+let gpGm='regio';   // zonder keuze opent de gemeentepagina op de regio
 const GP_VOLG=[...Object.keys(GM), 'regio'];   // gemeenten alfabetisch (zoals in Vergelijken), de regio achteraan
 const GP_REGIO = () => gpGm==='regio';
 const GP_NAAM = g => g==='regio' ? 'Regio Midden-Holland' : GM[g];
