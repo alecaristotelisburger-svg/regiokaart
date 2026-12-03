@@ -41,7 +41,14 @@
   tr.grp td{font:600 12px var(--romp);letter-spacing:.08em;text-transform:uppercase;color:var(--paars);background:var(--vlak);padding:8px 10px}
   td.bron{color:var(--zacht);font-size:13px} .jaar{display:inline-block;margin-left:6px;font-size:11.5px;color:var(--zacht);border:1px solid var(--lijn);border-radius:8px;padding:0 6px}
   .chip{display:inline-block;font:600 12px var(--romp);border-radius:10px;padding:1px 8px;white-space:nowrap}
-  .chip.ok{background:var(--okvlak);color:var(--ok)} .chip.let{background:var(--letvlak);color:var(--let)}
+  .chip.ok{background:var(--okvlak);color:var(--ok)} .chip.let{background:var(--letvlak);color:var(--let)} .chip.uit{background:var(--vlak);color:var(--paars)}
+  .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 8px;border-top:1px solid var(--lijn);padding-top:18px}
+  .strip div{min-width:0} .strip .groot{font-size:36px} .strip .l{font-size:13.5px;color:var(--zacht)}
+  .knop{display:inline-block;margin-top:6px;padding:9px 16px;border-radius:8px;background:var(--paars);color:var(--bg);font:600 15px var(--romp);text-decoration:none}
+  .knop:hover{opacity:.9}
+  #alleThemas table{table-layout:fixed;min-width:760px}
+  #alleThemas th:nth-child(1){width:24%} #alleThemas th:nth-child(2){width:22%} #alleThemas th:nth-child(3){width:24%} #alleThemas th:nth-child(4){width:10%} #alleThemas th:nth-child(5){width:20%}
+  #alleThemas .fijn{white-space:normal} #alleThemas td{overflow-wrap:anywhere}
   .fijn{font-size:12.5px;color:var(--zacht);white-space:nowrap}
   details{border:1px solid var(--lijn);border-radius:10px;padding:4px 14px;margin:14px 0}
   summary{cursor:pointer;font:600 15px var(--romp);color:var(--paars);padding:8px 0}
@@ -52,7 +59,7 @@
   .valkuilen b{font-family:var(--kop);font-size:16.5px} .valkuilen span.t{font-size:14.5px;color:var(--tekst);min-width:0}
   ol.stappen{padding-left:22px} ol.stappen li{margin-bottom:6px}
   .voet{margin-top:48px;padding-top:14px;border-top:1px solid var(--lijn);font-size:13px;color:var(--zacht)}
-  @media (max-width:700px){ .antwoorden{grid-template-columns:1fr} .groot{font-size:36px} }
+  @media (max-width:700px){ .antwoorden,.strip{grid-template-columns:1fr} .groot{font-size:36px} }
 </style>
 <main class="pagina">
   <div class="lees">
@@ -66,11 +73,21 @@
     <div class="antwoord"><p class="v">Kun je het vergelijken?</p><p class="a">Ja, met één kanttekening</p><p>Gemeenten, regio, Zuid-Holland en Nederland zijn op precies dezelfde manier berekend. Let wel op het jaar: dat verschilt per thema (2023 tot 2025).</p></div>
     <div class="antwoord"><p class="v">Is er iets misleidend?</p><p class="a">Een paar valkuilen</p><p>Vooral bij heel kleine buurten en bij de kleuren op de kaart. De kaart waarschuwt daar nu zelf voor. Zie de lijst hieronder.</p></div>
   </div>
+  <div class="strip" aria-label="Alle thema's gecontroleerd">
+    <div><div class="groot">{{GELIJK}}<span style="font-size:.5em"> / {{N}}</span></div><div class="l">thema’s gelijk aan het officiële gemeentecijfer van de bron</div></div>
+    <div><div class="groot">{{HERR_OK}}<span style="font-size:.5em"> / {{HERR_N}}</span></div><div class="l">thema’s opnieuw uitgerekend uit de buurten: gelijk aan de kaart</div></div>
+    <div><div class="groot">{{ALLE}}</div><div class="l">thema’s nagekeken op bereik, dekking en opvallende buurten</div></div>
+  </div>
 
   <div class="lees">
     <h2>Wat we hebben gecontroleerd</h2>
-    <p>Voor elk thema waarvoor de bron zelf een gemeentecijfer publiceert, is het getal op de kaart naast het officiële getal gelegd. Het gaat om de CBS Kerncijfers Wijken en Buurten (2024 en 2025), CBS-cijfers over sociaal domein, opleiding en energie, de Gezondheidsmonitor van GGD en RIVM, en de geregistreerde misdrijven en overlast van de politie. Dat zijn {{N}} thema’s, voor alle vijf gemeenten en, waar het CBS een landelijk cijfer heeft, ook voor Nederland.</p>
-    <p>Een getal telt als gelijk als het verschil binnen de afronding van het officiële cijfer valt. Een voorbeeld: het CBS publiceert ‘21%’, de kaart rekent met 20,7%.</p>
+    <p>De kaart heeft {{ALLE}} thema’s. Elk thema is op minstens één manier gecontroleerd, de meeste op meer manieren.</p>
+    <h3>1. Gelijk aan de bron ({{N}} thema’s)</h3>
+    <p>Voor elk thema waarvoor de bron zelf een gemeentecijfer publiceert, is het getal op de kaart naast het officiële getal gelegd. Het gaat om de CBS Kerncijfers Wijken en Buurten (2024 en 2025), CBS-cijfers over sociaal domein, opleiding en energie, de Gezondheidsmonitor van GGD en RIVM, en de geregistreerde misdrijven en overlast van de politie. Dat gebeurt voor alle vijf gemeenten en, waar het CBS een landelijk cijfer heeft, ook voor Nederland. Een getal telt als gelijk als het verschil binnen de afronding van het officiële cijfer valt. Een voorbeeld: het CBS publiceert ‘21%’, de kaart rekent met 20,7%.</p>
+    <h3>2. Opnieuw uitgerekend ({{HERR_N}} thema’s)</h3>
+    <p>Waar de kaart een gemeente- of regiocijfer zelf uit de buurten optelt, rekent een apart script dat nog eens na, met dezelfde rekenregel (optellen, wegen naar inwoners, woningen of huishoudens, of teller gedeeld door noemer). Zo vangen we fouten in de berekening in de kaart zelf. Resultaat: {{HERR_OK}} van {{HERR_N}} gelijk.</p>
+    <h3>3. Kan het wel? (alle {{ALLE}} thema’s)</h3>
+    <p>Per buurt: liggen percentages tussen 0 en 100 en zijn aantallen, afstanden en minuten niet negatief? Hoeveel buurten met minstens 50 inwoners hebben een waarde? En welke buurten wijken sterk af van de rest? {{BEREIK}} Bij {{UITSCHIETERS}} thema’s vallen één of meer buurten op. Dat zijn vrijwel altijd verklaarbare gevallen: bedrijventerreinen, recreatieparken, nieuwbouwwijken en heel kleine buurten. Ze staan in de tabel onderaan, zodat je ze kunt nalopen.</p>
 
     <h2>Wat we vonden en hebben verbeterd</h2>
     <p>Eerst rekende de kaart de gemeentecijfers zelf uit, door alle buurten van een gemeente op te tellen. Dat lijkt logisch, maar het CBS rondt buurtcijfers af op vijftallen en houdt kleine buurten geheim. Opgeteld wijkt dat soms enkele procenten af van het echte gemeentecijfer.</p>
@@ -88,16 +105,26 @@
     <p>Er is ook een fout in Zuid-Holland en Nederland hersteld. PDOK rondt het aandeel inwoners per herkomst per gemeente af op vijftallen (70%, 75%, 80%). De provincie- en landcijfers werden daaruit berekend. Nu komen ze uit de echte CBS-aantallen. Een voorbeeld: Europese herkomst in Zuid-Holland stond op 11,4% en is nu 10,7%.</p>
     <p>De laatste afwijking zat in de adressendichtheid van Nederland: 2.117 op de kaart tegen 2.082 bij het CBS. Dat cijfer kun je niet optellen over gemeenten, omdat het CBS het per adres berekent. Voor Nederland staat nu het officiële CBS-cijfer op de kaart.</p>
 
-    <details>
-      <summary>Alle {{N}} gecontroleerde thema’s</summary>
-      <div class="tabelvak"><table>
-        <thead><tr><th>Thema</th><th>Vergeleken met</th><th>Resultaat</th></tr></thead>
-        <tbody>{{TABEL}}</tbody>
-      </table></div>
-    </details>
-
-    <h3>Niet automatisch te controleren ({{NIET_N}} thema’s)</h3>
+    <h2>Thema’s zonder officieel gemeentecijfer ({{NIET_N}})</h2>
+    <p>Voor deze thema’s bestaat geen gemeentecijfer van de bron om mee te vergelijken. Ze zijn wel gecontroleerd met de tweede en derde controle hierboven: {{HERR_ZONDER}} ervan zijn opnieuw uitgerekend uit de buurten, en alle zijn nagekeken op bereik en dekking.</p>
     <ul>{{NIET}}</ul>
+
+    <h2>Hoe actueel is de data?</h2>
+    <p>Elke bron heeft een eigen jaar en een eigen ritme. Bij elk thema in de kaart staat het jaar. Hieronder per bron wanneer de gegevens voor het laatst zijn opgehaald en hoe vaak er nieuwe cijfers komen.</p>
+  </div>
+  <div class="tabelvak"><table>
+    <thead><tr><th>Bron</th><th>Jaar van de cijfers</th><th class="num">Opgehaald</th><th>Nieuwe cijfers</th></tr></thead>
+    <tbody>{{ACTUEEL}}</tbody>
+  </table></div>
+  <div class="lees">
+    <h2>Alle {{ALLE}} thema’s met hun controle</h2>
+    <p>‘Buurten’: hoeveel van de buurten met minstens 50 inwoners een waarde hebben (staat er ‘per gemeente’, dan bestaat het thema alleen per gemeente). ‘Opvallend’: buurten vanaf 100 inwoners die sterk afwijken van de rest; meestal verklaarbaar.</p>
+  </div>
+  <div class="tabelvak" id="alleThemas"><table>
+    <thead><tr><th>Thema</th><th>Bron</th><th>Controle</th><th class="num">Buurten</th><th>Opvallend</th></tr></thead>
+    <tbody>{{TABEL}}</tbody>
+  </table></div>
+  <div class="lees">
 
     <h2>Waar je op moet letten</h2>
   </div>
@@ -122,6 +149,8 @@
       <li>Kijk naar het jaar: dat staat bij elk thema in de kaart.</li>
     </ol>
     <p>De controle is een script in het project (<code>scripts/valideer.py</code>). Het draait opnieuw na elke verversing van de data, zodat een fout niet ongemerkt op de website komt.</p>
+    <p>Wil je precies weten hoe de kaart de data ophaalt en uitrekent? Dat staat op de pagina voor de data-expert, met alle bronnen, formules en de data als download.</p>
+    <p><a class="knop" href="data-expert.html">Voor de data-expert</a></p>
     <p class="voet">Regiokaart Midden-Holland · controle van {{DATUM}} · <a href="https://alecaristotelisburger-svg.github.io/regiokaart/" rel="noopener">naar de kaart</a></p>
   </div>
 </main>
