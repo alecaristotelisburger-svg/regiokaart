@@ -223,6 +223,24 @@
   .progknop:focus-visible,.progthema:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
   .proginhoud{margin-top:12px;padding:12px;border:1px solid var(--line);border-left:4px solid var(--magenta);border-radius:8px;background:#fff}
   .progkop{font:700 15px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin-bottom:8px}
+  .progwissel{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 8px}
+  .progwissel button{all:unset;cursor:pointer;font:600 12.5px Barlow,sans-serif;color:var(--ink2);padding:5px 11px;background:#fff}
+  .progwissel button+button{border-left:1px solid var(--line)}
+  .progwissel button[aria-pressed=true]{background:var(--accent);color:#fff}
+  .progwissel button:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+  .agdeel{border-top:1px solid var(--line)}
+  .agdeel:first-of-type{border-top:none}
+  .agdeelknop{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px 0;font:600 13.5px Barlow,sans-serif;color:var(--ink)}
+  .agdeelknop:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .agdeelknop .pijl{margin-left:auto;color:var(--muted);font-size:12px}
+  .agsoort{flex:none;font:700 10.5px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 5px;line-height:1.2}
+  .agsoort.sp{background:var(--accent);color:#fff}
+  .agsoort.vw{background:var(--accent-soft);color:var(--accent)}
+  .agdeel.open .agdeelknop{color:var(--accent)}
+  .agbody{padding:0 0 10px}
+  .agetalage{font:600 11px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--magenta-tekst);margin:0 0 4px}
+  .agdoel{background:#fbf6f9;border-radius:6px;padding:7px 9px;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+  .agdoel b{color:var(--accent)}
   .proglabel{font:600 11px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 5px}
   .progchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
   .progchips .chip{font-size:12px;padding:3px 9px}
@@ -941,9 +959,10 @@
     </section>
 
     <section id="secProg">
-      <h2>Programma's</h2>
-      <p class="note" style="margin:-4px 0 8px">Kies een programma van Regio Midden-Holland voor de thema's en kaartlagen die erbij horen.</p>
-      <div class="progknoppen" id="progKnoppen" role="group" aria-label="Programma's"></div>
+      <h2>Regionale agenda</h2>
+      <div class="progwissel" role="group" aria-label="Indeling"><button type="button" data-m="agenda" aria-pressed="true">Agenda 2026–2030</button><button type="button" data-m="tafels" aria-pressed="false">Overlegtafels</button></div>
+      <p class="note" id="progUitleg" style="margin:0 0 8px"></p>
+      <div class="progknoppen" id="progKnoppen" role="group" aria-label="Programmalijnen"></div>
       <div id="progInhoud" class="proginhoud" hidden></div>
     </section>
 
@@ -3539,37 +3558,107 @@ const PROGRAMMAS = [
    themas:['rt_station','rt_ziekenhuis','rt_vo','treinstation_gemiddelde_afstand_in_km','overstapstation_gemiddelde_afstand_in_km','oprit_hoofdverkeersweg_gemiddelde_afstand_in_km','personenautos_per_huishouden','ong_aantal','ggd_geluid'],
    lagen:[['lyrRail','Treinverbindingen'],['lyrOv','Buslijnen en haltes'],['lyrRoads','Hoofdwegennet'],['lyrOng','Verkeersongevallen'],['lyrBedr','Bedrijventerreinen'],['lyrOvV','OV: vertrekken per halte'],['lyrLaad','Laadpalen'],['lyrLeef','Lucht en geluid',{radio:['leefomgevingmode','no2']}]]},
 ];
+// De strategische agenda 2026–2030 (concept december 2026): drie programmalijnen met speerpunten
+// en strategische voorwaarden. Doelen 2030 = de tussendoelen uit de agenda. De vijf overlegtafels
+// (PROGRAMMAS hierboven) blijven bestaan als tweede indeling.
+const AGENDA = [
+  {k:'agenda-economie', naam:'Toekomstbestendige economie', kort:'Toekomstbestendige economie', delen:[
+    {k:'economie', soort:'sp', naam:'Meer ruimte voor toekomstbestendige economie', etalage:'MKB-motor van Nederland',
+     doel:'Een geactualiseerde strategie werklocaties met onderbouwde ruimtevraag, de uitbreiding van werklocaties is geregeld, campusaanpak vanuit Campus Gouda.',
+     themas:['bedrijven_per_1000_inwoners','sl_arbeid','ww_per_1000','sl_hoog','sl_laag','bereik_auto','aantal_bedrijfsvestigingen','sl_zzp','soc_inkomen_inw','bereik_ov','voortgezet_onderwijs_gem_afstand_in_km','rt_vo'],
+     lagen:[['lyrBedr','Bedrijventerreinen'],['lyrNet','Netcongestie'],['lyrNetPlan','Netuitbreiding'],['lyrRoads','Hoofdwegennet'],['lyrRail','Treinverbindingen'],['lyrSchool','Scholen (DUO)'],['lyrWinkel','Winkelgebieden'],['lyrToer','Toerisme en recreatie']]}]},
+  {k:'agenda-bereikbaarheid', naam:'Duurzame bereikbaarheid', kort:'Duurzame bereikbaarheid', delen:[
+    {k:'bereikbaar', soort:'sp', naam:'Houd Midden-Holland bereikbaar', etalage:'Poort van de Randstad',
+     doel:'De OV-frequentie is hoger dan in 2026, met 4 keer per uur op de Goudse lijn; het regionale fietsnetwerk is versterkt; N207-Zuid en de verbreding van de A20 zijn uitgevoerd; de startbeslissing voor de MIRT-verkenning Bodegravenboog is genomen.',
+     themas:['bereik_ov','bereik_fiets','bereik_auto','rt_ov_gouda','rt_ov_rdam','rt_ov_utr','rt_station','bereik_ov_tr','treinstation_gemiddelde_afstand_in_km','oprit_hoofdverkeersweg_gemiddelde_afstand_in_km','personenautos_per_huishouden','ong_aantal','ggd_geluid'],
+     lagen:[['lyrRail','Treinverbindingen'],['lyrOv','Buslijnen en haltes'],['lyrOvV','OV: vertrekken per halte'],['lyrRoads','Hoofdwegennet'],['lyrVerkDruk','Verkeersdrukte'],['lyrFiets','Fietsroutes'],['lyrFietsDruk','Fietsdrukte'],['lyrLaad','Laadpalen'],['lyrOng','Verkeersongevallen']]}]},
+  {k:'agenda-groei', naam:'Verantwoorde groei', kort:'Verantwoorde groei', delen:[
+    {k:'balans', soort:'sp', naam:'Wonen, werken en voorzieningen in een betere balans', etalage:'Groene long voor de steden',
+     doel:'De woningbouwproductie is vol op stoom, waarvan twee derde betaalbaar en 30% sociale huur. Nieuwbouwplannen maken altijd ruimte voor de gelijktijdige realisatie van dagelijkse voorzieningen.',
+     themas:['nieuwbouw_per_1000_woningen','perc_huurwoningen_in_bezit_woningcorporaties','gemiddelde_woningwaarde','huisartsenpraktijk_gemiddelde_afstand_in_km','grote_supermarkt_gemiddelde_afstand_in_km','lbm_voorz','tr_woningvoorraad','percentage_koopwoningen','perc_huurwoningen_in_bezit_overige_verhuurders','percentage_personen_65_jaar_en_ouder','percentage_eenpersoonshuishoudens','soc_laag_inkomen_pct','basisonderwijs_gemiddelde_afstand_in_km','wzw_dem'],
+     lagen:[['lyrWonBouw','Woningbouwlocaties (provincie)'],['lyrBouw','Nieuwbouw in aanbouw'],['lyrVz','Voorzieningen'],['lyrMolo','Knelpunten: nabijheid van voorzieningen',{radio:['molomode','nabijheid']}],['lyrWoonBel','Woonbeleid (provincie)'],['lyrNet','Netcongestie'],['lyrPlan','Bestemmingsplannen'],['lyrErf','Erfgoed']]},
+    {k:'energie', soort:'vw', naam:'Naar een robuust energiesysteem',
+     doel:'Netcongestie is door slimme maatregelen verzacht, drie energiegemeenschappen zijn actief, de RES-opgave van 0,435 TWh is behaald.',
+     themas:['percentage_woningen_met_zonnestroom','gemiddelde_elektriciteitsteruglevering','sl_stroom_netto','percentage_aardgasvrije_woningen','gemiddeld_aardgasverbruik','pbl_meerkost','sl_stroom','el_efg','el_ab','ea_totaal'],
+     lagen:[['lyrNet','Netcongestie'],['lyrNetPlan','Netuitbreiding'],['lyrEn','Hoogspanning, zon en wind'],['lyrWarmNet','Warmtenetten'],['lyrWarmte','Goedkoopste warmteoplossing'],['lyrLaad','Laadpalen'],['lyrBedr','Bedrijventerreinen']]},
+    {k:'klimaat', soort:'vw', naam:'Klimaatadaptatie als kans',
+     doel:'Een regionale adaptatiestrategie is vastgesteld en er is een portfolio van gerealiseerde voorbeeldprojecten.',
+     themas:['ggd_verkoeling','hitte_minimum','hitte_overgewicht','ggd_groen','percentage_personen_65_jaar_en_ouder','ggd_woonomgeving'],
+     lagen:[['lyrKlim','Bodemdaling 2020–2050',{radio:['klimmode','bodemdaling']}],['lyrBodBew','Bodembeweging (satelliet)'],['lyrFund','Funderingsrisico',{radio:['funderingmode','paalrot']}],['lyrKlim','Hitte',{radio:['klimmode','hitte']}],['lyrKlim','Wateroverlast',{radio:['klimmode','water']}],['lyrKlim','Overstroming',{radio:['klimmode','overstroming']}],['lyrKer','Dijken en waterkeringen'],['lyrAhn','Hoogte (AHN)']]},
+    {k:'landelijk', soort:'vw', naam:'Een vitaal landelijk gebied',
+     doel:'De regio-agenda landelijk gebied is vastgesteld, het groenblauw raamwerk is gedefinieerd en er is zicht op uitvoeringsgelden voor de eerste ontbrekende groene schakels.',
+     themas:['huisartsenpraktijk_gemiddelde_afstand_in_km','grote_supermarkt_gemiddelde_afstand_in_km','basisonderwijs_gemiddelde_afstand_in_km','lbm_voorz','tr_aantal_inwoners','percentage_personen_65_jaar_en_ouder','bevolkingsdichtheid_inwoners_per_km2','ggd_groen'],
+     lagen:[['lyrNnn','Natuurnetwerk Nederland'],['lyrN2k','Natura 2000'],['lyrBod','Veenweide: veenoxidatie',{radio:['bodmode','veenoxidatie']}],['lyrKwal','Kwaliteitskaart (landschap)'],['lyrMolo','Knelpunten: nabijheid van voorzieningen',{radio:['molomode','nabijheid']}],['lyrFiets','Fietsroutes'],['lyrToer','Toerisme en recreatie'],['lyrErf','Erfgoed']]}]}
+];
 for(const p of PROGRAMMAS) p.lagen=p.lagen.filter(l=>$(l[0]));   // laag zonder data (nieuw.json onvolledig): weglaten
+for(const l of AGENDA) for(const d of l.delen) d.lagen=d.lagen.filter(x=>$(x[0]));
 const PROG_ZICHTBAAR = 6;   // eerste thema's als knop, de rest onder 'meer'
-let progKeuze = null, progMeer = false;
-const progInfo = () => PROGRAMMAS.find(p=>p.k===progKeuze);
+const PROG_MODUS_KEY = 'regiokaart-programma-indeling-v1';
+let progModus = (()=>{ try{ return localStorage.getItem(PROG_MODUS_KEY)==='tafels' ? 'tafels' : 'agenda'; }catch(e){ return 'agenda'; } })();
+let progKeuze = null, progMeer = false, agDeel = null;
+const progLijst = () => progModus==='agenda' ? AGENDA : PROGRAMMAS;
+const progInfo = () => progLijst().find(p=>p.k===progKeuze);
+const agDeelInfo = () => { const l=progModus==='agenda' && progInfo(); if(!l || agDeel==='') return null; return l.delen.find(d=>d.k===agDeel) || l.delen[0]; };
 function zetLaag(id, aan, opt){
   if(aan && opt && opt.radio){ const r=document.querySelector(`input[name=${opt.radio[0]}][value="${opt.radio[1]}"]`); if(r && !r.checked){ r.checked=true; if($(id).checked) r.dispatchEvent(new Event('change')); } }
   if(aan && opt && opt.vz) document.querySelectorAll('#vzcats input').forEach(i=>{ i.checked = opt.vz.includes(i.dataset.c); });
   if($(id).checked!==aan){ $(id).checked=aan; $(id).dispatchEvent(new Event('change', {bubbles:true})); }
   else if(aan && opt && opt.vz) syncVz();
 }
+// een vinkje staat aan als de laag aan staat en (bij een keuze) die keuze gekozen is
+const laagAan = (id, opt) => $(id).checked && (!opt || !opt.radio || !!document.querySelector(`input[name=${opt.radio[0]}][value="${opt.radio[1]}"]:checked`));
 function kiesThema(k){
   $('theme').value=k; $('theme').dispatchEvent(new Event('change'));
   if(!$('lyrFill').checked){ $('lyrFill').checked=true; $('lyrFill').dispatchEvent(new Event('change')); }
 }
-function renderProg(){
-  document.querySelectorAll('#progKnoppen button').forEach(b=>{ const aan=b.dataset.p===progKeuze; b.classList.toggle('aan',aan); b.setAttribute('aria-pressed',aan); });
-  const p=progInfo(), box=$('progInhoud'); box.hidden=!p; if(!p) return;
+// thema's en lagen van een programma of agenda-onderdeel
+function progBlok(p){
   const th=p.themas.map(k=>THEMES.find(t=>t.key===k)).filter(Boolean), tk=$('theme').value;
   const knop=t=>`<button type="button" class="chip progthema ${t.key===tk?'aan':''}" data-k="${t.key}">${t.label}</button>`;
   const rest=th.length-PROG_ZICHTBAAR;
-  box.innerHTML = `<div class="progkop">${p.naam}</div>
-    <div class="proglabel">Thema's per buurt</div>
+  return `<div class="proglabel">Thema's per buurt</div>
     <div class="progchips">${th.slice(0,PROG_ZICHTBAAR).map(knop).join('')}${progMeer?th.slice(PROG_ZICHTBAAR).map(knop).join(''):''}${rest>0?`<button type="button" class="linkbtn progmeer">${progMeer?'minder':'+ '+rest+' meer'}</button>`:''}</div>
     <div class="proglabel">Kaartlagen</div>
-    <div class="proglagen">${p.lagen.map(([id,naam],i)=>`<label><input type="checkbox" data-i="${i}" ${$(id).checked?'checked':''}>${naam}</label>`).join('')}</div>`;
+    <div class="proglagen">${p.lagen.map(([id,naam,opt],i)=>`<label><input type="checkbox" data-i="${i}" ${laagAan(id,opt)?'checked':''}>${naam}</label>`).join('')}</div>`;
+}
+function progBlokKoppel(box, p){
   box.querySelectorAll('.progthema').forEach(b=>b.onclick=()=>{ kiesThema(b.dataset.k); });
   const m=box.querySelector('.progmeer'); if(m) m.onclick=()=>{ progMeer=!progMeer; renderProg(); };
-  box.querySelectorAll('.proglagen input').forEach(c=>c.onchange=()=>{ const [id,,opt]=p.lagen[+c.dataset.i]; zetLaag(id, c.checked, opt); });
+  box.querySelectorAll('.proglagen input').forEach(c=>c.onchange=()=>{ const [id,,opt]=p.lagen[+c.dataset.i]; zetLaag(id, c.checked, opt); if(opt && opt.radio) setTimeout(renderProg,0); });
 }
-$('progKnoppen').innerHTML = PROGRAMMAS.map(p=>`<button type="button" class="progknop" data-p="${p.k}" aria-pressed="false" title="${p.naam}">${p.kort}</button>`).join('');
-document.querySelectorAll('#progKnoppen button').forEach(b=>b.addEventListener('click', ()=>{ progKeuze = progKeuze===b.dataset.p ? null : b.dataset.p; progMeer=false; renderProg(); schrijfHash(); }));
+const PROG_UITLEG = {
+  agenda:'De drie programmalijnen uit de strategische agenda 2026–2030. Kies een lijn voor de speerpunten, de doelen voor 2030 en de thema\'s en kaartlagen die erbij horen.',
+  tafels:'De vijf bestuurlijke overlegtafels van Regio Midden-Holland. Kies er een voor de thema\'s en kaartlagen die erbij horen.'};
+function renderProgKnoppen(){
+  document.querySelectorAll('.progwissel button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.m===progModus));
+  $('progUitleg').textContent = PROG_UITLEG[progModus];
+  $('progKnoppen').setAttribute('aria-label', progModus==='agenda' ? 'Programmalijnen' : 'Overlegtafels');
+  $('progKnoppen').innerHTML = progLijst().map(p=>`<button type="button" class="progknop" data-p="${p.k}" aria-pressed="false" title="${p.naam}">${p.kort}</button>`).join('');
+  document.querySelectorAll('#progKnoppen button').forEach(b=>b.addEventListener('click', ()=>{ progKeuze = progKeuze===b.dataset.p ? null : b.dataset.p; progMeer=false; agDeel=null; renderProg(); schrijfHash(); }));
+}
+function renderProg(){
+  document.querySelectorAll('#progKnoppen button').forEach(b=>{ const aan=b.dataset.p===progKeuze; b.classList.toggle('aan',aan); b.setAttribute('aria-pressed',aan); });
+  const p=progInfo(), box=$('progInhoud'); box.hidden=!p; if(!p) return;
+  if(progModus==='tafels'){
+    box.innerHTML = `<div class="progkop">${p.naam}</div>${progBlok(p)}`;
+    progBlokKoppel(box, p); return;
+  }
+  const open=agDeelInfo(), een=p.delen.length===1;
+  box.innerHTML = `<div class="progkop">Programmalijn ${p.naam}</div>` + p.delen.map(d=>{
+    const isOpen=d===open, id='agd-'+d.k;
+    const kop = een ? '' : `<button type="button" class="agdeelknop" data-d="${d.k}" aria-expanded="${isOpen}" aria-controls="${id}"><span class="agsoort ${d.soort}">${d.soort==='sp'?'Speerpunt':'Voorwaarde'}</span><span>${d.naam}</span><span class="pijl" aria-hidden="true">${isOpen?'▴':'▾'}</span></button>`;
+    const body = isOpen ? `<div class="agbody" id="${id}">${een?`<div class="agdeelknop" style="cursor:default"><span class="agsoort ${d.soort}">${d.soort==='sp'?'Speerpunt':'Voorwaarde'}</span><span>${d.naam}</span></div>`:''}${d.etalage?`<div class="agetalage">${d.etalage}</div>`:''}<div class="agdoel"><b>Doel 2030:</b> ${d.doel}</div>${progBlok(d)}</div>` : '';
+    return `<div class="agdeel${isOpen?' open':''}">${kop}${body}</div>`; }).join('');
+  box.querySelectorAll('.agdeelknop[data-d]').forEach(b=>b.onclick=()=>{ agDeel = (open && open.k===b.dataset.d && !een) ? '' : b.dataset.d; progMeer=false; renderProg(); schrijfHash(); });
+  if(open) progBlokKoppel(box.querySelector('.agbody'), open);
+}
+function zetProgModus(m, stil){
+  if(m===progModus) return; progModus=m; progKeuze=null; agDeel=null; progMeer=false;
+  if(!stil) try{ localStorage.setItem(PROG_MODUS_KEY, m); }catch(e){}   // een link verandert de eigen keuze niet
+  renderProgKnoppen(); renderProg(); if(!stil) schrijfHash();
+}
+document.querySelectorAll('.progwissel button').forEach(b=>b.addEventListener('click', ()=>zetProgModus(b.dataset.m)));
+renderProgKnoppen();
 // thema en lagen elders veranderd: knopjes en vinkjes bijwerken
 document.querySelectorAll('#theme, #secLagen input, #panel input[type=checkbox]').forEach(i=>i.addEventListener('change', ()=>setTimeout(()=>{ if(progKeuze) renderProg(); },0)));
 renderProg();
@@ -5304,7 +5393,7 @@ function stateHash(){
   for(const n of NIEUW_LAGEN) if(n.par && $(n.id).checked) q.set(n.par, n.mode());
   if(basemap!=='kaart') q.set('achtergrond', basemap);
   if(dataView) q.set('weergave','data');
-  if(progKeuze) q.set('programma', progKeuze);
+  if(progKeuze){ q.set('programma', progKeuze); const d=agDeelInfo(); if(progModus==='agenda' && d && d!==progInfo().delen[0]) q.set('onderdeel', d.k); }
   if(nwAan) q.set('stijl','nieuw'); else if(!MOBIEL) q.set('stijl','oud');
   if(nwAan && !$('gp').hidden) q.set('gemeente', gpGm);
   if(!$('vgl').hidden) q.set('vergelijk', vglL+'~'+vglR);
@@ -5323,7 +5412,8 @@ function leesHash(h=location.hash, volledig=false){
   if(q.get('gemeente') && (GM[q.get('gemeente')] || q.get('gemeente')==='regio') && !volledig && nwAan) setTimeout(()=>openGp(q.get('gemeente')),0);
   if(q.get('verhaal') && !volledig && nwAan){ const v=q.get('verhaal'); setTimeout(()=>{ openVerhalen(); if(v!=='alle') openVerhaal(v); },0); }
   if(q.get('vergelijk') && !volledig){ const [l,r]=q.get('vergelijk').split('~'); if(vglInfo(l)&&vglInfo(r)){ vglL=l; vglR=r; setTimeout(openVgl,0); } }
-  if(q.get('programma') && PROGRAMMAS.some(x=>x.k===q.get('programma'))){ progKeuze=q.get('programma'); renderProg(); }
+  if(q.get('programma')){ const k=q.get('programma'), m=AGENDA.some(x=>x.k===k)?'agenda':PROGRAMMAS.some(x=>x.k===k)?'tafels':null;
+    if(m){ zetProgModus(m, true); progKeuze=k; agDeel=q.get('onderdeel')||null; renderProg(); } }
   if(q.get('achtergrond')) setBasemap(q.get('achtergrond'));
   if(q.get('thema') && THEMES.some(t=>t.key===q.get('thema'))){ $('theme').value=q.get('thema'); $('theme').dispatchEvent(new Event('change')); }
   for(const [par,naam] of [['bodemkaart','bodmode']]) if(q.get(par)){ const r=document.querySelector(`input[name=${naam}][value="${q.get(par)}"]`); if(r) r.checked=true; }
