@@ -310,6 +310,7 @@
   .snap-l{position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(var(--r,0deg));white-space:nowrap;line-height:1.02;text-align:center;pointer-events:none;text-shadow:0 0 1px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px rgba(255,255,255,.85)}
   .snap-gm{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:.14em;color:#5b0065}
   .snap-k{font-family:Barlow,sans-serif;color:#24112a}
+  .kern-l{font:600 12.5px Barlow,sans-serif;color:#3b1c3f} .kern-l.kern-stad{font-weight:500;font-size:11.5px;color:#5b3a60}
   .snap-k2{font-weight:600}.snap-k3{font-weight:500}.snap-k4{font-weight:500;font-style:italic;color:#55475a}
   .snap-w{font-family:Barlow,sans-serif;font-style:italic;font-weight:500;color:#2c6aa6;letter-spacing:.05em}
   .snap-w1{font-weight:600;letter-spacing:.12em}
@@ -1038,6 +1039,7 @@
       <h2 class="kopmetknop">Kaartlagen <button type="button" id="btnAllesUit" class="allesuit" title="Zet alle kaartlagen in één keer uit">Alles uit</button></h2>
       <div class="nieuw-blok" id="nieuwLagen"><button type="button" class="nieuw-kop" id="nieuwKop" aria-expanded="false" aria-controls="nieuwLagenIn"><span class="nieuw-tag">Nieuw</span><span class="nieuw-kt">Nieuwe kaartlagen</span><span class="nieuw-aantal" id="nieuwAantal"></span><span class="pijl" aria-hidden="true">▾</span></button><div id="nieuwLagenIn" hidden></div></div>
       <div class="layer"><input type="checkbox" id="lyrSnap"><label for="lyrSnap"><span class="t">Regio in één oogopslag</span><span class="d">Overzichtskaart: gemeenten, kernen, water, wegen en spoor, zonder cijfers.</span></label></div>
+      <div class="layer"><input type="checkbox" id="lyrKern"><label for="lyrKern"><span class="t"><span class="sw2" style="background:#e6d9f2;box-shadow:inset 0 0 0 2px #8a2486"></span>Kernen en wijken</span><span class="d">De 36 kernen van de regio; Gouda en Waddinxveen per stadsdeel (de wijken van het CBS). Klik op een kern voor de voorzieningen.</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrAhn"><label for="lyrAhn"><span class="t">Hoogte t.o.v. NAP</span><span class="d">Actueel Hoogtebestand Nederland (AHN), maaiveld. Klik op de kaart voor de hoogte op dat punt.</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrRail"><label for="lyrRail"><span class="t"><span class="sw2" style="background:#f2893a"></span>Treinverbindingen</span><span class="d">7 stations, 5 intercity- en 9 sprinterseries die in de regio stoppen, plus het Nachtnet. Dikte = aantal series op dat stuk spoor (OpenStreetMap).</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrOv"><label for="lyrOv"><span class="t"><span class="sw2" style="background:#efbd4f"></span>Buslijnen en haltes</span><span class="d" id="ovD"></span></label></div>
@@ -2606,7 +2608,7 @@ function updateMapLegend(){
   if($('lyrAhn').checked) h+=`<div class="kl-t">Hoogte t.o.v. NAP</div>${legHtml('ahn')}`;
   if($('lyrOng').checked) h+=`<div class="kl-t">Verkeersongevallen 2022–2024</div><div class="kl-r"><i style="background:${ONG};border-radius:50%;width:10px"></i>met letsel</div><div class="kl-r"><i style="background:#1d1d1b;border-radius:50%;width:10px"></i>dodelijk</div>`;
   if($('lyrErf').checked) h+=`<div class="kl-t">Erfgoed</div><div class="kl-r"><i style="background:${ERF};border-radius:50%;width:10px"></i>rijksmonument</div><div class="kl-r"><i style="border:2px dashed ${ERF};background:none"></i>beschermd gezicht</div>`;
-  h+=nieuwLegenda(); if(window.mlLegenda) h+=window.mlLegenda();
+  h+=nieuwLegenda(); if(window.kernLegenda) h+=window.kernLegenda(); if(window.mlLegenda) h+=window.mlLegenda();
   if($('lyrLoc').checked && currentLoc()) h+=`<div class="kl-r" style="margin-top:6px"><i style="background:${LOC_GEEL};border:2px solid ${LOC_C};border-radius:50%;width:10px"></i>${currentLoc().mv}</div>`;
   if(typeof nieuwTel==='function' && $('nieuwAantal')) nieuwTel();
   d.style.display = h ? '' : 'none'; d.classList.toggle('dicht', legendaDicht);
@@ -2808,7 +2810,7 @@ function activeLayers(){
   if(on('lyrVz')) document.querySelectorAll('#vzcats input').forEach(i=>{ if(i.checked) L2.push({c:VZC[i.dataset.c], l:'Voorzieningen: '+i.parentElement.textContent.trim()}); });
   if(on('lyrNnn')) L2.push({c:'#8cc49a', l:'Natuurnetwerk Nederland'});
   if(on('lyrN2k')) L2.push({c:'#4a8a5f', l:'Natura 2000'});
-  L2.push(...nieuwExport()); if(window.mlExport) L2.push(...window.mlExport());
+  L2.push(...nieuwExport()); if(window.kernExport) L2.push(...window.kernExport()); if(window.mlExport) L2.push(...window.mlExport());
   if(on('lyrSnap')){ L2.push({c:SNAP_WATER, l:'Rivieren'}); L2.push({c:SNAP_WEG.motorway.c, l:'Snelweg'}); L2.push({c:SNAP_WEG.primary.c, l:'Provinciale weg'}); L2.push({c:SNAP_SPOOR, l:'Spoor'}); }
   return L2;
 }
@@ -2825,6 +2827,7 @@ function kaartBronnen(){
     + ($('lyrNet').checked ? ` Netcongestie: capaciteitskaart Netbeheer Nederland, stand ${dmy(DATA.net.opgehaald)}, indicatief.` : '')
     + ($('lyrErf').checked ? ' Erfgoed: Rijksdienst voor het Cultureel Erfgoed (via PDOK).' : '')
     + ($('lyrBag').checked ? ' Bouwjaar: BAG, Kadaster (via PDOK).' : '')
+    + ($('lyrKern') && $('lyrKern').checked ? ' Kernen: CBS-wijken 2025.' : '')
     + ($('lyrSnap').checked ? ' Overzicht: CBS (gemeenten, buurten), waterschappen (ligging van rivieren), OpenStreetMap-bijdragers (kernen, wegen, spoor).' : '')
     + ($('lyrKer').checked ? ' Waterkeringen: waterschappen (via PDOK).' : '') + ($('lyrBedr').checked ? ' Bedrijventerreinen: IBIS, Provincie Zuid-Holland.' : '') + ($('lyrEn').checked ? ' Energie: OpenStreetMap-bijdragers.' : '') + ($('lyrBod').checked ? ' Bodem: Provincie Zuid-Holland.' : '') + ($('lyrKlim').checked ? ' Klimaat: Klimaateffectatlas.' : '') + ($('lyrOng').checked ? ' Verkeersongevallen: BRON, Rijkswaterstaat.' : '')
     + (themed() && currentTheme().key.startsWith('lbm_') ? ` Leefbaarheid: Leefbaarometer ${LBM_J} (Rijksoverheid, via Provincie Zuid-Holland).` : '')
@@ -3623,7 +3626,7 @@ const AGENDA = [
     {k:'balans', soort:'sp', naam:'Wonen, werken en voorzieningen in een betere balans', etalage:'Groene long voor de steden', knop:['Voorzieningen per kern', ()=>openVz()],
      doel:'De woningbouwproductie is vol op stoom, waarvan twee derde betaalbaar en 30% sociale huur. Nieuwbouwplannen maken altijd ruimte voor de gelijktijdige realisatie van dagelijkse voorzieningen.',
      themas:['nieuwbouw_per_1000_woningen','perc_huurwoningen_in_bezit_woningcorporaties','gemiddelde_woningwaarde','huisartsenpraktijk_gemiddelde_afstand_in_km','grote_supermarkt_gemiddelde_afstand_in_km','lbm_voorz','tr_woningvoorraad','percentage_koopwoningen','perc_huurwoningen_in_bezit_overige_verhuurders','percentage_personen_65_jaar_en_ouder','percentage_eenpersoonshuishoudens','soc_laag_inkomen_pct','basisonderwijs_gemiddelde_afstand_in_km','wzw_dem'],
-     lagen:[['lyrWonBouw','Woningbouwlocaties (provincie)'],['lyrBouw','Nieuwbouw in aanbouw'],['lyrVz','Voorzieningen'],['lyrMolo','Knelpunten: nabijheid van voorzieningen',{radio:['molomode','nabijheid']}],['lyrWoonBel','Woonbeleid (provincie)'],['lyrNet','Netcongestie'],['lyrPlan','Bestemmingsplannen'],['lyrErf','Erfgoed']]},
+     lagen:[['lyrKern','Kernen en wijken'],['lyrWonBouw','Woningbouwlocaties (provincie)'],['lyrBouw','Nieuwbouw in aanbouw'],['lyrVz','Voorzieningen'],['lyrMolo','Knelpunten: nabijheid van voorzieningen',{radio:['molomode','nabijheid']}],['lyrWoonBel','Woonbeleid (provincie)'],['lyrNet','Netcongestie'],['lyrPlan','Bestemmingsplannen'],['lyrErf','Erfgoed']]},
     {k:'energie', soort:'vw', naam:'Naar een robuust energiesysteem',
      doel:'Netcongestie is door slimme maatregelen verzacht, drie energiegemeenschappen zijn actief, de RES-opgave van 0,435 TWh is behaald.',
      themas:['percentage_woningen_met_zonnestroom','gemiddelde_elektriciteitsteruglevering','sl_stroom_netto','percentage_aardgasvrije_woningen','gemiddeld_aardgasverbruik','pbl_meerkost','sl_stroom','el_efg','el_ab','ea_totaal'],
@@ -3635,7 +3638,7 @@ const AGENDA = [
     {k:'landelijk', soort:'vw', naam:'Een vitaal landelijk gebied',
      doel:'De regio-agenda landelijk gebied is vastgesteld, het groenblauw raamwerk is gedefinieerd en er is zicht op uitvoeringsgelden voor de eerste ontbrekende groene schakels.',
      themas:['huisartsenpraktijk_gemiddelde_afstand_in_km','grote_supermarkt_gemiddelde_afstand_in_km','basisonderwijs_gemiddelde_afstand_in_km','lbm_voorz','tr_aantal_inwoners','percentage_personen_65_jaar_en_ouder','bevolkingsdichtheid_inwoners_per_km2','ggd_groen'],
-     lagen:[['lyrNnn','Natuurnetwerk Nederland'],['lyrN2k','Natura 2000'],['lyrBod','Veenweide: veenoxidatie',{radio:['bodmode','veenoxidatie']}],['lyrKwal','Kwaliteitskaart (landschap)'],['lyrMolo','Knelpunten: nabijheid van voorzieningen',{radio:['molomode','nabijheid']}],['lyrFiets','Fietsroutes'],['lyrToer','Toerisme en recreatie'],['lyrErf','Erfgoed']]}]}
+     lagen:[['lyrKern','Kernen en wijken'],['lyrNnn','Natuurnetwerk Nederland'],['lyrN2k','Natura 2000'],['lyrBod','Veenweide: veenoxidatie',{radio:['bodmode','veenoxidatie']}],['lyrKwal','Kwaliteitskaart (landschap)'],['lyrMolo','Knelpunten: nabijheid van voorzieningen',{radio:['molomode','nabijheid']}],['lyrFiets','Fietsroutes'],['lyrToer','Toerisme en recreatie'],['lyrErf','Erfgoed']]}]}
 ];
 for(const p of PROGRAMMAS) p.lagen=p.lagen.filter(l=>$(l[0]));   // laag zonder data (nieuw.json onvolledig): weglaten
 for(const l of AGENDA) for(const d of l.delen) d.lagen=d.lagen.filter(x=>$(x[0]));
@@ -4950,6 +4953,7 @@ function vzDetail(){
 }
 function renderVz(){
   if(!KN) return;
+  if(vzKaart){ vzKaart.remove(); vzKaart=null; vzLaag=null; vzGrens=null; }   // het kaartvak wordt opnieuw gemaakt; de oude kaart hangt anders aan een weggegooid vak
   $('vzKeuze').innerHTML=vzKeuzeOpties();
   $('vzInhoud').innerHTML=`<div class="vz-intro"><p class="bw-kicker">Strategische agenda 2026–2030 · Wonen, werken en voorzieningen in een betere balans</p>
       <h2>Waar zijn de voorzieningen, en hoe ver is het?</h2>
@@ -4983,6 +4987,56 @@ $('vzSluit').onclick=sluitVz;
 $('btnVz').addEventListener('click', ()=>openVz());
 if(!KN){ $('btnVz').hidden=true; $('nwVz').hidden=true; }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('vzp').hidden && !window.presActief) sluitVz(); });
+/* ---------- Kaartlaag 'Kernen en wijken' (8-12-2026) ----------
+   De 36 kernen uit DATA.kernen (CBS-wijken; in Gouda en Waddinxveen stadsdelen). Zonder thema: zachte kleur per gemeente,
+   aanklikbaar (pop-up met knop naar Voorzieningen). Met een thema op de buurten: alleen lijnen en namen, zodat de buurten aanklikbaar blijven.
+   Namen zijn .snap-l-labels, dus ze gaan vanzelf mee in PDF/PNG (mapToCanvas). */
+const KERN_KLEUR = {GM1901:'#e6d9f2', GM0513:'#f7dbe9', GM1931:'#f8e8d0', GM0627:'#d8ece4', GM1892:'#dae6f5'};
+const KERN_LIJN = '#8a2486';
+map.createPane('kernvlak'); map.getPane('kernvlak').style.zIndex=412;
+map.createPane('kernlbl'); map.getPane('kernlbl').style.zIndex=446; map.getPane('kernlbl').style.pointerEvents='none';
+let kernVlak=null;
+const kernLabels = KN ? L.layerGroup(KN.kernen.slice().sort((a,b)=>b.inw-a.inw).map(k=>L.marker([k.lp[1],k.lp[0]], {pane:'kernlbl', interactive:false, keyboard:false,
+  icon:L.divIcon({className:'snap-i', iconSize:[0,0], html:`<div class="snap-l kern-l${k.stad?' kern-stad':''}">${esc(k.naam)}</div>`})}))) : null;
+const kernMetThema = () => $('lyrFill').checked && hasTheme();
+function kernPopup(k, ll){
+  const R=KN.regioDem;
+  L.popup({maxWidth:300}).setLatLng(ll).setContent(`<div class="pop"><h3>${esc(k.naam)}</h3><div class="sub">${esc(k.sub)} · ${k.buurten.length} ${k.buurten.length===1?'buurt':'buurten'}</div>
+    <table><tr><td>Inwoners (2025)</td><td>${nl0.format(k.inw)}</td></tr>${k.groei!=null?`<tr><td>Groei sinds 2020</td><td>${teken(k.groei,nl1v)}% <small>(regio ${teken(R.groei,nl1v)}%)</small></td></tr>`:''}
+    <tr><td>65-plussers</td><td>${nl1v.format(k.p65)}% <small>(regio ${nl1v.format(R.p65)}%)</small></td></tr><tr><td>Afstand tot huisarts</td><td>${vzKm(k.v.huisarts[0])}</td></tr><tr><td>Afstand tot supermarkt</td><td>${vzKm(k.v.supermarkt[0])}</td></tr></table>
+    <button type="button" class="btn" style="margin-top:8px" onclick="openVz('${k.code}')">Voorzieningen in ${esc(k.naam)}</button></div>`).openOn(map);
+}
+function kernTeken(){
+  if(kernVlak){ map.removeLayer(kernVlak); kernVlak=null; }
+  if(!KN || !$('lyrKern').checked) return;
+  const lijnen=kernMetThema();
+  kernVlak=L.geoJSON({type:'FeatureCollection', features:KN.kernen.map(k=>({type:'Feature', properties:{code:k.code}, geometry:k.geo}))}, {
+    pane:'kernvlak', interactive:!lijnen,
+    style:f=>{ const k=KN.kernen.find(x=>x.code===f.properties.code);
+      return lijnen ? {color:KERN_LIJN, weight:2, opacity:.9, fill:false} : {color:'#fff', weight:1.6, opacity:1, fillColor:KERN_KLEUR[k.gm], fillOpacity:.88}; },
+    onEachFeature:(f,l)=>{ if(lijnen) return; const k=KN.kernen.find(x=>x.code===f.properties.code);
+      l.bindTooltip(`<b>${esc(k.naam)}</b> · ${nl0.format(k.inw)} inwoners`, {sticky:true, className:'hover-tip'});
+      l.on('click', e=>{ L.DomEvent.stopPropagation(e); kernPopup(k, e.latlng); }); }
+  }).addTo(map);
+  kernPlaats();
+}
+function kernPlaats(){   // namen die elkaar overlappen verbergen; grote kernen gaan voor
+  if(!kernLabels || !map.hasLayer(kernLabels)) return;
+  const placed=[];
+  kernLabels.eachLayer(m=>{ const el=m.getElement()&&m.getElement().firstChild; if(!el) return;
+    const p=map.latLngToLayerPoint(m.getLatLng()), w=el.offsetWidth, h=el.offsetHeight, b={x0:p.x-w/2-2, x1:p.x+w/2+2, y0:p.y-h/2, y1:p.y+h/2};
+    const vrij=!placed.some(q=>b.x0<q.x1 && b.x1>q.x0 && b.y0<q.y1 && b.y1>q.y0);
+    el.style.visibility = vrij ? '' : 'hidden'; if(vrij) placed.push(b); });
+}
+map.on('zoomend', kernPlaats);
+if(KN){
+  $('lyrKern').addEventListener('change', e=>{ if(e.target.checked){ kernLabels.addTo(map); kernTeken(); } else { kernTeken(); map.removeLayer(kernLabels); } updateMapLegend(); schrijfHash(); });
+  for(const id of ['theme','lyrFill']) $(id).addEventListener('change', ()=>setTimeout(()=>{ if($('lyrKern').checked){ kernTeken(); updateMapLegend(); } },0));
+  window.kernLegenda = () => !$('lyrKern').checked ? '' : `<div class="kl-t">Kernen en wijken</div>` + (kernMetThema()
+    ? `<div class="kl-r"><i style="background:none;border:2px solid ${KERN_LIJN}"></i>grens van een kern</div>`
+    : Object.entries(GM).map(([g,n])=>`<div class="kl-r"><i style="background:${KERN_KLEUR[g]}"></i>${n}</div>`).join(''));
+  window.kernExport = () => !$('lyrKern').checked ? [] : kernMetThema() ? [{c:KERN_LIJN, l:'Grenzen van de kernen (CBS-wijken)'}] : Object.entries(GM).map(([g,n])=>({c:KERN_KLEUR[g], l:'Kernen '+n}));
+} else { const r=$('lyrKern').closest('.layer'); if(r) r.hidden=true; }
 $('vzCsv').onclick=()=>{
   const c=v=>v==null?'':String(v).replace('.',','), q=s=>`"${String(s).replace(/"/g,'""')}"`;
   const kop=['Kern','Gemeente','CBS-wijk','Inwoners 2025','Groei 2020-2025 (%)','65+ (%)','0-14 (%)','Nieuwbouw per 1.000 woningen',
@@ -5577,7 +5631,7 @@ $('nwTabel').onclick=()=>{ nwPaneel(null); zetWeergave(!dataView); $('nwTabel').
 $('presLogo').src=DATA.logo;
 new MutationObserver(()=>document.body.classList.toggle('presMaken', !$('presPaneel').hidden)).observe($('presPaneel'), {attributes:true, attributeFilter:['hidden']});
 /* ---------- Deelbare link: thema, lagen, achtergrond en uitsnede staan in het webadres (#...) ---------- */
-const LAAG_IDS = {overzicht:'lyrSnap', fill:'lyrFill', ahn:'lyrAhn', trein:'lyrRail', bus:'lyrOv', vz:'lyrVz', wegen:'lyrRoads', nnn:'lyrNnn', n2k:'lyrN2k', net:'lyrNet', erf:'lyrErf', bouwjaar:'lyrBag', loc:'lyrLoc', klimaat:'lyrKlim', ongevallen:'lyrOng', dijken:'lyrKer', bedrijven:'lyrBedr', energie:'lyrEn', bodem:'lyrBod', fundering:'lyrFund', leefomgeving:'lyrLeef', plannen:'lyrPlan', nieuwbouw:'lyrBouw', laadpalen:'lyrLaad', scholen:'lyrSchool', ovvertrek:'lyrOvV', warmte:'lyrWarmte', bodembeweging:'lyrBodBew', woningbouw:'lyrWonBouw', warmtenet:'lyrWarmNet', fiets:'lyrFiets', fietsdrukte:'lyrFietsDruk', toerisme:'lyrToer', bodemkwaliteit:'lyrBodKw', netuitbreiding:'lyrNetPlan', verkeersdrukte:'lyrVerkDruk', kwaliteitskaart:'lyrKwal', woonbeleid:'lyrWoonBel', knelpunten:'lyrMolo', winkels:'lyrWinkel'};
+const LAAG_IDS = {overzicht:'lyrSnap', kernen:'lyrKern', fill:'lyrFill', ahn:'lyrAhn', trein:'lyrRail', bus:'lyrOv', vz:'lyrVz', wegen:'lyrRoads', nnn:'lyrNnn', n2k:'lyrN2k', net:'lyrNet', erf:'lyrErf', bouwjaar:'lyrBag', loc:'lyrLoc', klimaat:'lyrKlim', ongevallen:'lyrOng', dijken:'lyrKer', bedrijven:'lyrBedr', energie:'lyrEn', bodem:'lyrBod', fundering:'lyrFund', leefomgeving:'lyrLeef', plannen:'lyrPlan', nieuwbouw:'lyrBouw', laadpalen:'lyrLaad', scholen:'lyrSchool', ovvertrek:'lyrOvV', warmte:'lyrWarmte', bodembeweging:'lyrBodBew', woningbouw:'lyrWonBouw', warmtenet:'lyrWarmNet', fiets:'lyrFiets', fietsdrukte:'lyrFietsDruk', toerisme:'lyrToer', bodemkwaliteit:'lyrBodKw', netuitbreiding:'lyrNetPlan', verkeersdrukte:'lyrVerkDruk', kwaliteitskaart:'lyrKwal', woonbeleid:'lyrWoonBel', knelpunten:'lyrMolo', winkels:'lyrWinkel'};
 for(const [k,id] of Object.entries(LAAG_IDS)) if(!$(id)) delete LAAG_IDS[k];
 let hashKlaar=false, hashTimer=null;
 function stateHash(){

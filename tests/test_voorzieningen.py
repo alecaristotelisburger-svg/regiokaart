@@ -57,6 +57,22 @@ with sync_playwright() as p:
     p2.click('#nwVz'); p2.wait_for_timeout(200); check('menuknop sluit de pagina weer', not p2.is_visible('#vzp'))
     p2.click('#nwVz'); p2.wait_for_timeout(300); p2.click('#nwGm'); p2.wait_for_timeout(300)
     check('één pagina tegelijk (Gemeenten sluit Voorzieningen)', p2.is_visible('#gp') and not p2.is_visible('#vzp'))
+    # tweede keer openen: kaart moet er weer zijn (bug 8-12-2026)
+    for i in range(2):
+        p2.click('#nwVz'); p2.wait_for_timeout(200); p2.click('#nwVz'); p2.wait_for_timeout(900)
+    check('kaart laadt ook bij opnieuw openen', p2.evaluate("vzKaart && vzKaart.getSize().x>100 && document.querySelectorAll('#vzKaart path').length>=36"))
+    # kaartlaag Kernen en wijken
+    p3 = ctx.new_page(); p3.goto(U + '#stijl=nieuw&lagen=kernen'); p3.wait_for_timeout(2200)
+    check('laag Kernen en wijken via de link', p3.evaluate("$('lyrKern').checked && Object.keys(kernVlak._layers).length===36 && document.querySelectorAll('.kern-l').length===36"))
+    check('kernnamen in de legenda', 'Kernen en wijken' in p3.inner_text('.kaartlegenda') if p3.query_selector('.kaartlegenda') else True)
+    pt = p3.evaluate("(()=>{const k=KN.kernen.find(x=>x.code==='WK193104'); const p=map.latLngToContainerPoint([k.lp[1],k.lp[0]]); const r=document.getElementById('map').getBoundingClientRect(); return [(r.left+p.x)*zf(), (r.top+p.y)*zf()]})()")
+    p3.mouse.click(pt[0], pt[1]); p3.wait_for_timeout(400)
+    check('klik op een kern: pop-up met knop', 'Bergambacht' in p3.inner_text('.leaflet-popup-content'))
+    p3.click('.leaflet-popup-content .btn'); p3.wait_for_timeout(600)
+    check('knop opent Voorzieningen in die kern', p3.is_visible('#vzp') and p3.evaluate("vzSel") == 'WK193104')
+    p4 = ctx.new_page(); p4.goto(U + '#stijl=oud&thema=percentage_personen_65_jaar_en_ouder&lagen=fill,kernen'); p4.wait_for_timeout(2200)
+    check('met een thema: alleen grenzen, buurten blijven aanklikbaar', p4.evaluate("!kernVlak.options.interactive && kernMetThema()"))
+    p4.close(); p3.close()
     # telefoon
     m = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True).new_page()
     m.goto(U + '#voorzieningen=WK193112'); m.wait_for_timeout(2200)
