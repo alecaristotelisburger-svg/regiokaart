@@ -1828,9 +1828,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   body.nieuw #wissel.tekenen{display:flex;left:104px !important;top:68px}
   body.nieuw #wissel .seg2,body.nieuw #wissel .merk,body.nieuw #wissel .tourknop,body.nieuw #btnBW,body.nieuw #btnVergelijken,body.nieuw #btnVz,body.nieuw #btn3D,body.nieuw #btnPresenteren,body.nieuw #btnNieuw{display:none !important}
   body.nieuw .leaflet-top.leaflet-left{top:58px}
-  #nwRail{position:fixed;left:0;top:0;bottom:0;width:88px;background:#fff;border-right:1px solid var(--line);z-index:1300;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 0 8px;overflow-y:auto;font-family:Barlow,sans-serif}
+  #nwRail{position:fixed;left:0;top:0;bottom:0;width:88px;background:#fff;border-right:1px solid var(--line);z-index:1300;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 0 8px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;font-family:Barlow,sans-serif}
   #nwRail[hidden],#nwZoek[hidden],#nwPaneel[hidden],#nwBuurt[hidden]{display:none}
-  #nwRail button{all:unset;cursor:pointer;box-sizing:border-box;width:78px;padding:7px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px/1.15 Barlow,sans-serif;color:var(--muted);text-align:center}
+  #nwRail button{all:unset;cursor:pointer;box-sizing:border-box;width:calc(100% - 10px);max-width:78px;flex:none;padding:7px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px/1.15 Barlow,sans-serif;color:var(--muted);text-align:center}
   /* drie groepjes: kaart · bekijken · maken */
   #nwRail .nw-sep{flex:none;width:46px;height:1px;background:var(--line);margin:6px 0}
   #nwRail button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1839,6 +1839,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   #nwRail .nw-logo{width:76px;height:76px;padding:4px;margin-bottom:6px;border-radius:14px}
   #nwRail .nw-logo svg{width:100%;height:100%;stroke:none}
   #nwRail .nw-logo:hover{background:var(--accent-soft)}
+  /* lage schermen: compacter, zodat de balk niet hoeft te scrollen */
+  @media (max-height:740px){ #nwRail{padding:6px 0 6px} #nwRail button{padding:5px 2px} #nwRail button svg{width:21px;height:21px} #nwRail .nw-logo{width:62px;height:62px;margin-bottom:4px} #nwRail .nw-sep{margin:4px 0} }
+  @media (max-height:620px){ #nwRail button{padding:3px 2px;gap:1px;font-size:11.5px} #nwRail button svg{width:19px;height:19px} #nwRail .nw-logo{width:50px;height:50px} #nwRail .nw-sep{margin:2px 0} }
   .nw-vul{flex:1;min-height:8px}
   .nw-zoek{position:fixed;left:104px;top:12px;z-index:1200;display:flex;gap:8px;align-items:flex-start;transition:left .2s}
   body.nw-paneel-open .nw-zoek{left:444px}
