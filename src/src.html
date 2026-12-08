@@ -408,7 +408,7 @@
   .pres-acties .tk-knop{width:24px;height:24px;font-size:11px}
   .pres-start{margin:10px 16px 14px}
   body.presenteren #panel,body.presenteren #sheet,body.presenteren #tour,body.presenteren .leaflet-control-zoom,body.presenteren .overzichtknop,
-  body.presenteren #wissel .seg2,body.presenteren #wissel .merk,body.presenteren #wissel .tourknop,body.presenteren #btnPresenteren,body.presenteren #btnVergelijken{display:none !important}
+  body.presenteren #wissel .seg2,body.presenteren #wissel .merk,body.presenteren #wissel .tourknop,body.presenteren #btnPresenteren,body.presenteren #btnVergelijken,body.presenteren #btnVz{display:none !important}
   body.presenteren #map{position:fixed !important;inset:0 !important;width:auto !important;height:auto !important}
   body.presenteren #wissel{left:20px !important;top:auto !important;bottom:20px;z-index:1300}
   body.presenteren #wissel:not(.tekenen){display:none}
@@ -428,7 +428,7 @@
   #wissel .meer-lijst[hidden]{display:none}
   #wissel .meer-lijst .tekenknop{justify-content:flex-start}
   #wissel.tekenen .meer,body.nieuw #wissel .meer,body.presenteren #wissel .meer{display:none !important}
-  #wissel.tekenen #btnVergelijken,#wissel.tekenen #btnBW,#wissel.tekenen #btn3D,#wissel.tekenen #btnPresenteren,#wissel.tekenen #btnNieuw{display:none}
+  #wissel.tekenen #btnVergelijken,#wissel.tekenen #btnVz,#wissel.tekenen #btnBW,#wissel.tekenen #btn3D,#wissel.tekenen #btnPresenteren,#wissel.tekenen #btnNieuw{display:none}
   /* oude weergave: de legenda rechtsboven onder de menubalk, die op laptopschermen tot over de legenda kan lopen */
   body:not(.nieuw):not(.dataview):not(.presenteren) .leaflet-top.leaflet-right{top:0}
   @media (max-width:760px){ body:not(.nieuw) .leaflet-top.leaflet-right{top:0 !important} }
@@ -441,7 +441,7 @@
   body.nieuw #map{margin-left:var(--rail)}
   body.nieuw #wissel{display:none}
   body.nieuw #wissel.tekenen{display:flex;left:104px !important;top:68px}
-  body.nieuw #wissel .seg2,body.nieuw #wissel .merk,body.nieuw #wissel .tourknop,body.nieuw #btnBW,body.nieuw #btnVergelijken,body.nieuw #btn3D,body.nieuw #btnPresenteren,body.nieuw #btnNieuw{display:none !important}
+  body.nieuw #wissel .seg2,body.nieuw #wissel .merk,body.nieuw #wissel .tourknop,body.nieuw #btnBW,body.nieuw #btnVergelijken,body.nieuw #btnVz,body.nieuw #btn3D,body.nieuw #btnPresenteren,body.nieuw #btnNieuw{display:none !important}
   body.nieuw .leaflet-top.leaflet-left{top:58px}
   #nwRail{position:fixed;left:0;top:0;bottom:0;width:88px;background:#fff;border-right:1px solid var(--line);z-index:1300;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 0 8px;overflow-y:auto;font-family:Barlow,sans-serif}
   #nwRail[hidden],#nwZoek[hidden],#nwPaneel[hidden],#nwBuurt[hidden]{display:none}
@@ -656,7 +656,49 @@
   body.nieuw.dataview #nwBuurt{bottom:calc(var(--sheet,44vh) + 16px)}
   body.nieuw #mTabs [data-t=lagen]{display:none}
   #gp{position:fixed;left:var(--rail,88px);top:0;right:0;bottom:0;z-index:1400;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,sans-serif;color:var(--ink)}
-  #gp[hidden],#verhaal[hidden]{display:none}
+  #gp[hidden],#verhaal[hidden],#vzp[hidden]{display:none}
+  /* ---------- voorzieningen per kern (8-12-2026) ---------- */
+  #vzp{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1450;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,sans-serif;color:var(--ink)}
+  body.nieuw #vzp{left:var(--rail,88px)}
+  .vz-kies{font-size:13px;color:var(--ink2);white-space:nowrap} #vzKeuze{font:inherit;font-size:13.5px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:280px}
+  #vzDl{margin:0 0 0 auto;font-size:12px}
+  #vzInhoud{flex:1;overflow:auto;padding:22px 26px 40px}
+  #vzInhoud>*{max-width:1180px;margin-left:auto;margin-right:auto}
+  .vz-intro{background:#fff;border-radius:14px;border-top:6px solid var(--accent);box-shadow:0 1px 4px rgba(40,0,50,.08);padding:16px 24px;margin-bottom:14px}
+  .vz-intro h2{margin:2px 0 6px;font:700 28px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
+  .vz-intro p{margin:0;color:var(--ink2);font-size:14px;max-width:880px}
+  .vz-twee{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+  #vzKaart{height:540px;border-radius:10px;background:#f6f1f4}
+  .vz-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink2);margin-top:8px} .vz-leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  .vz-label{background:none;border:none;box-shadow:none;font:600 11px Barlow,sans-serif;color:#3b1c3f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;padding:0}
+  .vz-label::before{display:none}
+  .vz-lijst{max-height:572px;overflow:auto;margin:0 -6px}
+  .vz-tab{width:100%;border-collapse:collapse;font-size:13px}
+  .vz-tab th{position:sticky;top:0;background:#fff;text-align:left;font:600 12px Barlow,sans-serif;color:var(--muted);padding:6px;border-bottom:1px solid var(--line);z-index:1}
+  .vz-tab th button{all:unset;cursor:pointer} .vz-tab th button:focus-visible{outline:2px solid var(--magenta)}
+  .vz-tab td{padding:5px 6px;border-bottom:1px solid #f2ebf0;vertical-align:middle} .vz-tab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .vz-tab tr{cursor:pointer} .vz-tab tbody tr:hover td{background:#fbf6f9} .vz-tab tr.aan td{background:var(--accent-soft)}
+  .vz-tab td small{display:block;color:var(--muted);font-size:11.5px}
+  .vz-tab tr:focus-visible{outline:2px solid var(--magenta);outline-offset:-2px}
+  .vz-bar{position:relative;height:10px;background:#f2ebf0;border-radius:5px;min-width:80px}
+  .vz-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#bb55ae}
+  .vz-bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.75}
+  .vz-bar b.nl{background:none;border-left:2px dotted var(--ink);width:0;opacity:.55}
+  .vz-det h2{margin:0 0 2px;font:700 30px/1.05 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
+  .vz-det .sub{margin:0 0 12px;color:var(--ink2)}
+  .vz-tegels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 14px}
+  .vz-tegels>div{background:var(--soft);border-radius:10px;padding:10px 12px}
+  .vz-tegels b{display:block;font:700 22px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+  .vz-tegels span{display:block;font-size:12.5px;color:var(--ink2)} .vz-tegels small{font-size:12px;color:var(--muted)}
+  .vz-rij{display:grid;grid-template-columns:minmax(120px,1.1fr) 62px minmax(90px,1.4fr) minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #f2ebf0;font-size:13.5px}
+  .vz-rij .w{text-align:right;font-weight:600;font-variant-numeric:tabular-nums} .vz-rij small{color:var(--muted);font-size:12px}
+  .vz-rij.kop{font:600 12px Barlow,sans-serif;color:var(--muted);border-bottom:1px solid var(--line)}
+  .vz-acties{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .vz-gm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .vz-gm div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:12.5px} .vz-gm b{display:block;font:700 16px "Barlow Semi Condensed",Barlow,sans-serif}
+  .vz-gm b.verder{color:#b2302a} .vz-gm b.dichter{color:var(--accent)}
+  @media (max-width:1100px){ .vz-twee{grid-template-columns:1fr} .vz-tegels{grid-template-columns:repeat(3,minmax(0,1fr))} .vz-gm{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:760px){ #vzp .gp-balk{flex-wrap:wrap} #vzp .kop-midden{order:3;flex-basis:100%} #vzKeuze{flex:1;max-width:none;min-width:0} #vzInhoud{padding:14px 12px 30px} #vzKaart{height:360px} .vz-rij{grid-template-columns:minmax(0,1fr) 54px minmax(70px,1fr);} .vz-rij>:nth-child(4){grid-column:1/-1;margin-top:-4px} .vz-tegels{grid-template-columns:repeat(2,minmax(0,1fr))} .gp-balk.kop-uit .vz-kies{display:none} }
   .gp-balk{display:flex;align-items:center;gap:14px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line)}
   .gp-balk h2{margin:0;font:700 20px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
   .gp-keuze{display:flex;gap:4px;background:var(--soft);border-radius:18px;padding:3px}
@@ -1100,7 +1142,7 @@
   </aside>
   <div id="map"></div>
   <div id="wissel" hidden><div class="merk"><small>Databank</small>Regiokaart Midden-Holland</div>
-    <button type="button" class="tourknop btnTour" title="Rondleiding" aria-label="Rondleiding">?</button><div class="seg2" role="group" aria-label="Weergave"><button type="button" data-w="paneel" class="aan" aria-pressed="true">Paneel</button><button type="button" data-w="data" aria-pressed="false">Data</button></div><button type="button" id="btnBW" class="tekenknop" title="Brede welvaart: regiothermometer en thermostaat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Brede welvaart</button><button type="button" id="btnVergelijken" class="tekenknop" title="Twee gebieden naast elkaar vergelijken, met grafieken"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijken</button><button type="button" id="btnTekenen" class="tekenknop" aria-pressed="false" title="Tekenen op de kaart: pen, tekst, rechthoek, cirkel en pijl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Tekenen</button><button type="button" id="btn3D" class="tekenknop" title="De buurten als blokken in 3D: hoogte = waarde van het thema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button type="button" id="btnPresenteren" class="tekenknop" title="Presentatie maken en schermvullend tonen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>Presenteren</button><button type="button" id="btnNieuw" class="tekenknop nieuwknop" title="Probeer de nieuwe huisstijl: kaart centraal, menu links">✦ Nieuwe huisstijl</button><div class="meer" id="wisselMeer" hidden><button type="button" class="tekenknop" id="btnMeer" aria-expanded="false" aria-controls="meerLijst">Meer <span aria-hidden="true">▾</span></button><div class="meer-lijst" id="meerLijst" hidden></div></div><div id="tekenBalk" class="tekenbalk" role="toolbar" aria-label="Tekengereedschap" aria-hidden="true"></div></div>
+    <button type="button" class="tourknop btnTour" title="Rondleiding" aria-label="Rondleiding">?</button><div class="seg2" role="group" aria-label="Weergave"><button type="button" data-w="paneel" class="aan" aria-pressed="true">Paneel</button><button type="button" data-w="data" aria-pressed="false">Data</button></div><button type="button" id="btnBW" class="tekenknop" title="Brede welvaart: regiothermometer en thermostaat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Brede welvaart</button><button type="button" id="btnVergelijken" class="tekenknop" title="Twee gebieden naast elkaar vergelijken, met grafieken"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijken</button><button type="button" id="btnVz" class="tekenknop" title="Voorzieningen en bereikbaarheid per kern"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>Voorzieningen</button><button type="button" id="btnTekenen" class="tekenknop" aria-pressed="false" title="Tekenen op de kaart: pen, tekst, rechthoek, cirkel en pijl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Tekenen</button><button type="button" id="btn3D" class="tekenknop" title="De buurten als blokken in 3D: hoogte = waarde van het thema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button type="button" id="btnPresenteren" class="tekenknop" title="Presentatie maken en schermvullend tonen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>Presenteren</button><button type="button" id="btnNieuw" class="tekenknop nieuwknop" title="Probeer de nieuwe huisstijl: kaart centraal, menu links">✦ Nieuwe huisstijl</button><div class="meer" id="wisselMeer" hidden><button type="button" class="tekenknop" id="btnMeer" aria-expanded="false" aria-controls="meerLijst">Meer <span aria-hidden="true">▾</span></button><div class="meer-lijst" id="meerLijst" hidden></div></div><div id="tekenBalk" class="tekenbalk" role="toolbar" aria-label="Tekengereedschap" aria-hidden="true"></div></div>
   <nav id="nwRail" hidden aria-label="Hoofdmenu">
     <button type="button" id="nwLogo" class="nw-logo" title="Hele regio in beeld" aria-label="Hele regio in beeld"></button>
     <span class="nw-naam" aria-hidden="true">Regiokaart</span>
@@ -1109,6 +1151,7 @@
     <button type="button" data-p="mijn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mijn lagen</button>
     <span class="nw-sep" aria-hidden="true"></span>
     <button type="button" id="nwGm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4l7 4v12M16 20v-8l4 2v6M3 20h18"/></svg>Gemeenten</button>
+    <button type="button" id="nwVz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>Voorzie&shy;ningen</button>
     <button type="button" id="nwTabel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 15h18M9 5v14"/></svg>Tabel</button>
     <button type="button" id="nwVgl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijk</button>
     <button type="button" id="nwBw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Welvaart</button>
@@ -1126,6 +1169,10 @@
   <div id="gp" role="dialog" aria-labelledby="gpTitel" hidden>
     <div class="gp-balk kop-uit"><h2 id="gpTitel">Gemeenten</h2><div class="kop-midden"><div class="gp-keuze" id="gpKeuze" role="group" aria-label="Kies een gemeente"></div><p id="gpDl" class="note" aria-live="polite"></p></div><div class="kop-rechts"><button type="button" class="tk-knop" id="gpSluit" aria-label="Gemeentepagina sluiten">✕</button></div></div>
     <div id="gpInhoud"></div>
+  </div>
+  <div id="vzp" role="dialog" aria-labelledby="vzTitel" hidden>
+    <div class="gp-balk kop-uit"><h2 id="vzTitel">Voorzieningen per kern</h2><div class="kop-midden"><label class="vz-kies" for="vzKeuze">Kaart en lijst tonen</label><select id="vzKeuze"></select><p id="vzDl" class="note" aria-live="polite"></p></div><div class="kop-rechts"><button type="button" class="btn licht" id="vzCsv">CSV</button><button type="button" class="tk-knop" id="vzSluit" aria-label="Sluiten">✕</button></div></div>
+    <div id="vzInhoud"></div>
   </div>
   <div id="mlBalk" class="ml-balk" hidden role="toolbar" aria-label="Eigen kaartlaag bewerken">
     <span class="ml-bnaam">Je bewerkt:<b id="mlBalkNaam"></b></span><span class="ml-sep"></span>
@@ -3479,8 +3526,8 @@ document.querySelectorAll('.btnTour').forEach(b=>b.addEventListener('click', tou
 // naar de dataweergave tijdens de rondleiding: rondleiding dicht (en later bij het paneel nog niet als 'gezien' tellen)
 document.querySelectorAll('#wissel button[data-w=data]').forEach(b=>b.addEventListener('click', ()=>{ if(!$('tour').hidden) tourSluit(false); }));
 // Knoppenbalk past niet (tablet, smal venster): de minst gebruikte knoppen gaan onder 'Meer'. Bij elke venstergrootte opnieuw.
-const WISSEL_KNOPPEN=['btnBW','btnVergelijken','btnTekenen','btn3D','btnPresenteren','btnNieuw'];
-const MEER_EERST=['btnNieuw','btnPresenteren','btn3D','btnVergelijken','btnBW','btnTekenen'];   // in deze volgorde naar 'Meer'
+const WISSEL_KNOPPEN=['btnBW','btnVergelijken','btnVz','btnTekenen','btn3D','btnPresenteren','btnNieuw'];
+const MEER_EERST=['btnNieuw','btnPresenteren','btn3D','btnVz','btnVergelijken','btnBW','btnTekenen'];   // in deze volgorde naar 'Meer'
 function wisselPassen(){
   const w=$('wissel'), m=$('wisselMeer'); if(!w || !m || w.hidden || MOBIEL || document.body.classList.contains('nieuw')) return;
   for(const id of WISSEL_KNOPPEN) if($(id)) w.insertBefore($(id), m);   // eerst alles terug in de balk
@@ -4692,7 +4739,7 @@ function openGp(g){ if(g) gpGm=g; nwPaneel(null); $('gp').hidden=false; renderGp
 function sluitGp(){ $('gp').hidden=true; schrijfHash(); }
 $('gpSluit').onclick=sluitGp;
 // menuknoppen die een pagina openen werken als aan/uit-knop; er staat steeds één pagina open (1-12-2026)
-const NW_PAGINAS = {nwGm:['gp', ()=>openGp(), ()=>sluitGp()], nwVgl:['vgl', ()=>openVgl(), ()=>sluitVgl()], nwBw:['bw', ()=>openBw(), ()=>sluitBw()],
+const NW_PAGINAS = {nwGm:['gp', ()=>openGp(), ()=>sluitGp()], nwVz:['vzp', ()=>openVz(), ()=>sluitVz()], nwVgl:['vgl', ()=>openVgl(), ()=>sluitVgl()], nwBw:['bw', ()=>openBw(), ()=>sluitBw()],
   nw3d:['d3', ()=>open3D(), ()=>sluit3D()], nwVerhalen:['vhKies', ()=>openVerhalen(), ()=>sluitVerhalen()]};
 function nwPaginaKnop(knop){
   const [id, open, dicht] = NW_PAGINAS[knop];
@@ -4705,6 +4752,151 @@ const nwPaginaStand = () => { for(const [k,[id]] of Object.entries(NW_PAGINAS)) 
 new MutationObserver(nwPaginaStand).observe(document.body, {subtree:true, attributes:true, attributeFilter:['hidden']});
 nwPaginaStand();
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('gp').hidden && $('vgl').hidden && $('bw').hidden && !window.presActief) sluitGp(); });
+
+/* ---------- Voorzieningen per kern (8-12-2026) ----------
+   Strategische agenda 2026-2030: "Een regionaal overzicht [van voorzieningen] ontbreekt nog."
+   Kernen = CBS-wijken. Cijfers: CBS Nabijheid voorzieningen 2025 (gemiddelde afstand over de weg voor de inwoners,
+   aantal binnen x km), uit data/kernen.json (scripts/voorzieningen_kernen.py). Signalen naast elkaar, geen oordeel. */
+const KN = DATA.kernen || null;
+let vzSel = null, vzKeus = 'vz:huisarts', vzSort = null, vzKaart = null, vzLaag = null, vzGrens = null;
+const VZ_DEF = KN ? Object.fromEntries(KN.vz.map(v=>[v.k, v])) : {};
+const VZ_REIS = KN ? Object.fromEntries(KN.reisDefs.map(v=>[v.k, v])) : {};
+const VZ_DEM = {groei:{naam:'Groei inwoners 2020–2025', e:'%'}, p65:{naam:'65-plussers', e:'%'}, p014:{naam:'Kinderen (0–14 jaar)', e:'%'}, nb1000:{naam:'Nieuwbouw per 1.000 woningen', e:''}};
+const vzKm = v => v==null ? '–' : nl1v.format(v)+' km';
+function vzInfo(key){   // naam, eenheid, waarde per kern, regiowaarde, NL-waarde, hoger = verder/meer
+  const [soort, k] = key.split(':');
+  if(soort==='vz') return {naam:'Afstand tot '+VZ_DEF[k].naam.toLowerCase(), kort:VZ_DEF[k].naam, fmt:vzKm, w:kn=>kn.v[k][0], regio:KN.regio[k][0], nl:KN.nl[k][0], e:'km'};
+  if(soort==='reis'){ const d=VZ_REIS[k], banen=d.eenheid==='banen';
+    return {naam:d.naam, kort:d.naam, fmt:v=>v==null?'–':banen?nl0.format(Math.round(v/100)*100):nl0.format(v)+' min', w:kn=>kn.reis[k], regio:KN.reis.regio[k], nl:null, e:banen?'banen':'min', meerBeter:banen}; }
+  const d=VZ_DEM[k];
+  return {naam:d.naam, kort:d.naam, fmt:v=>v==null?'–':(k==='groei'?teken(v,nl1v):nl1v.format(v))+d.e, w:kn=>kn[k], regio:KN.regioDem[k], nl:null, e:d.e};
+}
+function vzKlassen(vals){   // vijf even grote groepen (zoals de buurtkleuren); dubbele grenzen samenvoegen
+  const s=vals.filter(v=>v!=null).sort((a,b)=>a-b); if(!s.length) return [];
+  const g=[1,2,3,4].map(i=>s[Math.min(s.length-1, Math.floor(i*s.length/5))]);
+  return [...new Set(g)];
+}
+function vzKeuzeOpties(){
+  const o=(v,t)=>`<option value="${v}"${v===vzKeus?' selected':''}>${esc(t)}</option>`;
+  return `<optgroup label="Dagelijkse voorzieningen: afstand">${KN.vz.filter(v=>v.groep==='dagelijks').map(v=>o('vz:'+v.k, v.naam)).join('')}</optgroup>
+    <optgroup label="Regionale voorzieningen: afstand">${KN.vz.filter(v=>v.groep==='regionaal').map(v=>o('vz:'+v.k, v.naam)).join('')}</optgroup>
+    <optgroup label="Reistijd en bereik">${KN.reisDefs.map(d=>o('reis:'+d.k, d.naam)).join('')}</optgroup>
+    <optgroup label="Wie wonen er">${Object.entries(VZ_DEM).map(([k,d])=>o('dem:'+k, d.naam)).join('')}</optgroup>`;
+}
+function vzKaartTeken(){
+  const I=vzInfo(vzKeus), gr=vzKlassen(KN.kernen.map(I.w)), kleur=v=>v==null?'#e9e4e8':RAMP[gr.filter(x=>v>=x).length];
+  if(!vzKaart){
+    vzKaart=L.map('vzKaart',{zoomControl:true, attributionControl:false, scrollWheelZoom:false, zoomSnap:.25});
+    vzGrens=L.geoJSON(DATA.gemeenten,{interactive:false, style:{color:'#3b1c3f', weight:2, fill:false, opacity:.8}});
+  }
+  if(vzLaag) vzKaart.removeLayer(vzLaag);
+  vzLaag=L.geoJSON({type:'FeatureCollection', features:KN.kernen.map(k=>({type:'Feature', properties:{code:k.code}, geometry:k.geo}))}, {
+    style:f=>{ const k=KN.kernen.find(x=>x.code===f.properties.code), v=I.w(k), aan=f.properties.code===vzSel;
+      return {color:aan?'#fc7c00':'#fff', weight:aan?3.5:1, fillColor:kleur(v), fillOpacity:.88}; },
+    onEachFeature:(f,l)=>{ const k=KN.kernen.find(x=>x.code===f.properties.code);
+      l.bindTooltip(`<b>${esc(k.naam)}</b><br>${esc(I.kort)}: ${I.fmt(I.w(k))}`, {sticky:true, className:'hover-tip'});
+      l.on('click', ()=>vzKies(k.code, true)); }
+  }).addTo(vzKaart);
+  vzGrens.addTo(vzKaart);
+  vzKaart.invalidateSize();
+  if(!vzKaart._vzPas){ vzKaart.fitBounds(vzLaag.getBounds(), {padding:[8,8]}); vzKaart._vzPas=true; }
+  const lab=g=>I.fmt(g).replace(' km','').replace(' min','');
+  const reeks=[I.fmt(null)].length && gr.length ? [`minder dan ${lab(gr[0])}`, ...gr.slice(0,-1).map((g,i)=>`${lab(g)} – ${lab(gr[i+1])}`), `${lab(gr[gr.length-1])} of meer`] : [];
+  $('vzLeg').innerHTML = `<b style="width:100%;color:var(--ink)">${esc(I.naam)}${I.e?` (${I.e})`:''}</b>`+reeks.map((t,i)=>`<span><i style="background:${RAMP[i]}"></i>${t}</span>`).join('')+'<span><i style="background:#e9e4e8"></i>geen cijfer</span><span style="width:100%">Vijf even grote groepen kernen. Klik op een kern voor alle cijfers.</span>';
+}
+function vzLijst(){
+  const I=vzInfo(vzKeus), vals=KN.kernen.map(I.w).filter(v=>v!=null), max=Math.max(...vals, I.regio||0, I.nl||0)||1;
+  let r=[...KN.kernen];
+  if(vzSort==='w') r.sort((a,b)=>(I.w(b)??-1e9)-(I.w(a)??-1e9));
+  else if(vzSort==='inw') r.sort((a,b)=>b.inw-a.inw);
+  const bar=v=>`<div class="vz-bar"><i style="width:${v==null?0:v/max*100}%"></i>${I.regio!=null?`<b style="left:${I.regio/max*100}%" title="Regio: ${I.fmt(I.regio)}"></b>`:''}${I.nl!=null?`<b class="nl" style="left:${I.nl/max*100}%" title="Nederland: ${I.fmt(I.nl)}"></b>`:''}</div>`;
+  return `<table class="vz-tab"><thead><tr><th><button type="button" data-s="">Kern ${!vzSort?'▾':''}</button></th><th class="n"><button type="button" data-s="inw">Inwoners ${vzSort==='inw'?'▾':''}</button></th><th class="n"><button type="button" data-s="w">${esc(I.kort)} ${vzSort==='w'?'▾':''}</button></th><th style="min-width:90px"></th></tr></thead>
+    <tbody>${r.map(k=>`<tr data-k="${k.code}" tabindex="0" class="${k.code===vzSel?'aan':''}"><td>${esc(k.naam)}<small>${esc(k.sub)}</small></td><td class="n">${nl0.format(k.inw)}</td><td class="n">${I.fmt(I.w(k))}</td><td>${bar(I.w(k))}</td></tr>`).join('')}
+    <tr data-k="" tabindex="0" class="${!vzSel?'aan':''}"><td><b>Regio Midden-Holland</b></td><td class="n">${nl0.format(KN.regioDem.inw)}</td><td class="n"><b>${I.fmt(I.regio)}</b></td><td>${bar(I.regio)}</td></tr></tbody></table>
+    <p class="note" style="margin:8px 6px 0">Streepje: regio${I.nl!=null?', stippellijn: Nederland':''}. Klik op een kolomkop om te sorteren.</p>`;
+}
+function vzRijen(groep, kn){
+  const rij=(v, w, aant)=>{ const R=KN.regio[v.k], N=KN.nl[v.k], alle=KN.kernen.map(x=>x.v[v.k][0]).filter(x=>x!=null), max=Math.max(...alle, R[0]||0, N[0]||0)||1;
+    return `<div class="vz-rij"><span>${esc(v.naam)}</span><span class="w">${vzKm(w[0])}</span><div class="vz-bar"><i style="width:${w[0]==null?0:w[0]/max*100}%"></i>${R[0]!=null?`<b style="left:${R[0]/max*100}%" title="Regio: ${vzKm(R[0])}"></b>`:''}${N[0]!=null?`<b class="nl" style="left:${N[0]/max*100}%" title="Nederland: ${vzKm(N[0])}"></b>`:''}</div>
+      <small>${v.binnen&&w[1]!=null?`${nl1.format(w[1])} binnen ${v.binnen} km`+(R[1]!=null?` · regio ${nl1.format(R[1])}`:''):`regio ${vzKm(R[0])}${N[0]!=null?` · NL ${vzKm(N[0])}`:''}`}</small></div>`; };
+  return `<div class="vz-rij kop"><span>Voorziening</span><span class="w">Afstand</span><span>streepje: regio, stippel: NL</span><span>Aantal binnen bereik</span></div>`+
+    KN.vz.filter(v=>v.groep===groep).map(v=>rij(v, kn?kn.v[v.k]:KN.regio[v.k])).join('');
+}
+function vzReis(kn){
+  return KN.reisDefs.map(d=>{ const I=vzInfo('reis:'+d.k), w=kn?kn.reis[d.k]:KN.reis.regio[d.k], alle=KN.kernen.map(x=>x.reis[d.k]).filter(x=>x!=null), max=Math.max(...alle)||1;
+    return `<div class="vz-rij"><span>${esc(d.naam)}</span><span class="w">${I.fmt(w)}</span><div class="vz-bar"><i style="width:${w==null?0:w/max*100}%"></i><b style="left:${I.regio/max*100}%" title="Regio: ${I.fmt(I.regio)}"></b></div><small>regio ${I.fmt(I.regio)}</small></div>`; }).join('');
+}
+function vzGemeente(gm){   // verandering in de gemeente sinds 2015 (CBS 80305ned)
+  const R=KN.reeks[gm], j0=2015-KN.reeksStart+1;
+  return [['huisarts','Afstand tot huisarts'],['supermarkt','Afstand tot grote supermarkt'],['basisschool','Afstand tot basisschool'],['bieb','Afstand tot bibliotheek'],['zwembad','Afstand tot binnenzwembad'],['ziekenhuis','Afstand tot ziekenhuis']].map(([k,n])=>{
+    const s=R[k], oud=s&&s[j0], nu=s&&s[s.length-1]; if(oud==null||nu==null) return '';
+    const d=nu-oud, kl=Math.abs(d)<0.05?'':d>0?'verder':'dichter';
+    return `<div><span>${n}</span><b class="${kl}">${nl1v.format(oud)} → ${nl1v.format(nu)} km</b></div>`; }).join('');
+}
+function vzDetail(){
+  const kn=KN.kernen.find(k=>k.code===vzSel), R=KN.regioDem;
+  const tegel=(w,lab,reg)=>`<div><b>${w}</b><span>${lab}</span>${reg?`<small>${reg}</small>`:''}</div>`;
+  if(!kn) return `<div class="gp-blok vz-det"><p class="bw-kicker">Regio Midden-Holland</p><h2>Alle kernen samen</h2><p class="sub">Kies een kern op de kaart of in de lijst. Hieronder de regio als geheel; het stippellijntje is Nederland.</p>
+    <div class="vz-tegels">${tegel(nl0.format(R.inw),'inwoners (2025)')}${tegel(teken(R.groei,nl1v)+'%','groei sinds 2020')}${tegel(nl1v.format(R.p65)+'%','65-plussers')}${tegel(nl1v.format(R.p014)+'%','kinderen 0–14')}${tegel(nl1v.format(R.nb1000),'nieuwbouw per 1.000 woningen')}</div>
+    <div class="gp-raster"><div><h3>Dagelijkse voorzieningen <small>nabijheid</small></h3>${vzRijen('dagelijks')}</div><div><h3>Regionale voorzieningen <small>bereikbaarheid</small></h3>${vzRijen('regionaal')}</div></div></div>`;
+  const g=kn.gm, gr=KN.gmDem[g];
+  return `<div class="gp-blok vz-det" id="vzDet"><p class="bw-kicker">${esc(kn.sub)}</p><h2>${esc(kn.naam)}</h2>
+    <p class="sub">${kn.buurten.length} ${kn.buurten.length===1?'buurt':'buurten'} · CBS ${KN.jaar}. Afstanden zijn gemiddelden over de weg vanaf de woningen in deze kern.</p>
+    <div class="vz-tegels">${tegel(nl0.format(kn.inw),'inwoners (2025)', 'regio '+nl0.format(R.inw))}
+      ${tegel(kn.groei==null?'–':teken(kn.groei,nl1v)+'%','groei sinds 2020', kn.groei==null?'wijkindeling veranderd; gemeente '+teken(gr.groei,nl1v)+'%':'regio '+teken(R.groei,nl1v)+'%')}
+      ${tegel(nl1v.format(kn.p65)+'%','65-plussers','regio '+nl1v.format(R.p65)+'%')}${tegel(nl1v.format(kn.p014)+'%','kinderen 0–14','regio '+nl1v.format(R.p014)+'%')}
+      ${tegel(kn.nb1000==null?'–':nl1v.format(kn.nb1000),'nieuwbouw per 1.000 woningen','regio '+nl1v.format(R.nb1000)+' · '+nl0.format(kn.nb)+(kn.nb===1?' woning':' woningen')+' in 2025')}</div>
+    <div class="gp-raster">
+      <div><h3>Dagelijkse voorzieningen <small>nabijheid</small></h3>${vzRijen('dagelijks', kn)}</div>
+      <div><h3>Regionale voorzieningen <small>bereikbaarheid</small></h3>${vzRijen('regionaal', kn)}</div>
+      <div><h3>Reistijd en banen binnen bereik</h3>${vzReis(kn)}<p class="note" style="margin:6px 0 0">Gemiddelde van de buurten, gewogen naar inwoners. Fiets en auto over OpenStreetMap, OV uit de dienstregeling (dinsdagochtend), banen: Goudappel 2023.</p></div>
+      <div><h3>In ${esc(GM[g])} sinds 2015 <small>CBS, gemeente als geheel</small></h3><div class="vz-gm">${vzGemeente(g)}</div><p class="note" style="margin:8px 0 0">Rood: verder weg dan in 2015, paars: dichterbij. Per kern publiceert het CBS geen reeks met dezelfde indeling.</p></div>
+    </div>
+    <div class="vz-acties"><button type="button" class="btn" id="vzNaarKaart">Bekijk op de kaart</button>${nwAan?`<button type="button" class="btn licht" id="vzNaarGm">Gemeentepagina ${esc(GM[g])}</button>`:''}<button type="button" class="btn licht" id="vzRegio">Terug naar de regio</button></div></div>`;
+}
+function renderVz(){
+  if(!KN) return;
+  $('vzKeuze').innerHTML=vzKeuzeOpties();
+  $('vzInhoud').innerHTML=`<div class="vz-intro"><p class="bw-kicker">Strategische agenda 2026–2030 · Wonen, werken en voorzieningen in een betere balans</p>
+      <h2>Waar zijn de voorzieningen, en hoe ver is het?</h2>
+      <p>Per kern hoe ver de inwoners gemiddeld van een voorziening wonen en hoeveel er binnen bereik zijn, naast de groei, de vergrijzing en de nieuwbouw. Dagelijkse voorzieningen gaan over nabijheid, regionale over bereikbaarheid. De cijfers staan naast elkaar, zonder oordeel. Kernen zijn de wijken van het CBS; Gouda en Waddinxveen staan per stadsdeel.</p></div>
+    <div class="vz-twee"><div class="gp-blok"><div id="vzKaart" role="img" aria-label="Kaart van de kernen"></div><div class="vz-leg" id="vzLeg"></div></div>
+      <div class="gp-blok"><div class="vz-lijst" id="vzLijst">${vzLijst()}</div></div></div>
+    <div id="vzDetailVak">${vzDetail()}</div>
+    <p class="note">Bron: CBS, Nabijheid voorzieningen ${KN.jaar} (wijkcijfers) en 2006–${KN.jaar} (gemeenten, Zuid-Holland, Nederland); inwoners en nieuwbouw: CBS Kerncijfers wijken en buurten. Het CBS telt alleen de voorzieningen die in zijn registers staan (bijvoorbeeld een huisartsenpraktijk, geen dependance) en rekent de afstand over de weg vanaf elk adres. Regio = gemiddelde van de vijf gemeenten, gewogen naar inwoners.</p>`;
+  vzKoppel(); setTimeout(vzKaartTeken, 0);
+}
+function vzKoppel(){
+  $('vzLijst').querySelectorAll('tbody tr').forEach(tr=>{ tr.onclick=()=>vzKies(tr.dataset.k||null, true); tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); vzKies(tr.dataset.k||null, true); } }; });
+  $('vzLijst').querySelectorAll('th button').forEach(b=>b.onclick=()=>{ vzSort=b.dataset.s||null; $('vzLijst').innerHTML=vzLijst(); vzKoppel(); });
+  const kn=KN.kernen.find(k=>k.code===vzSel);
+  if($('vzNaarKaart')) $('vzNaarKaart').onclick=()=>{ const b=L.geoJSON(kn.geo).getBounds(); sluitVz(); map.fitBounds(b,{padding:[30,30]}); };
+  if($('vzNaarGm')) $('vzNaarGm').onclick=()=>{ sluitVz(); openGp(kn.gm); };
+  if($('vzRegio')) $('vzRegio').onclick=()=>vzKies(null, true);
+}
+function vzKies(code, scroll){
+  vzSel=code||null; $('vzDetailVak').innerHTML=vzDetail(); $('vzLijst').innerHTML=vzLijst(); vzKoppel(); vzKaartTeken(); schrijfHash();
+  if(scroll && $('vzDetailVak').getBoundingClientRect().top>window.innerHeight*0.6) $('vzDetailVak').scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('vzKeuze').onchange=e=>{ vzKeus=e.target.value; $('vzLijst').innerHTML=vzLijst(); vzKoppel(); vzKaartTeken(); schrijfHash(); };
+function openVz(code){
+  if(!KN) return; if(code!==undefined) vzSel=code;
+  if(nwAan) nwPaneel(null);
+  $('vzp').hidden=false; renderVz(); $('vzInhoud').scrollTop=0; schrijfHash();
+}
+function sluitVz(){ $('vzp').hidden=true; schrijfHash(); }
+$('vzSluit').onclick=sluitVz;
+$('btnVz').addEventListener('click', ()=>openVz());
+if(!KN){ $('btnVz').hidden=true; $('nwVz').hidden=true; }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('vzp').hidden && !window.presActief) sluitVz(); });
+$('vzCsv').onclick=()=>{
+  const c=v=>v==null?'':String(v).replace('.',','), q=s=>`"${String(s).replace(/"/g,'""')}"`;
+  const kop=['Kern','Gemeente','CBS-wijk','Inwoners 2025','Groei 2020-2025 (%)','65+ (%)','0-14 (%)','Nieuwbouw per 1.000 woningen',
+    ...KN.vz.flatMap(v=>['Afstand '+v.naam.toLowerCase()+' (km)', ...(v.binnen?[v.naam+' binnen '+v.binnen+' km (aantal)']:[])]), ...KN.reisDefs.map(d=>d.naam+(d.eenheid==='min'?' (min)':''))];
+  const rij=(naam,gm,code,inw,d,vv,rs)=>[q(naam),q(gm),code,inw,c(d.groei),c(d.p65),c(d.p014),c(d.nb1000), ...KN.vz.flatMap(v=>[c(vv[v.k][0]), ...(v.binnen?[c(vv[v.k][1])]:[])]), ...KN.reisDefs.map(x=>c(rs[x.k]))].join(';');
+  const r=[kop.map(q).join(';'), ...KN.kernen.map(k=>rij(k.naam,GM[k.gm],k.code,k.inw,k,k.v,k.reis)), rij('Regio Midden-Holland','','',KN.regioDem.inw,KN.regioDem,KN.regio,KN.reis.regio)];
+  dlTarget='vzDl'; saveFile(`voorzieningen-per-kern-${stamp()}.csv`, new Blob(['﻿'+r.join('\r\n')], {type:'text/csv;charset=utf-8'}));
+};
 
 /* ---------- Mijn kaartlagen (stap 1, zonder server; 30-11-2026, nieuwe huisstijl) ----------
    Eigen lagen met stippen, routes en gebieden, of een ingelezen lijst (plakken uit Excel, CSV, GeoJSON, KML).
@@ -5307,6 +5499,7 @@ function stateHash(){
   if(progKeuze) q.set('programma', progKeuze);
   if(nwAan) q.set('stijl','nieuw'); else if(!MOBIEL) q.set('stijl','oud');
   if(nwAan && !$('gp').hidden) q.set('gemeente', gpGm);
+  if(!$('vzp').hidden){ q.set('voorzieningen', vzSel||'regio'); if(vzKeus!=='vz:huisarts') q.set('vzkaart', vzKeus.replace(':','-')); }
   if(!$('vgl').hidden) q.set('vergelijk', vglL+'~'+vglR);
   if(nwAan && !$('verhaal').hidden && vhId!=='demo') q.set('verhaal', vhId); else if(nwAan && !$('vhKies').hidden) q.set('verhaal', 'alle');
   q.set('kaart', `${+map.getZoom().toFixed(2)}/${c.lat.toFixed(5)}/${c.lng.toFixed(5)}`);
@@ -5322,6 +5515,9 @@ function leesHash(h=location.hash, volledig=false){
   if(q.get('weergave')==='data' && !volledig) zetWeergave(true, true);
   if(q.get('gemeente') && (GM[q.get('gemeente')] || q.get('gemeente')==='regio') && !volledig && nwAan) setTimeout(()=>openGp(q.get('gemeente')),0);
   if(q.get('verhaal') && !volledig && nwAan){ const v=q.get('verhaal'); setTimeout(()=>{ openVerhalen(); if(v!=='alle') openVerhaal(v); },0); }
+  if(q.get('voorzieningen') && !volledig && KN){ const c=q.get('voorzieningen'), k=(q.get('vzkaart')||'').replace('-',':');
+    if(k && vzInfo && (VZ_DEF[k.split(':')[1]]||VZ_REIS[k.split(':')[1]]||VZ_DEM[k.split(':')[1]])) vzKeus=k;
+    setTimeout(()=>openVz(KN.kernen.some(x=>x.code===c)?c:null),0); }
   if(q.get('vergelijk') && !volledig){ const [l,r]=q.get('vergelijk').split('~'); if(vglInfo(l)&&vglInfo(r)){ vglL=l; vglR=r; setTimeout(openVgl,0); } }
   if(q.get('programma') && PROGRAMMAS.some(x=>x.k===q.get('programma'))){ progKeuze=q.get('programma'); renderProg(); }
   if(q.get('achtergrond')) setBasemap(q.get('achtergrond'));

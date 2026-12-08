@@ -15,7 +15,7 @@ with sync_playwright() as p:
     check('venster open', pg.is_visible('#bw'))
     check('11 dimensies', len(pg.query_selector_all('tr.bw-dim')) == 11)
     check('uitlegblok met regiokaartje', pg.is_visible('.bw-kop h3') and pg.is_visible('.bw-kop-kaart .vg-kaartje'))
-    check('Brede welvaart staat voor Tekenen', pg.evaluate("[...document.querySelectorAll('#wissel .tekenknop')].map(b=>b.id).join()").startswith('btnBW,btnVergelijken,btnTekenen'))
+    check('Brede welvaart staat voor Tekenen', pg.evaluate("[...document.querySelectorAll('#wissel .tekenknop')].map(b=>b.id).join()").startswith('btnBW,btnVergelijken,btnVz,btnTekenen'))
     check('6 gebieden (regio + 5 gemeenten)', pg.evaluate("document.querySelectorAll('.bw-tabel:not(.bw-vooruit) thead th').length") == 9)
     check('elke cel heeft 3 vakjes', pg.evaluate("[...document.querySelectorAll('tr.bw-dim .bw-vak')].every(v=>v.children.length===3)"))
     check('geen totaalcijfer', 'totaal' not in pg.inner_text('.bw-tabel').lower())
