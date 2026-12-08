@@ -46,6 +46,8 @@ with sync_playwright() as p:
     check('CSV met 36 kernen + regio', len(txt) == 38 and txt[0].startswith('"Kern"'), len(txt))
     pg.evaluate("document.getElementById('vzDetailVak').scrollIntoView()"); pg.wait_for_timeout(200); pg.screenshot(path=S + '/voorzieningen-oud.png')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200); check('Esc sluit', not pg.is_visible('#vzp'))
+    pg.click('#progKnoppen [data-p=agenda-groei]'); pg.wait_for_timeout(200); pg.click('.agknop'); pg.wait_for_timeout(500)
+    check('knop bij het speerpunt Wonen, werken en voorzieningen opent de pagina', pg.is_visible('#vzp')); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     # link in de nieuwe huisstijl
     p2 = ctx.new_page(); p2.goto(U + '#stijl=nieuw&voorzieningen=WK189202&vzkaart=dem-p65'); p2.wait_for_timeout(2200)
     check('link opent pagina in nieuwe huisstijl met kern en keuze', p2.is_visible('#vzp') and p2.evaluate("[vzSel,vzKeus].join()") == 'WK189202,dem:p65')
