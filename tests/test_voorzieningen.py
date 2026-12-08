@@ -1,0 +1,67 @@
+"""Test van de pagina Voorzieningen per kern (oude en nieuwe huisstijl, link, CSV, telefoon). Gebruik: python3 tests/test_voorzieningen.py"""
+import os, sys, json
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+U = 'file://' + os.path.join(ROOT, 'regiokaart-midden-holland.html')
+S = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), 'uit'); os.makedirs(S, exist_ok=True)
+ok = []; mis = []
+def check(n, c, i=''):
+    (ok if c else mis).append(n); print(('  ok   ' if c else '  FOUT ') + n, '' if c else i)
+
+# data: klopt met de ruwe CBS-tabel
+K = json.load(open(os.path.join(ROOT, 'data', 'kernen.json')))
+ruw = json.load(open(os.path.join(ROOT, 'bron-downloads', 'voorzieningen-2026', 'cbs-86270NED-wijken.json')))
+rij = {r[0]: dict(zip(ruw['k'], r[2:])) for r in ruw['r']}
+check('36 kernen, alle 251 buurten precies één keer', len(K['kernen']) == 36 and sorted(b for k in K['kernen'] for b in k['buurten']) == sorted(set(b for k in K['kernen'] for b in k['buurten'])) and sum(len(k['buurten']) for k in K['kernen']) == 251)
+check('afstand huisarts per kern = CBS-wijkcijfer', all(k['v']['huisarts'][0] == rij[k['code']]['AfstandTotHuisartsenpraktijk_5'] for k in K['kernen']))
+check('afstand ziekenhuis per kern = CBS-wijkcijfer', all(k['v']['ziekenhuis'][0] == rij[k['code']]['AfstandTotZiekenhuis_11'] for k in K['kernen']))
+inw = K['inwGm']; gem = sum(rij[g]['AfstandTotHuisartsenpraktijk_5'] * inw[g] for g in inw) / sum(inw.values())
+check('regio huisarts = gewogen gemiddelde van de gemeenten', abs(K['regio']['huisarts'][0] - round(gem, 1)) < 1e-9, (K['regio']['huisarts'], gem))
+check('Bodegraven-Reeuwijk zonder groei (andere wijkindeling 2020)', all(k['groei'] is None for k in K['kernen'] if k['gm'] == 'GM1901'))
+check('regio-groei uit gemeenterijen', K['regioDem']['groei'] is not None and 0 < K['regioDem']['groei'] < 20)
+
+with sync_playwright() as p:
+    b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
+    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1');localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")
+    pg = ctx.new_page(); fout = []; pg.on('pageerror', lambda e: fout.append(str(e)))
+    pg.goto(U); pg.wait_for_timeout(1800)
+    knop = pg.is_visible('#btnVz') or pg.is_visible('#btnMeer')
+    check('knop Voorzieningen in de oude knoppenbalk (of onder Meer)', knop)
+    pg.evaluate("openVz()"); pg.wait_for_timeout(600)
+    check('pagina opent met kaart, 36 kernen in de lijst plus regio', pg.is_visible('#vzp') and pg.evaluate("document.querySelectorAll('#vzLijst tbody tr').length") == 37)
+    check('kaart heeft 36 vlakken', pg.evaluate("Object.keys(vzLaag._layers).length") == 36)
+    check('zonder keuze: de regio als geheel', 'Alle kernen samen' in pg.inner_text('#vzDetailVak'))
+    pg.click('#vzLijst tr[data-k=WK193107]'); pg.wait_for_timeout(400)
+    t = pg.inner_text('#vzDetailVak')
+    check('klik op Berkenwoude toont de kern met 6,2 km tot huisarts', 'Berkenwoude' in t and '6,2 km' in t, t[:200])
+    check('rij gemarkeerd', pg.evaluate("document.querySelector('#vzLijst tr.aan').dataset.k") == 'WK193107')
+    pg.select_option('#vzKeuze', 'reis:rt_ov_gouda'); pg.wait_for_timeout(300)
+    check('andere keuze verandert lijst en legenda', 'OV naar station Gouda' in pg.inner_text('#vzLijst thead') and 'OV naar station Gouda' in pg.inner_text('#vzLeg'))
+    pg.click('#vzLijst th button[data-s=w]'); pg.wait_for_timeout(200)
+    eerste = pg.evaluate("document.querySelector('#vzLijst tbody tr').dataset.k")
+    check('sorteren op de waarde (langste reistijd boven)', eerste == max((k for k in K['kernen'] if k['reis']['rt_ov_gouda'] is not None), key=lambda k: k['reis']['rt_ov_gouda'])['code'], eerste)
+    h = pg.evaluate("stateHash()"); check('kern en keuze in de link', 'voorzieningen=WK193107' in h and 'vzkaart=reis-rt_ov_gouda' in h, h)
+    with pg.expect_download() as d: pg.click('#vzCsv')
+    pad = d.value.path(); txt = open(pad, encoding='utf-8-sig').read().splitlines()
+    check('CSV met 36 kernen + regio', len(txt) == 38 and txt[0].startswith('"Kern"'), len(txt))
+    pg.evaluate("document.getElementById('vzDetailVak').scrollIntoView()"); pg.wait_for_timeout(200); pg.screenshot(path=S + '/voorzieningen-oud.png')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200); check('Esc sluit', not pg.is_visible('#vzp'))
+    pg.click('#progKnoppen [data-p=agenda-groei]'); pg.wait_for_timeout(200); pg.click('.agknop'); pg.wait_for_timeout(500)
+    check('knop bij het speerpunt Wonen, werken en voorzieningen opent de pagina', pg.is_visible('#vzp')); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    # link in de nieuwe huisstijl
+    p2 = ctx.new_page(); p2.goto(U + '#stijl=nieuw&voorzieningen=WK189202&vzkaart=dem-p65'); p2.wait_for_timeout(2200)
+    check('link opent pagina in nieuwe huisstijl met kern en keuze', p2.is_visible('#vzp') and p2.evaluate("[vzSel,vzKeus].join()") == 'WK189202,dem:p65')
+    check('menuknop staat aan', p2.evaluate("document.getElementById('nwVz').getAttribute('aria-pressed')") == 'true')
+    check('pagina naast de menubalk', p2.evaluate("document.getElementById('vzp').getBoundingClientRect().left") > 40)
+    p2.screenshot(path=S + '/voorzieningen-nieuw.png')
+    p2.click('#nwVz'); p2.wait_for_timeout(200); check('menuknop sluit de pagina weer', not p2.is_visible('#vzp'))
+    p2.click('#nwVz'); p2.wait_for_timeout(300); p2.click('#nwGm'); p2.wait_for_timeout(300)
+    check('één pagina tegelijk (Gemeenten sluit Voorzieningen)', p2.is_visible('#gp') and not p2.is_visible('#vzp'))
+    # telefoon
+    m = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True).new_page()
+    m.goto(U + '#voorzieningen=WK193112'); m.wait_for_timeout(2200)
+    check('telefoon: link opent Schoonhoven', m.is_visible('#vzp') and 'Schoonhoven' in m.inner_text('#vzDetailVak'))
+    check('telefoon: geen horizontaal scrollen', m.evaluate("document.getElementById('vzInhoud').scrollWidth <= document.getElementById('vzInhoud').clientWidth + 1"))
+    m.screenshot(path=S + '/voorzieningen-mobiel.png')
+    check('geen JS-fouten', not fout, fout)
+    print('fouten:', mis); print(f'{len(ok)} goed, {len(mis)} fout'); b.close()
