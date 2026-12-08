@@ -72,6 +72,18 @@ with sync_playwright() as p:
     check('knop opent Voorzieningen in die kern', p3.is_visible('#vzp') and p3.evaluate("vzSel") == 'WK193104')
     p4 = ctx.new_page(); p4.goto(U + '#stijl=oud&thema=percentage_personen_65_jaar_en_ouder&lagen=fill,kernen'); p4.wait_for_timeout(2200)
     check('met een thema: alleen grenzen, buurten blijven aanklikbaar', p4.evaluate("!kernVlak.options.interactive && kernMetThema()"))
+    # buurt aanklikken -> knop naar de voorzieningen van de kern
+    p4.evaluate("(()=>{const l=Object.values(buurtLayer._layers).find(x=>x.feature.properties.buurtcode==='BU19310300'); l.fire('click',{latlng:l.getBounds().getCenter(),originalEvent:{}})})()"); p4.wait_for_timeout(500)
+    check('buurt-pop-up heeft knop naar de kern', p4.is_visible('.pop-vz'), p4.evaluate("document.querySelector('.pop-vz')&&document.querySelector('.pop-vz').textContent"))
+    if p4.is_visible('.pop-vz'):
+        p4.click('.pop-vz'); p4.wait_for_timeout(600)
+        check('knop opent Voorzieningen van de juiste kern', p4.is_visible('#vzp') and p4.evaluate("window.kernVan('BU19310300').code===vzSel"))
+        # wissel kernenkaart op de pagina
+        p4.click('#vzStijl [data-s=kernen]'); p4.wait_for_timeout(400)
+        check('wissel Kernen met namen', p4.evaluate("vzStijl==='kernen' && document.querySelectorAll('#vzKaart .kern-l').length===36 && document.getElementById('vzLeg').textContent.includes('Klik op een kern')"))
+        p4.screenshot(path=S + '/voorzieningen-kernenkaart.png')
+        p4.evaluate("(()=>{const l=Object.values(vzLaag._layers).find(x=>x.feature&&x.feature.properties.code==='WK051302'); if(l) l.fire('click'); else vzKies('WK051302',true)})()"); p4.wait_for_timeout(400)
+        check('klik op kern in de kernenkaart kiest die kern', p4.evaluate("vzSel")=='WK051302')
     p4.close(); p3.close()
     # telefoon
     m = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True).new_page()

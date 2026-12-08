@@ -2054,6 +2054,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   .vz-intro p{margin:0;color:var(--ink2);font-size:14px;max-width:880px}
   .vz-twee{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
   #vzKaart{height:540px;border-radius:10px;background:#f6f1f4}
+  .vz-stijl{margin:0 0 8px} .pop-vz{display:block;margin:4px 0 2px;font-size:12.5px;font-weight:600;color:var(--accent)}
   .vz-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink2);margin-top:8px} .vz-leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
   .vz-label{background:none;border:none;box-shadow:none;font:600 11px Barlow,sans-serif;color:#3b1c3f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;padding:0}
   .vz-label::before{display:none}
@@ -3123,7 +3124,9 @@ function popupHtml(f){
   }
   const inw = clean(p.aantal_inwoners);
   const klein = live && inw!==null && inw<100 ? `<div class="popklein">Kleine buurt (${nl0.format(inw)} inwoners): percentages en gemiddelden zijn hier onzeker. Het CBS rondt aantallen af op vijftallen; één huishouden of één verzorgingshuis maakt al veel verschil.</div>` : '';
-  return `<div class="pop"><div class="popkop"><h3>${nameOf(f)}</h3><div class="sub">${gmOf(f)}${p.wijknaam?' · wijk '+p.wijknaam:''}</div></div>${klein}<table>${rows}</table></div>`;
+  const kn = live && window.kernVan ? window.kernVan(p.buurtcode) : null;
+  const vzKnop = kn ? `<button type="button" class="linkbtn pop-vz" onclick="openVz('${kn.code}')">Voorzieningen in ${esc(kn.naam)} →</button>` : '';
+  return `<div class="pop"><div class="popkop"><h3>${nameOf(f)}</h3><div class="sub">${gmOf(f)}${p.wijknaam?' · wijk '+p.wijknaam:''}</div>${vzKnop}</div>${klein}<table>${rows}</table></div>`;
 }
 
 function drawBuurten(){
@@ -6000,13 +6003,14 @@ function nwBuurt(f){
   kaart.innerHTML=`<div class="nw-bkop"><div><h3>${esc(nameOf(f))}</h3><div class="nw-bsub">${esc(gmOf(f))}${p.wijknaam?' · wijk '+esc(p.wijknaam):''}</div></div><button type="button" class="tk-knop" id="nwBuurtX" aria-label="Sluiten">✕</button></div>
     ${inw!=null&&inw<100?`<div class="popklein">Kleine buurt (${nl0.format(inw)} inwoners): cijfers zijn hier onzeker.</div>`:''}
     ${groot}${vgl}<div class="nw-kern">${kern}</div>
-    <div class="nw-bknop"><button type="button" class="btn" id="nwAlles">Alle cijfers</button><button type="button" class="btn licht" id="nwGmPag">${esc(GM[g]||'Gemeente')}</button><button type="button" class="btn licht" id="nwVglGm">Vergelijk</button></div>
+    <div class="nw-bknop"><button type="button" class="btn" id="nwAlles">Alle cijfers</button><button type="button" class="btn licht" id="nwGmPag">${esc(GM[g]||'Gemeente')}</button><button type="button" class="btn licht" id="nwVglGm">Vergelijk</button>${window.kernVan&&window.kernVan(p.buurtcode)?'<button type="button" class="btn licht" id="nwVzKern">Voorzieningen</button>':''}</div>
     <div id="nwAllesVak" hidden></div>`;
   kaart.hidden=false;
   $('nwBuurtX').onclick=()=>{ kaart.hidden=true; };
   $('nwAlles').onclick=()=>{ const v=$('nwAllesVak'); v.hidden=!v.hidden; if(!v.hidden) v.innerHTML=popupHtml(f); $('nwAlles').textContent=v.hidden?'Alle cijfers':'Minder'; };
   $('nwVglGm').onclick=()=>{ vglL=g; vglR='regio'; openVgl(); };
   $('nwGmPag').onclick=()=>openGp(g);
+  if($('nwVzKern')) $('nwVzKern').onclick=()=>{ kaart.hidden=true; openVz(window.kernVan(p.buurtcode).code); };
 }
 // Standaard: de oude huisstijl (weer sinds 1-12-2026, op verzoek). Wie '✦ Nieuwe huisstijl' kiest, houdt die in
 // deze browser (localStorage). Een link met stijl=oud of stijl=nieuw gaat altijd voor. Telefoon: altijd de oude vorm.
@@ -6221,7 +6225,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('gp').hidden
    Kernen = CBS-wijken. Cijfers: CBS Nabijheid voorzieningen 2025 (gemiddelde afstand over de weg voor de inwoners,
    aantal binnen x km), uit data/kernen.json (scripts/voorzieningen_kernen.py). Signalen naast elkaar, geen oordeel. */
 const KN = DATA.kernen || null;
-let vzSel = null, vzKeus = 'vz:huisarts', vzSort = null, vzKaart = null, vzLaag = null, vzGrens = null;
+let vzSel = null, vzKeus = 'vz:huisarts', vzSort = null, vzKaart = null, vzLaag = null, vzGrens = null, vzLbl = null, vzStijl = 'kleur';
 const VZ_DEF = KN ? Object.fromEntries(KN.vz.map(v=>[v.k, v])) : {};
 const VZ_REIS = KN ? Object.fromEntries(KN.reisDefs.map(v=>[v.k, v])) : {};
 const VZ_DEM = {groei:{naam:'Groei inwoners 2020–2025', e:'%'}, p65:{naam:'65-plussers', e:'%'}, p014:{naam:'Kinderen (0–14 jaar)', e:'%'}, nb1000:{naam:'Nieuwbouw per 1.000 woningen', e:''}};
@@ -6255,14 +6259,21 @@ function vzKaartTeken(){
   if(vzLaag) vzKaart.removeLayer(vzLaag);
   vzLaag=L.geoJSON({type:'FeatureCollection', features:KN.kernen.map(k=>({type:'Feature', properties:{code:k.code}, geometry:k.geo}))}, {
     style:f=>{ const k=KN.kernen.find(x=>x.code===f.properties.code), v=I.w(k), aan=f.properties.code===vzSel;
+      if(vzStijl==='kernen') return {color:aan?'#fc7c00':'#fff', weight:aan?3.5:1.6, fillColor:KERN_KLEUR[k.gm], fillOpacity:aan?1:.9};
       return {color:aan?'#fc7c00':'#fff', weight:aan?3.5:1, fillColor:kleur(v), fillOpacity:.88}; },
     onEachFeature:(f,l)=>{ const k=KN.kernen.find(x=>x.code===f.properties.code);
       l.bindTooltip(`<b>${esc(k.naam)}</b><br>${esc(I.kort)}: ${I.fmt(I.w(k))}`, {sticky:true, className:'hover-tip'});
       l.on('click', ()=>vzKies(k.code, true)); }
   }).addTo(vzKaart);
   vzGrens.addTo(vzKaart);
+  if(!vzLbl){ vzLbl=L.layerGroup(KN.kernen.slice().sort((a,b)=>b.inw-a.inw).map(k=>L.marker([k.lp[1],k.lp[0]], {interactive:false, keyboard:false,
+      icon:L.divIcon({className:'snap-i', iconSize:[0,0], html:`<div class="snap-l kern-l${k.stad?' kern-stad':''}">${esc(k.naam)}</div>`})}))).addTo(vzKaart);
+    vzKaart.on('zoomend', ()=>labelsPlaats(vzKaart, vzLbl)); }
   vzKaart.invalidateSize();
   if(!vzKaart._vzPas){ vzKaart.fitBounds(vzLaag.getBounds(), {padding:[8,8]}); vzKaart._vzPas=true; }
+  setTimeout(()=>labelsPlaats(vzKaart, vzLbl), 0);
+  document.querySelectorAll('#vzStijl button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.s===vzStijl));
+  if(vzStijl==='kernen'){ $('vzLeg').innerHTML = `<b style="width:100%;color:var(--ink)">Kernen en wijken</b>`+Object.entries(GM).map(([g,n])=>`<span><i style="background:${KERN_KLEUR[g]}"></i>${n}</span>`).join('')+'<span style="width:100%">Klik op een kern voor de voorzieningen.</span>'; return; }
   const lab=g=>I.fmt(g).replace(' km','').replace(' min','');
   const reeks=[I.fmt(null)].length && gr.length ? [`minder dan ${lab(gr[0])}`, ...gr.slice(0,-1).map((g,i)=>`${lab(g)} – ${lab(gr[i+1])}`), `${lab(gr[gr.length-1])} of meer`] : [];
   $('vzLeg').innerHTML = `<b style="width:100%;color:var(--ink)">${esc(I.naam)}${I.e?` (${I.e})`:''}</b>`+reeks.map((t,i)=>`<span><i style="background:${RAMP[i]}"></i>${t}</span>`).join('')+'<span><i style="background:#e9e4e8"></i>geen cijfer</span><span style="width:100%">Vijf even grote groepen kernen. Klik op een kern voor alle cijfers.</span>';
@@ -6319,18 +6330,19 @@ function vzDetail(){
 }
 function renderVz(){
   if(!KN) return;
-  if(vzKaart){ vzKaart.remove(); vzKaart=null; vzLaag=null; vzGrens=null; }   // het kaartvak wordt opnieuw gemaakt; de oude kaart hangt anders aan een weggegooid vak
+  if(vzKaart){ vzKaart.remove(); vzKaart=null; vzLaag=null; vzGrens=null; vzLbl=null; }   // het kaartvak wordt opnieuw gemaakt; de oude kaart hangt anders aan een weggegooid vak
   $('vzKeuze').innerHTML=vzKeuzeOpties();
   $('vzInhoud').innerHTML=`<div class="vz-intro"><p class="bw-kicker">Strategische agenda 2026–2030 · Wonen, werken en voorzieningen in een betere balans</p>
       <h2>Waar zijn de voorzieningen, en hoe ver is het?</h2>
       <p>Per kern hoe ver de inwoners gemiddeld van een voorziening wonen en hoeveel er binnen bereik zijn, naast de groei, de vergrijzing en de nieuwbouw. Dagelijkse voorzieningen gaan over nabijheid, regionale over bereikbaarheid. De cijfers staan naast elkaar, zonder oordeel. Kernen zijn de wijken van het CBS; Gouda en Waddinxveen staan per stadsdeel.</p></div>
-    <div class="vz-twee"><div class="gp-blok"><div id="vzKaart" role="img" aria-label="Kaart van de kernen"></div><div class="vz-leg" id="vzLeg"></div></div>
+    <div class="vz-twee"><div class="gp-blok"><div class="progwissel vz-stijl" id="vzStijl" role="group" aria-label="Kaartweergave"><button type="button" data-s="kleur" aria-pressed="true">Kleur naar cijfer</button><button type="button" data-s="kernen" aria-pressed="false">Kernen met namen</button></div><div id="vzKaart" role="img" aria-label="Kaart van de kernen; klik op een kern voor de voorzieningen"></div><div class="vz-leg" id="vzLeg"></div></div>
       <div class="gp-blok"><div class="vz-lijst" id="vzLijst">${vzLijst()}</div></div></div>
     <div id="vzDetailVak">${vzDetail()}</div>
     <p class="note">Bron: CBS, Nabijheid voorzieningen ${KN.jaar} (wijkcijfers) en 2006–${KN.jaar} (gemeenten, Zuid-Holland, Nederland); inwoners en nieuwbouw: CBS Kerncijfers wijken en buurten. Het CBS telt alleen de voorzieningen die in zijn registers staan (bijvoorbeeld een huisartsenpraktijk, geen dependance) en rekent de afstand over de weg vanaf elk adres. Regio = gemiddelde van de vijf gemeenten, gewogen naar inwoners.</p>`;
   vzKoppel(); setTimeout(vzKaartTeken, 0);
 }
 function vzKoppel(){
+  document.querySelectorAll('#vzStijl button').forEach(b=>b.onclick=()=>{ vzStijl=b.dataset.s; vzKaartTeken(); });
   $('vzLijst').querySelectorAll('tbody tr').forEach(tr=>{ tr.onclick=()=>vzKies(tr.dataset.k||null, true); tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); vzKies(tr.dataset.k||null, true); } }; });
   $('vzLijst').querySelectorAll('th button').forEach(b=>b.onclick=()=>{ vzSort=b.dataset.s||null; $('vzLijst').innerHTML=vzLijst(); vzKoppel(); });
   const kn=KN.kernen.find(k=>k.code===vzSel);
@@ -6359,6 +6371,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('vzp').hidde
    Namen zijn .snap-l-labels, dus ze gaan vanzelf mee in PDF/PNG (mapToCanvas). */
 const KERN_KLEUR = {GM1901:'#e6d9f2', GM0513:'#f7dbe9', GM1931:'#f8e8d0', GM0627:'#d8ece4', GM1892:'#dae6f5'};
 const KERN_LIJN = '#8a2486';
+window.kernVan = code => KN ? KN.kernen.find(k=>k.buurten.includes(code)) : null;   // in welke kern ligt een buurt
 map.createPane('kernvlak'); map.getPane('kernvlak').style.zIndex=412;
 map.createPane('kernlbl'); map.getPane('kernlbl').style.zIndex=446; map.getPane('kernlbl').style.pointerEvents='none';
 let kernVlak=null;
@@ -6386,10 +6399,11 @@ function kernTeken(){
   }).addTo(map);
   kernPlaats();
 }
-function kernPlaats(){   // namen die elkaar overlappen verbergen; grote kernen gaan voor
-  if(!kernLabels || !map.hasLayer(kernLabels)) return;
-  const placed=[];
-  kernLabels.eachLayer(m=>{ const el=m.getElement()&&m.getElement().firstChild; if(!el) return;
+function kernPlaats(){ labelsPlaats(map, kernLabels); }
+function labelsPlaats(m0, groep){   // namen die elkaar overlappen verbergen; grote kernen gaan voor (volgorde van de groep)
+  if(!groep || !m0.hasLayer(groep)) return;
+  const placed=[], map=m0;
+  groep.eachLayer(m=>{ const el=m.getElement()&&m.getElement().firstChild; if(!el) return;
     const p=map.latLngToLayerPoint(m.getLatLng()), w=el.offsetWidth, h=el.offsetHeight, b={x0:p.x-w/2-2, x1:p.x+w/2+2, y0:p.y-h/2, y1:p.y+h/2};
     const vrij=!placed.some(q=>b.x0<q.x1 && b.x1>q.x0 && b.y0<q.y1 && b.y1>q.y0);
     el.style.visibility = vrij ? '' : 'hidden'; if(vrij) placed.push(b); });
