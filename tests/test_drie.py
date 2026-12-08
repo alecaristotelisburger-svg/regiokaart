@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.click('#vglThemas [data-p=geen]'); pg.wait_for_timeout(200); check('geen thema’s: lege tabel met uitleg', pg.is_visible('.vg-leeg'))
     pg.click('#vgTkOpen'); pg.check('[data-t=aantal_inwoners]'); pg.check('[data-t=gemiddelde_woningwaarde]'); pg.wait_for_timeout(200)
     check('twee thema’s gekozen', rij() == 2 and '2 van' in pg.inner_text('.vg-tk-tel'))
-    pg.click('#vglThemas [data-p=wonen]'); pg.wait_for_timeout(200); n_w = rij(); check('programma Ruimte & Wonen als snelkeuze', 3 < n_w < 30, n_w)
+    pg.click('#vglThemas [data-p=agenda-groei]'); pg.wait_for_timeout(200); n_w = rij(); check('programmalijn Verantwoorde groei als snelkeuze', 3 < n_w < 45, n_w)
     pg.click('#vglThemas [data-g="0"]'); pg.wait_for_timeout(200); check('hele groep aanvinken', rij() > n_w)
     check('keuze bewaard in de browser', pg.evaluate("JSON.parse(localStorage.getItem('regiokaart-vergelijk-themas-v1')).length") == rij())
     pg.click('#vglThemas [data-p=alle]'); pg.wait_for_timeout(200); check('alle thema’s terug', rij() > 60 and pg.evaluate("localStorage.getItem('regiokaart-vergelijk-themas-v1')") is None)
