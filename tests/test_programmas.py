@@ -30,7 +30,13 @@ with sync_playwright() as p:
     check('lijn met één speerpunt toont hem meteen', '4 keer per uur' in pg.inner_text('#progInhoud') and pg.evaluate("document.querySelectorAll('.progthema').length")>0)
     pg.click('#progKnoppen [data-p=agenda-bereikbaarheid]'); pg.wait_for_timeout(100)
     # --- Overlegtafels
+    pg.evaluate("openVgl()"); pg.wait_for_timeout(400)
+    check('Vergelijken: snelkeuze met de drie programmalijnen', pg.evaluate("[...document.querySelectorAll('.vg-tk-snel [data-p]')].map(b=>b.dataset.p).filter(x=>x.startsWith('agenda-')).length")==3)
+    pg.evaluate("sluitVgl()"); pg.wait_for_timeout(200)
     pg.click('.progwissel [data-m=tafels]'); pg.wait_for_timeout(200)
+    pg.evaluate("openVgl()"); pg.wait_for_timeout(400)
+    check('Vergelijken: na de wissel de vijf overlegtafels', pg.evaluate("[...document.querySelectorAll('.vg-tk-snel [data-p]')].map(b=>b.dataset.p).filter(x=>!['alle','geen'].includes(x)).join()")=='economie,wonen,mens,duurzaam,mobiliteit')
+    pg.evaluate("sluitVgl()"); pg.wait_for_timeout(200)
     check('wissel naar overlegtafels: vijf knoppen', pg.evaluate("document.querySelectorAll('#progKnoppen button').length")==5)
     check('blok staat boven Thema per buurt', pg.evaluate("document.getElementById('secProg').nextElementSibling.querySelector('#themeH')!==null"))
     check('dicht bij start', not pg.is_visible('#progInhoud'))

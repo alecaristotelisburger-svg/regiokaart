@@ -2082,7 +2082,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   .vz-gm div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:12.5px} .vz-gm b{display:block;font:700 16px "Barlow Semi Condensed",Barlow,sans-serif}
   .vz-gm b.verder{color:#b2302a} .vz-gm b.dichter{color:var(--accent)}
   @media (max-width:1100px){ .vz-twee{grid-template-columns:1fr} .vz-tegels{grid-template-columns:repeat(3,minmax(0,1fr))} .vz-gm{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media (max-width:760px){ #vzp .gp-balk{flex-wrap:wrap} #vzp .kop-midden{order:3;flex-basis:100%} #vzKeuze{flex:1;max-width:none;min-width:0} #vzInhoud{padding:14px 12px 30px} #vzKaart{height:360px} .vz-rij{grid-template-columns:minmax(0,1fr) 54px minmax(70px,1fr);} .vz-rij>:nth-child(4){grid-column:1/-1;margin-top:-4px} .vz-tegels{grid-template-columns:repeat(2,minmax(0,1fr))} .gp-balk.kop-uit .vz-kies{display:none} }
+  @media (max-width:760px){ #vzp .gp-balk.kop-uit{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:10px 12px} #vzp .kop-uit>h2{font-size:18px;white-space:normal} #vzp .kop-midden{grid-column:1/-1;grid-row:2} #vzp .kop-rechts{grid-column:2;grid-row:1} #vzKeuze{flex:1;max-width:none;min-width:0;width:100%} #vzDl:empty{display:none} #vzInhoud{padding:14px 12px 30px} #vzKaart{height:360px} .vz-rij{grid-template-columns:minmax(0,1fr) 54px minmax(70px,1fr);} .vz-rij>:nth-child(4){grid-column:1/-1;margin-top:-4px} .vz-rij.kop>:nth-child(4){display:none} .vz-tegels{grid-template-columns:repeat(2,minmax(0,1fr))} .gp-balk.kop-uit .vz-kies{display:none} }
   .gp-balk{display:flex;align-items:center;gap:14px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line)}
   .gp-balk h2{margin:0;font:700 20px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
   .gp-keuze{display:flex;gap:4px;background:var(--soft);border-radius:18px;padding:3px}
@@ -4977,7 +4977,7 @@ const PROGRAMMAS = [
 const AGENDA = [
   {k:'agenda-economie', naam:'Toekomstbestendige economie', kort:'Toekomstbestendige economie', delen:[
     {k:'economie', soort:'sp', naam:'Meer ruimte voor toekomstbestendige economie', etalage:'MKB-motor van Nederland',
-     doel:'Een geactualiseerde strategie werklocaties met onderbouwde ruimtevraag, de uitbreiding van werklocaties is geregeld, campusaanpak vanuit Campus Gouda.',
+     doel:'Een geactualiseerde strategie werklocaties met onderbouwde ruimtevraag, de uitbreiding van werklocaties is geregeld, campusaanpak vanuit Campus Gouda op alle speerpunten.',
      themas:['bedrijven_per_1000_inwoners','sl_arbeid','ww_per_1000','sl_hoog','sl_laag','bereik_auto','aantal_bedrijfsvestigingen','sl_zzp','soc_inkomen_inw','bereik_ov','voortgezet_onderwijs_gem_afstand_in_km','rt_vo'],
      lagen:[['lyrBedr','Bedrijventerreinen'],['lyrNet','Netcongestie'],['lyrNetPlan','Netuitbreiding'],['lyrRoads','Hoofdwegennet'],['lyrRail','Treinverbindingen'],['lyrSchool','Scholen (DUO)'],['lyrWinkel','Winkelgebieden'],['lyrToer','Toerisme en recreatie']]}]},
   {k:'agenda-bereikbaarheid', naam:'Duurzame bereikbaarheid', kort:'Duurzame bereikbaarheid', delen:[
@@ -5060,7 +5060,7 @@ function renderProg(){
   box.innerHTML = `<div class="progkop">Programmalijn ${p.naam}</div>` + p.delen.map(d=>{
     const isOpen=d===open, id='agd-'+d.k;
     const kop = een ? '' : `<button type="button" class="agdeelknop" data-d="${d.k}" aria-expanded="${isOpen}" aria-controls="${id}"><span class="agsoort ${d.soort}">${d.soort==='sp'?'Speerpunt':'Voorwaarde'}</span><span>${d.naam}</span><span class="pijl" aria-hidden="true">${isOpen?'▴':'▾'}</span></button>`;
-    const body = isOpen ? `<div class="agbody" id="${id}">${een?`<div class="agdeelknop" style="cursor:default"><span class="agsoort ${d.soort}">${d.soort==='sp'?'Speerpunt':'Voorwaarde'}</span><span>${d.naam}</span></div>`:''}${d.etalage?`<div class="agetalage">${d.etalage}</div>`:''}<div class="agdoel"><b>Doel 2030:</b> ${d.doel}</div>${d.knop&&!MOBIEL?`<button type="button" class="btn licht agknop" style="margin-top:8px">${d.knop[0]}</button>`:''}${progBlok(d)}</div>` : '';
+    const body = isOpen ? `<div class="agbody" id="${id}">${een?`<div class="agdeelknop" style="cursor:default"><span class="agsoort ${d.soort}">${d.soort==='sp'?'Speerpunt':'Voorwaarde'}</span><span>${d.naam}</span></div>`:''}${d.etalage?`<div class="agetalage">${d.etalage}</div>`:''}<div class="agdoel"><b>Doel 2030:</b> ${d.doel}</div>${d.knop?`<button type="button" class="btn licht agknop" style="margin-top:8px">${d.knop[0]}</button>`:''}${progBlok(d)}</div>` : '';
     return `<div class="agdeel${isOpen?' open':''}">${kop}${body}</div>`; }).join('');
   box.querySelectorAll('.agdeelknop[data-d]').forEach(b=>b.onclick=()=>{ agDeel = (open && open.k===b.dataset.d && !een) ? '' : b.dataset.d; progMeer=false; renderProg(); schrijfHash(); });
   if(open) progBlokKoppel(box.querySelector('.agbody'), open);
@@ -5486,14 +5486,18 @@ const vglGekozen = t => !vglKeuze || vglKeuze.has(t.key);
 function vglZetKeuze(k){ vglKeuze = k && k.size===vglThemas().length ? null : k;
   try{ if(vglKeuze) localStorage.setItem(VGL_OPSLAG, JSON.stringify([...vglKeuze])); else localStorage.removeItem(VGL_OPSLAG); }catch(e){}
   renderVglThemas(); renderVgl(); }
+// snelkeuze volgt de indeling van het blok Regionale agenda: de drie programmalijnen of de vijf overlegtafels (8-12-2026)
+const vglIndeling = () => progModus==='agenda'
+  ? AGENDA.map(l=>({k:l.k, naam:'de programmalijn '+l.naam, kort:l.kort, themas:[...new Set(l.delen.flatMap(d=>d.themas))]}))
+  : PROGRAMMAS.map(p=>({k:p.k, naam:'de overlegtafel '+p.naam, kort:p.kort, themas:p.themas}));
 function renderVglThemas(){
   const T=vglThemas(), n=T.filter(vglGekozen).length, open=$('vglThemas').classList.contains('open');
   const groepen=[...new Set(T.map(t=>t.g))];
-  const actief = k => { const p=PROGRAMMAS.find(x=>x.k===k), ks=p.themas.filter(x=>T.some(t=>t.key===x)); return vglKeuze && vglKeuze.size===ks.length && ks.every(x=>vglKeuze.has(x)); };
+  const actief = k => { const p=vglIndeling().find(x=>x.k===k), ks=p.themas.filter(x=>T.some(t=>t.key===x)); return vglKeuze && vglKeuze.size===ks.length && ks.every(x=>vglKeuze.has(x)); };
   $('vglThemas').innerHTML = `<div class="vg-tk-rij">
       <button type="button" class="btn vg-tk-knop" id="vgTkOpen" aria-expanded="${open}">Thema’s kiezen <span aria-hidden="true">${open?'▴':'▾'}</span></button>
       <span class="vg-tk-tel">${n===T.length?`Alle ${T.length} thema’s`:`${n} van ${T.length} thema’s`}</span>
-      <span class="vg-tk-snel"><span class="vg-tk-lbl">Snel kiezen:</span><button type="button" class="vg-chip${!vglKeuze?' aan':''}" data-p="alle">Alle</button><button type="button" class="vg-chip" data-p="geen">Geen</button>${PROGRAMMAS.map(p=>`<button type="button" class="vg-chip${actief(p.k)?' aan':''}" data-p="${p.k}" title="Thema’s van het programma ${esc(p.naam)}">${esc(p.kort)}</button>`).join('')}</span></div>
+      <span class="vg-tk-snel"><span class="vg-tk-lbl">Snel kiezen:</span><button type="button" class="vg-chip${!vglKeuze?' aan':''}" data-p="alle">Alle</button><button type="button" class="vg-chip" data-p="geen">Geen</button>${vglIndeling().map(p=>`<button type="button" class="vg-chip${actief(p.k)?' aan':''}" data-p="${p.k}" title="Thema’s van ${esc(p.naam)}">${esc(p.kort)}</button>`).join('')}</span></div>
     ${vglKeuze && n && n<=14 ? `<div class="vg-tk-gekozen">${T.filter(vglGekozen).map(t=>`<button type="button" class="vg-chip aan" data-weg="${t.key}" title="Weghalen">${esc(t.label)} <span aria-hidden="true">✕</span></button>`).join('')}</div>`:''}
     <div class="vg-tk-lijst"${open?'':' hidden'}>${groepen.map((g,gi)=>{ const G=T.filter(t=>t.g===g), m=G.filter(vglGekozen).length;
       return `<fieldset><legend><label><input type="checkbox" data-g="${gi}" ${m===G.length?'checked':''} ${m&&m<G.length?'data-half="1"':''}> ${esc(g)} <span class="vg-tk-n">${m}/${G.length}</span></label></legend>
@@ -5503,7 +5507,7 @@ function renderVglThemas(){
   $('vgTkOpen').onclick=()=>{ W.classList.toggle('open'); renderVglThemas(); };
   W.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ const p=b.dataset.p;
     if(p==='alle') vglZetKeuze(null); else if(p==='geen') vglZetKeuze(new Set());
-    else vglZetKeuze(new Set(PROGRAMMAS.find(x=>x.k===p).themas.filter(x=>T.some(t=>t.key===x)))); });
+    else vglZetKeuze(new Set(vglIndeling().find(x=>x.k===p).themas.filter(x=>T.some(t=>t.key===x)))); });
   W.querySelectorAll('[data-weg]').forEach(b=>b.onclick=()=>{ const k=huidig(); k.delete(b.dataset.weg); vglZetKeuze(k); });
   W.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{ const k=huidig(); c.checked?k.add(c.dataset.t):k.delete(c.dataset.t); vglZetKeuze(k); });
   W.querySelectorAll('[data-g]').forEach(c=>c.onchange=()=>{ const k=huidig(); T.filter(t=>t.g===groepen[+c.dataset.g]).forEach(t=>c.checked?k.add(t.key):k.delete(t.key)); vglZetKeuze(k); });
