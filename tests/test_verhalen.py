@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test van de knop Verhalen en de zes kaartverhalen (nieuwe huisstijl, 30-11-2026).
+"""Test van de knop Verhalen en de twaalf kaartverhalen (nieuwe huisstijl, 30-11-2026; zes extra op 15-12-2026).
 Gebruik: .venv/bin/python tests/test_verhalen.py   (na scripts/bouw_kaart.py)"""
 import os, sys
 from playwright.sync_api import sync_playwright
@@ -12,7 +12,7 @@ def check(naam, ok, extra=''):
     print(('OK   ' if ok else 'FOUT ') + naam + (f'  ({extra})' if extra else ''))
     if not ok: fout.append(naam)
 
-IDS = ['bodemdaling', 'netcongestie', 'wonen', 'ouder', 'bereikbaar', 'aardgasvrij']
+IDS = ['bodemdaling', 'netcongestie', 'wonen', 'ouder', 'bereikbaar', 'aardgasvrij', 'jonggezin', 'woningmarkt', 'nabij', 'werk', 'klimaat', 'groenehart']
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     pg = b.new_page(viewport={'width': 1440, 'height': 900})
@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.goto(URL + '#stijl=nieuw&achtergrond=geen'); pg.wait_for_timeout(1500)
     check('knop Verhalen in de balk', pg.locator('#nwVerhalen').is_visible())
     pg.click('#nwVerhalen'); pg.wait_for_timeout(300)
-    check('overzicht met zes verhalen', pg.locator('#vhKiesLijst .vk-kaart').count() == 6)
+    check('overzicht met twaalf verhalen', pg.locator('#vhKiesLijst .vk-kaart').count() == 12)
     check('link bevat verhaal=alle', 'verhaal=alle' in pg.evaluate('stateHash()'))
     for v in IDS:
         pg.click(f'#vhKiesLijst [data-v={v}]'); pg.wait_for_timeout(500)
@@ -33,6 +33,13 @@ with sync_playwright() as p:
             ok = ok and bool(pg.evaluate("$('vhTitel').textContent")) and not pg.evaluate("$('vhLeg').hidden")
         check(f'{v}: {n} hoofdstukken, elk met kaarttitel en legenda', n >= 5 and ok)
         check(f'{v}: geen lege getallen in de tekst', leeg == 0, leeg)
+        if v in IDS[6:]:
+            for i in range(n):
+                pg.evaluate(f'vhNu=-1; vhToon({i})'); pg.wait_for_timeout(900)
+                pg.screenshot(path=os.path.join(UIT, f'verhaal_{v}_{i+1}.png'))
+            # buurtkaarten in de nieuwe verhalen: weinig lege buurten (van de bewoonde buurten)
+            leegste = pg.evaluate("Math.max(0,...vhHoofdstukken.filter(h=>h.k).map(h=>buurten.features.filter(f=>(clean(f.properties.aantal_inwoners)||0)>=50 && cleanK(f.properties,h.k)==null).length))")
+            check(f'{v}: buurtkaarten met hooguit 25 lege bewoonde buurten', leegste <= 25, leegste)
         check(f'{v}: link bevat verhaal', f'verhaal={v}' in pg.evaluate('stateHash()'))
         pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
         check(f'{v}: Esc terug naar het overzicht', pg.evaluate("$('verhaal').hidden && !$('vhKies').hidden"))

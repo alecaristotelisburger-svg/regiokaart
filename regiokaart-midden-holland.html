@@ -2576,7 +2576,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <div id="mlForm" class="ml-form" hidden role="dialog" aria-label="Punt, route of gebied bewerken"></div>
   <div id="mlImport" class="ml-import" hidden role="dialog" aria-labelledby="mlImpTitel"><div class="ml-impkaart"><div class="ml-fkop"><b id="mlImpTitel">Lijst of bestand inlezen</b><button type="button" class="tk-knop" id="mlImportX" aria-label="Sluiten">✕</button></div><div id="mlImpIn"></div></div></div>
   <div id="vhKies" role="dialog" aria-labelledby="vhKiesTitel" hidden>
-    <div class="gp-balk kop-uit" style="--kopbreed:1188px"><h2 id="vhKiesTitel">Verhalen</h2><div class="kop-midden"><p class="note" style="margin:0">Zes kaartverhalen over de opgaven van de regio. Scroll door een verhaal: de kaart verandert mee.</p></div><div class="kop-rechts"><button type="button" class="tk-knop" id="vhKiesSluit" aria-label="Verhalen sluiten">✕</button></div></div>
+    <div class="gp-balk kop-uit" style="--kopbreed:1188px"><h2 id="vhKiesTitel">Verhalen</h2><div class="kop-midden"><p class="note" style="margin:0">Twaalf kaartverhalen over de opgaven van de regio. Scroll door een verhaal: de kaart verandert mee.</p></div><div class="kop-rechts"><button type="button" class="tk-knop" id="vhKiesSluit" aria-label="Verhalen sluiten">✕</button></div></div>
     <div class="vk-raster" id="vhKiesLijst"></div>
   </div>
   <div id="verhaal" role="dialog" aria-labelledby="vhTitel" hidden>
@@ -6804,6 +6804,8 @@ const VH_BRON = {
   middengebied:['Provincie Zuid-Holland: bestuurlijke overeenkomst Middengebied Zuidplaspolder','https://www.zuid-holland.nl/politiek-bestuur/gedeputeerde-staten/besluiten/besluit/bestuurlijke-overeenkomst-ontwikkeling-middengebied-zuidplaspolder'],
   goudaWarmte:['Gemeente Gouda: Transitievisie Warmte (2021)','https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2021-75095/1/bijlage/exb-2021-75095.pdf'],
   waddWarmte:['Gemeente Waddinxveen: Transitievisie Warmte (2021)','https://zoek.officielebekendmakingen.nl/gmb-2021-365421.pdf'],
+  rwsNap:['Rijkswaterstaat: Normaal Amsterdams Peil','https://www.rijkswaterstaat.nl/zakelijk/open-data/normaal-amsterdams-peil'],
+  nosCortelande:['NOS: nieuw dorp op laagste punt van Nederland gaat Cortelande heten','https://nos.nl/l/2540523'],
 };
 const vhT = k => THEMES.find(t=>t.key===k);
 const vhReg = k => vhT(k) ? gebiedWaarde('regio', vhT(k), false) : null;
@@ -6939,6 +6941,173 @@ const VERHALEN = [
     p:`In ${vhF('ea_totaal',vhReg('ea_totaal'))} van de woningen woont een huishouden dat moeite heeft met de energierekening (TNO-definitie van energiearmoede). Juist zij kunnen niet zelf investeren in isolatie of een warmtepomp. Daar ligt een opgave voor gemeenten en corporaties.`, link:'#stijl=nieuw&thema=ea_totaal&lagen=fill'},
   ]; }},
 ];
+/* ---------- Zes extra verhalen (15-12-2026) over de opgaven van de regio ----------
+   Alleen kaarten die (bijna) overal een waarde hebben: buurtthema's met weinig lege buurten, of kaartlagen die de hele regio dekken. */
+const vhVgl = (k,a,b,meer='meer',minder='minder') => a==null||b==null ? 'ongeveer evenveel' : vhF(k,a)===vhF(k,b) ? 'evenveel' : a>b ? meer : minder;
+const vhGmUiterst = (k,r=1) => { const g=Object.keys(GM).filter(g=>vhGm(k,g)!=null).sort((a,b)=>r*(vhGm(k,b)-vhGm(k,a)))[0]; return g ? `${GM[g]} (${vhF(k,vhGm(k,g))})` : '–'; };
+const vhNaam = (k,r=1) => { const f=vhTop(k,r); return f ? `${nameOf(f)} (${vhF(k,cleanK(f.properties,k))})` : '–'; };
+// gemeenten als vlakken, gekleurd naar een waarde per gemeente
+function vhGemKaart(titel, waarde, fmt, uitleg=''){
+  return ()=>{ const v=Object.fromEntries(Object.keys(GM).map(g=>[g,waarde(g)])), w=Object.values(v).filter(x=>x!=null).sort((a,b)=>a-b);
+    const kl=x=>x==null?NODATA:RAMP[Math.min(4, Math.round((w.length>1?(x-w[0])/(w[w.length-1]-w[0]):.5)*4))];
+    const laag=L.geoJSON(gemeenten,{style:f=>({color:'#fff',weight:1.5,fillColor:kl(v[f.properties.gemeentecode]),fillOpacity:.85})})
+      .bindTooltip(l=>`${GM[l.feature.properties.gemeentecode]}: ${fmt(v[l.feature.properties.gemeentecode])}`,{sticky:true});
+    return {titel, laag, leg:Object.keys(GM).sort((a,b)=>(v[b]??-1)-(v[a]??-1)).map(g=>`<div class="kl-r"><i style="background:${kl(v[g])}"></i>${GM[g]}: ${fmt(v[g])}</div>`).join('')+(uitleg?`<div class="kl-r" style="opacity:.8">${uitleg}</div>`:'')}; };
+}
+const vhPendelEigen = g => { const u=((DATA.pendel||{}).gemeenten||{})[g]; if(!u) return null; const i=u.uit.totaal.length-1; return u.uit.totaal[i] ? (u.uit.eigen[i]+u.uit.regio[i])/u.uit.totaal[i]*100 : null; };
+// bedrijventerreinen: naar soort terrein, naar banen of naar ruimte die nog uit te geven is
+function vhBedr(wijze){
+  const BT=DATA.bedrijventerreinen.features, SK={'Distributie':'#f2893a','Industrie':'#7a3fb5','Gemengd':'#8f7fd0','Agribusiness':'#4fae9f'};
+  if(wijze==='banen') return ()=>({titel:'Banen op bedrijventerreinen (werkzame personen)', laag:L.layerGroup([L.geoJSON(BT,{style:{color:'#8f7fd0',weight:.8,fillColor:'#8f7fd0',fillOpacity:.18}}),
+      ...BT.filter(f=>f.properties.wp).map(f=>L.circleMarker(L.geoJSON(f).getBounds().getCenter(),{radius:3+Math.sqrt(f.properties.wp)/4.2,color:'#fff',weight:1,fillColor:'#5b0065',fillOpacity:.75}).bindTooltip(`${esc(f.properties.n)}: ${nl0.format(f.properties.wp)} werkzame personen`))]),
+    leg:'<div class="kl-r"><i style="background:#5b0065;border-radius:50%;width:8px;height:8px"></i>100 werkzame personen</div><div class="kl-r"><i style="background:#5b0065;border-radius:50%;width:22px;height:22px"></i>2.000 of meer</div>'});
+  if(wijze==='ruimte') return ()=>({titel:'Bedrijventerreinen: is er nog grond uit te geven?', laag:L.geoJSON(BT,{style:f=>({color:'#fff',weight:.8,fillColor:f.properties.uitg>0?'#7a3fb5':'#c9c0c6',fillOpacity:.85})}).bindTooltip(l=>`${esc(l.feature.properties.n)}: ${l.feature.properties.uitg>0?nl1v.format(l.feature.properties.uitg)+' ha uit te geven':'vol'}`,{sticky:true}),
+    leg:'<div class="kl-r"><i style="background:#7a3fb5"></i>nog grond uit te geven</div><div class="kl-r"><i style="background:#c9c0c6"></i>vol</div>'});
+  return ()=>({titel:'Bedrijventerreinen naar soort', laag:L.geoJSON(BT,{style:f=>({color:'#fff',weight:.8,fillColor:SK[f.properties.type]||'#b3a9b6',fillOpacity:.85})}).bindTooltip(l=>`${esc(l.feature.properties.n)} (${esc(l.feature.properties.type||'soort onbekend')})`,{sticky:true}),
+    leg:Object.entries(SK).map(([n,c])=>`<div class="kl-r"><i style="background:${c}"></i>${n.toLowerCase()}</div>`).join('')+'<div class="kl-r"><i style="background:#b3a9b6"></i>onbekend</div>'});
+}
+const vhKm = f => { let s=0; const lijn=c=>{ for(let i=1;i<c.length;i++) s+=L.latLng(c[i-1][1],c[i-1][0]).distanceTo(L.latLng(c[i][1],c[i][0])); }; const g=f.geometry; if(g.type==='LineString') lijn(g.coordinates); else if(g.type==='MultiLineString') g.coordinates.forEach(lijn); return s/1000; };
+function vhDijken(){
+  return {titel:'Dijken en waterkeringen', laag:L.geoJSON(DATA.keringen,{style:f=>{ const k=KER[f.properties.c]||KER.overig; return {color:k.c, weight:k.w, opacity:.95}; }}).bindTooltip(l=>esc(l.feature.properties.n||''),{sticky:true}),
+    leg:['primair','regionaal','overig'].map(c=>`<div class="kl-r"><i style="background:${KER[c].c};height:${Math.max(2,KER[c].w-1)}px"></i>${KER[c].l.toLowerCase()}</div>`).join('')};
+}
+function vhNatuur(){
+  return {titel:'Natuurnetwerk Nederland en Natura 2000', laag:L.layerGroup([L.geoJSON(DATA.nnn,{style:{color:'#4e8a5c',weight:.6,fillColor:'#8cc49a',fillOpacity:.7}}), L.geoJSON(DATA.n2k,{style:{color:'#2f6b44',weight:1.6,dashArray:'5 4',fillColor:'#4a8a5f',fillOpacity:.25}})]),
+    leg:'<div class="kl-r"><i style="background:#8cc49a"></i>Natuurnetwerk Nederland</div><div class="kl-r"><i style="background:#4a8a5f;opacity:.6;border:1px dashed #2f6b44"></i>Natura 2000</div>'};
+}
+function vhErfgoed(){
+  const E=DATA.erfgoed, G=E.vlak.features.filter(f=>/gezicht/i.test(f.properties.s));
+  return {titel:'Rijksmonumenten en beschermde gezichten', laag:L.layerGroup([L.geoJSON({type:'FeatureCollection',features:G},{style:{color:'#7d3f72',weight:2.5,dashArray:'6 4',fillColor:'#c9a3c0',fillOpacity:.35}}).bindTooltip(l=>`Beschermd gezicht: ${esc(l.feature.properties.n)} (${l.feature.properties.j})`,{sticky:true}),
+      ...E.mon.map(([x,y])=>L.circleMarker([y,x],{radius:3.6,color:'#fff',weight:.7,fillColor:'#7d3f72',fillOpacity:.95}))]),
+    leg:'<div class="kl-r"><i style="background:#7d3f72;border-radius:50%;width:9px;height:9px"></i>rijksmonument</div><div class="kl-r"><i style="border:2px dashed #7d3f72;background:#c9a3c0"></i>beschermd stads- of dorpsgezicht</div>'};
+}
+const LANDSCHAP_K = {'Veenlandschap':'#b9cf8f','Glaslandschap':'#d9c7e8','Deltalandschap':'#7cc0bb','Steden':'#d7c7bf','Water':'#9ec7e6'};
+function vhLandschap(){
+  const F=DATA.prov.kwaliteit.landschap, tel={}; F.features.forEach(f=>{ tel[f.properties.h]=1; });
+  return {titel:'Landschappen (kwaliteitskaart van de provincie)', laag:L.geoJSON(F,{style:f=>({color:'#fff',weight:.5,fillColor:LANDSCHAP_K[f.properties.h]||'#ddd',fillOpacity:.85})}).bindTooltip(l=>esc(l.feature.properties.l),{sticky:true}),
+    leg:Object.keys(LANDSCHAP_K).filter(h=>tel[h]).map(h=>`<div class="kl-r"><i style="background:${LANDSCHAP_K[h]}"></i>${h.toLowerCase()}</div>`).join('')};
+}
+function vhToerisme(){
+  const P=MR.toerisme.punten, S=MR.toerisme.soorten, slaap=new Set(['Hotel','B&B / pension','Camping','Camperplaats','Hostel','Vakantiehuis']);
+  const kl=i=>slaap.has(S[i])?'#f2893a':'#5b0065';
+  return {titel:'Overnachten en bezienswaardigheden (OpenStreetMap)', laag:L.layerGroup(P.map(([x,y,i,n])=>L.circleMarker([y,x],{radius:4.5,color:'#fff',weight:1,fillColor:kl(i),fillOpacity:.9}).bindTooltip(`${esc(n||S[i])} (${esc(S[i]).toLowerCase()})`))),
+    leg:'<div class="kl-r"><i style="background:#f2893a;border-radius:50%;width:10px;height:10px"></i>overnachten</div><div class="kl-r"><i style="background:#5b0065;border-radius:50%;width:10px;height:10px"></i>museum, bezienswaardigheid, uitzichtpunt</div>'};
+}
+function vhKernen(){
+  return {titel:'De 36 kernen en wijken', laag:L.geoJSON({type:'FeatureCollection',features:KN.kernen.map(k=>({type:'Feature',properties:{n:k.naam,gm:k.gm,inw:k.inw},geometry:k.geo}))},{style:f=>({color:'#fff',weight:1.4,fillColor:KERN_KLEUR[f.properties.gm],fillOpacity:.95})}).bindTooltip(l=>`${esc(l.feature.properties.n)}: ${nl0.format(l.feature.properties.inw)} inwoners`,{sticky:true}),
+    leg:Object.entries(GM).map(([g,n])=>`<div class="kl-r"><i style="background:${KERN_KLEUR[g]}"></i>${n}</div>`).join('')};
+}
+function vhBouwlocaties(){
+  const W=MR.woningbouw.gebieden, B=(NW.bouw||{punten:[]}).punten, K={'Woningbouwlocatie':'#7a3fb5','Stationsomgeving':'#f2893a','Bedrijventerreinlocatie':'#c9c0c6'};
+  return {titel:'Grote bouwlocaties en nieuwbouw in uitvoering', laag:L.layerGroup([L.geoJSON(W,{style:f=>({color:K[f.properties.n]||'#999',weight:1.5,fillColor:K[f.properties.n]||'#999',fillOpacity:.4})}).bindTooltip(l=>esc(l.feature.properties.n),{sticky:true}),
+      ...B.map(([x,y])=>L.circleMarker([y,x],{radius:2.4,color:'#fff',weight:.4,fillColor:'#e8743b',fillOpacity:.9}))]),
+    leg:'<div class="kl-r"><i style="background:#7a3fb5;opacity:.7"></i>grote woningbouwlocatie (provincie)</div><div class="kl-r"><i style="background:#f2893a;opacity:.7"></i>stationsomgeving</div><div class="kl-r"><i style="background:#e8743b;border-radius:50%;width:8px;height:8px"></i>pand in aanbouw of met vergunning</div>'};
+}
+const VERHALEN_EXTRA = [
+ {id:'jonggezin', titel:'Een regio van gezinnen', kicker:'Bevolking', kleur:'#4fae9f', ic:'☺',
+  kort:'Meer kinderen, meer gezinnen en grotere huishoudens dan gemiddeld. Waar wonen de jonge gezinnen, en wat vraagt dat?',
+  intro:'Midden-Holland vergrijst, maar er wonen ook veel jonge gezinnen. Dit verhaal gaat over de jonge kant van de regio: waar kinderen opgroeien en wat dat vraagt.',
+  hfst:()=>{ const kk='percentage_huishoudens_met_kinderen', k0='percentage_personen_0_tot_15_jaar', kg='geboortes_per_1000_inwoners', kj='percentage_personen_15_tot_25_jaar', kh='gemiddelde_huishoudsgrootte', ke='percentage_eenpersoonshuishoudens';
+   const S=(DATA.pendel||{}).studenten, sj=S?S.jaren.length-1:0, mbo=S?Object.keys(GM).reduce((a,g)=>a+((S[g]||{}).mbo||[])[sj]||a,0):null;
+   return [
+   {t:'Gezinnen met kinderen', groot:vhF(kk,vhReg(kk)), k:kk,
+    p:`In de regio woont in ${vhF(kk,vhReg(kk))} van de huishoudens een gezin met kinderen, ${vhVgl(kk,vhReg(kk),vhNL(kk))} dan in Nederland (${vhF(kk,vhNL(kk))}). Het hoogst is het in ${vhNaam(kk)}.`, link:'#stijl=nieuw&thema='+kk+'&lagen=fill'},
+   {t:'Waar kinderen opgroeien', groot:vhF(k0,vhReg(k0)), k:k0,
+    p:`${vhF(k0,vhReg(k0))} van de inwoners is jonger dan 15 (Nederland ${vhF(k0,vhNL(k0))}). Per buurt loopt dat sterk uiteen: van ${vhNaam(k0,-1)} tot ${vhNaam(k0)}. Waar veel kinderen wonen, zijn scholen, kinderopvang en speelplekken dichtbij het belangrijkst.`, link:'#stijl=nieuw&thema='+k0+'&lagen=fill'},
+   {t:'Veel geboortes', groot:vhF(kg,vhReg(kg)), k:kg,
+    p:`Per 1.000 inwoners werden er in de regio ${vhF(kg,vhReg(kg)).replace(' per 1.000','')} kinderen geboren, tegen ${vhF(kg,vhNL(kg)).replace(' per 1.000','')} in Nederland. Het hoogst is het in ${vhNaam(kg)}. Meer geboortes betekent op termijn meer vraag naar kinderopvang, scholen en later naar woningen voor starters.`, link:'#stijl=nieuw&thema='+kg+'&lagen=fill'},
+   {t:'Jongeren en studenten', groot:vhF(kj,vhReg(kj)), k:kj,
+    p:`${vhF(kj,vhReg(kj))} van de inwoners is tussen 15 en 25 jaar (Nederland ${vhF(kj,vhNL(kj))}).${mbo?` In ${S.jaren[sj]} volgden ${nl0.format(Math.round(mbo/10)*10)} inwoners van de regio een mbo-opleiding.`:''} Zij zijn de vakmensen van straks, in techniek, zorg en ICT.`, link:'#stijl=nieuw&thema='+kj+'&lagen=fill'},
+   {t:'Grotere huishoudens', groot:vhF(kh,vhReg(kh)), k:kh,
+    p:`Een huishouden in de regio telt gemiddeld ${vhF(kh,vhReg(kh))} (Nederland ${vhF(kh,vhNL(kh))}). ${vhF(ke,vhReg(ke))} van de huishoudens is een eenpersoonshuishouden, ${vhVgl(ke,vhReg(ke),vhNL(ke))} dan landelijk (${vhF(ke,vhNL(ke))}). Per gemeente loopt de gemiddelde grootte uiteen van ${vhGmUiterst(kh,-1)} tot ${vhGmUiterst(kh)}. Dat bepaalt mee welke woningen er nodig zijn.`, link:'#stijl=nieuw&thema='+kh+'&lagen=fill'},
+  ]; }},
+ {id:'woningmarkt', titel:'Voor wie bouwen we?', kicker:'Volkshuisvesting', kleur:'#6b8fd6', ic:'▦',
+  kort:'Veel koopwoningen en eengezinshuizen. De nieuwe wet vraagt meer sociale en betaalbare woningen. Hoe ziet de woningvoorraad eruit?',
+  intro:'Sinds 1 juli 2026 geldt de Wet versterking regie volkshuisvesting. Gemeenten moeten samen afspreken hoeveel en welke woningen ze bouwen. Wat er al staat, bepaalt wat er nog nodig is.',
+  hfst:()=>{ const kk='percentage_koopwoningen', kc='perc_huurwoningen_in_bezit_woningcorporaties', ka='percentage_meergezinswoning', kn='perc_bouwjaar_afgelopen_10_jaar';
+   return [
+   {t:'Vooral koopwoningen', groot:vhF(kk,vhReg(kk)), k:kk,
+    p:`${vhF(kk,vhReg(kk))} van de woningen in de regio is een koopwoning, ${vhVgl(kk,vhReg(kk),vhNL(kk))} dan in Nederland (${vhF(kk,vhNL(kk))}). Per gemeente loopt het uiteen van ${vhGmUiterst(kk,-1)} tot ${vhGmUiterst(kk)}.`, link:'#stijl=nieuw&thema='+kk+'&lagen=fill'},
+   {t:'Sociale huur', groot:vhF(kc,vhReg(kc)), k:kc,
+    p:`${vhF(kc,vhReg(kc))} van alle woningen is van een woningcorporatie (Nederland ${vhF(kc,vhNL(kc))}). De Wet versterking regie volkshuisvesting stuurt erop dat van de nieuwe woningen twee derde betaalbaar is en 30% sociale huur. De sociale huurwoningen staan niet gelijk verdeeld: het hoogste aandeel is in ${vhNaam(kc)}.`, link:'#stijl=nieuw&thema='+kc+'&lagen=fill'},
+   {t:'Eengezinswoning of appartement', groot:vhF(ka,vhReg(ka)), k:ka,
+    p:`${vhF(ka,vhReg(ka))} van de woningen is een appartement (Nederland ${vhF(ka,vhNL(ka))}); de rest zijn eengezinswoningen. Voor ouderen die kleiner willen wonen en voor starters zijn er dus relatief weinig appartementen. Per gemeente: van ${vhGmUiterst(ka,-1)} tot ${vhGmUiterst(ka)}.`, link:'#stijl=nieuw&thema='+ka+'&lagen=fill'},
+   {t:'Nieuw gebouwd', groot:vhF(kn,vhReg(kn)), k:kn,
+    p:`${vhF(kn,vhReg(kn))} van de woningen is in de afgelopen tien jaar gebouwd (Nederland ${vhF(kn,vhNL(kn))}). Bouwen gaat hier niet vanzelf: bouwen op slappe bodem is duurder en het stroomnet zit vol.`, link:'#stijl=nieuw&thema='+kn+'&lagen=fill'},
+   {t:'De grote locaties', groot:'8.000 woningen', kaart:vhBouwlocaties,
+    p:'De grootste nieuwe locatie is Cortelande in de Zuidplaspolder: een nieuw dorp met zo’n 8.000 woningen. Op de kaart staan de grote bouwlocaties van de provincie en alle panden waar nu gebouwd wordt of een vergunning voor is.', bron:[VH_BRON.nosCortelande], link:'#stijl=nieuw&lagen=woningbouw,nieuwbouw'},
+  ]; }},
+ {id:'nabij', titel:'Alles om de hoek?', kicker:'Voorzieningen', kleur:'#e0a040', ic:'◎',
+  kort:'Hoe ver is het naar de supermarkt, de huisarts, de school en het ziekenhuis? Een verhaal over nabijheid.',
+  intro:'Groei vraagt dat voorzieningen meegroeien. Dit verhaal laat zien hoe ver de dagelijkse voorzieningen gemiddeld van huis liggen, buurt voor buurt.',
+  hfst:()=>{ const ks='grote_supermarkt_gemiddelde_afstand_in_km', kh='huisartsenpraktijk_gemiddelde_afstand_in_km', kb='basisonderwijs_gemiddelde_afstand_in_km';
+   return [
+   {t:'De supermarkt', groot:vhF(ks,vhReg(ks)), k:ks,
+    p:`Gemiddeld woon je in de regio ${vhF(ks,vhReg(ks))} van een grote supermarkt (Nederland ${vhF(ks,vhNL(ks))}). Per buurt loopt dat uiteen van ${vhNaam(ks,-1)} tot ${vhNaam(ks)}.`, link:'#stijl=nieuw&thema='+ks+'&lagen=fill'},
+   {t:'De huisarts', groot:vhF(kh,vhReg(kh)), k:kh,
+    p:`De dichtstbijzijnde huisartsenpraktijk ligt gemiddeld op ${vhF(kh,vhReg(kh))} (Nederland ${vhF(kh,vhNL(kh))}). Voor ouderen zonder auto en voor gezinnen met jonge kinderen maakt die afstand verschil. Het verst is het in ${vhNaam(kh)}.`, link:'#stijl=nieuw&thema='+kh+'&lagen=fill'},
+   {t:'De basisschool', groot:vhF(kb,vhReg(kb)), k:kb,
+    p:`De basisschool is gemiddeld ${vhF(kb,vhReg(kb))} van huis (Nederland ${vhF(kb,vhNL(kb))}): bijna overal te lopen of te fietsen. Alleen in de buitengebieden is de school verder weg, zoals in ${vhNaam(kb)}.`, link:'#stijl=nieuw&thema='+kb+'&lagen=fill'},
+   {t:'Fietsen naar de middelbare school', groot:vhF('rt_vo',vhReg('rt_vo')), k:'rt_vo',
+    p:`Een scholier fietst gemiddeld ${vhF('rt_vo',vhReg('rt_vo'))} naar de dichtstbijzijnde middelbare school. Vanuit ${vhNaam('rt_vo')} duurt dat het langst. Die tocht maken jongeren vijf of zes jaar lang, elke schooldag.`, link:'#stijl=nieuw&thema=rt_vo&lagen=fill'},
+   {t:'Het ziekenhuis', groot:vhF('rt_ziekenhuis',vhReg('rt_ziekenhuis')), k:'rt_ziekenhuis',
+    p:`Met de auto ben je gemiddeld in ${vhF('rt_ziekenhuis',vhReg('rt_ziekenhuis'))} bij een ziekenhuis. Vanuit ${vhNaam('rt_ziekenhuis')} is het het verst.`, link:'#stijl=nieuw&thema=rt_ziekenhuis&lagen=fill'},
+   {t:'Per kern bekeken', groot:`${KN?KN.kernen.length:36} kernen`, kaart:vhKernen,
+    p:'Op de pagina Voorzieningen staan alle 36 kernen en wijken van de regio naast elkaar: afstanden, reistijden, inwoners en hoe de bevolking verandert. Zonder oordeel, zodat gemeenten zelf het gesprek kunnen voeren over wat waar nodig is.', link:'#stijl=nieuw&voorzieningen=regio'},
+  ]; }},
+ {id:'werk', titel:'Meer dan een forensenregio', kicker:'Economie', kleur:'#7a3fb5', ic:'⚙',
+  kort:'Veel inwoners werken in Rotterdam, Utrecht of Den Haag. Maar de regio heeft ook een sterke eigen economie. Waar wordt hier gewerkt?',
+  intro:'Veel inwoners werken buiten de regio. Maar Midden-Holland heeft ook een eigen economie, met mkb en familiebedrijven, maakindustrie, logistiek en glastuinbouw. En de ruimte voor bedrijven is krap. Een verhaal over werk en werklocaties.',
+  hfst:()=>{ const pg=Object.keys(GM).filter(g=>vhPendelEigen(g)!=null).sort((a,b)=>vhPendelEigen(b)-vhPendelEigen(a)), pf=g=>`${GM[g]} (${Math.round(vhPendelEigen(g))}%)`; const R=(DATA.pendel||{}).regio, i=R?R.uit.totaal.length-1:0, jr=DATA.pendel?DATA.pendel.jaren[i]:'', bin=R&&R.uit.totaal[i]?R.uit.binnen[i]/R.uit.totaal[i]*100:null;
+   const BT=DATA.bedrijventerreinen.features, nT=t=>BT.filter(f=>f.properties.type===t).length, topT=BT.slice().sort((a,b)=>(b.properties.wp||0)-(a.properties.wp||0))[0], ha=BT.reduce((a,f)=>a+(f.properties.bruto||0),0), wp=BT.reduce((a,f)=>a+(f.properties.wp||0),0), ug=BT.reduce((a,f)=>a+(f.properties.uitg||0),0), vol=BT.filter(f=>!(f.properties.uitg>0)).length;
+   return [
+   {t:'Werken in de eigen regio', groot:bin==null?'':Math.round(bin)+'%', kaart:vhGemKaart(`Werknemers die in de eigen regio werken (${jr})`, vhPendelEigen, v=>v==null?'–':Math.round(v)+'%', 'aandeel van de werkende inwoners'),
+    p:`Van de werknemers die in de regio wonen, werkt ${bin==null?'–':Math.round(bin)+'%'} ook in de regio (CBS, ${jr}). De rest reist naar onder meer Rotterdam, Utrecht en Den Haag. Per gemeente verschilt dat: het hoogst is het in ${pg.length?pf(pg[0]):'–'}, het laagst in ${pg.length?pf(pg[pg.length-1]):'–'}.`, link:'#stijl=nieuw&gemeente=regio'},
+   {t:'De bedrijventerreinen', groot:`${BT.length} terreinen`, kaart:vhBedr('soort'),
+    p:`De regio heeft ${BT.length} bedrijventerreinen, samen ${nl0.format(Math.round(ha))} hectare. De meeste zijn gemengde terreinen (${nT('Gemengd')}), waar allerlei bedrijven naast elkaar zitten. Daarnaast zijn er ${nT('Industrie')} industrieterreinen en ${nT('Distributie')} terreinen voor distributie en logistiek. Ook bij de dorpen liggen kleine terreinen voor het lokale mkb.`, link:'#stijl=nieuw&lagen=bedrijven'},
+   {t:'Banen op de terreinen', groot:nl0.format(Math.round(wp/100)*100), kaart:vhBedr('banen'),
+    p:`Op de bedrijventerreinen werken samen zo’n ${nl0.format(Math.round(wp/100)*100)} mensen (monitor bedrijventerreinen van de provincie). Hoe groter de stip, hoe meer werkzame personen. De meeste mensen werken op ${topT.properties.n} in ${topT.properties.gm||topT.properties.kern||''} (${nl0.format(Math.round(topT.properties.wp/10)*10)}).`, link:'#stijl=nieuw&lagen=bedrijven'},
+   {t:'Bijna vol', groot:`${nl0.format(Math.round(ug))} ha vrij`, kaart:vhBedr('ruimte'),
+    p:`Op ${vol} van de ${BT.length} terreinen is geen grond meer uit te geven; in totaal is nog zo’n ${nl0.format(Math.round(ug))} hectare beschikbaar. Bedrijven die willen groeien, kunnen daardoor moeilijk in de regio blijven.`, link:'#stijl=nieuw&lagen=bedrijven'},
+   {t:'Banen op fietsafstand', groot:vhF('bereik_fiets',vhReg('bereik_fiets')), k:'bereik_fiets',
+    p:`Binnen een halfuur fietsen bereik je vanuit de regio gemiddeld ${vhF('bereik_fiets',vhReg('bereik_fiets'))} (Goudappel, 2023). Vanuit ${vhNaam('bereik_fiets')} zijn dat er het meest. Werk dicht bij huis betekent minder files op de A12 en A20 en meer tijd voor iets anders.`, link:'#stijl=nieuw&thema=bereik_fiets&lagen=fill'},
+  ]; }},
+ {id:'klimaat', titel:'Hitte, regen en hoog water', kicker:'Klimaatadaptatie', kleur:'#34609f', ic:'☂',
+  kort:'Het wordt vaker te heet, te nat of te droog. En een groot deel van de regio ligt onder zeeniveau. Hoe bereidt de regio zich voor?',
+  intro:'Water en slappe bodem horen al eeuwen bij Midden-Holland. Door klimaatverandering wordt het vaker te heet, te nat of te droog. Dit verhaal laat zien waar de risico’s liggen.',
+  hfst:()=>{ const km={}; DATA.keringen.features.forEach(f=>{ km[f.properties.c]=(km[f.properties.c]||0)+vhKm(f); }); const kmt=Object.values(km).reduce((a,b)=>a+b,0);
+   return [
+   {t:'Hete stenen', groot:'hittekaart', g:'GM0513', kaart:vhWms(DATA.klimaat.wms, 'gevoelstemperatuur_2022', 'gevoelstemperatuur_2022', 'Gevoelstemperatuur op een hete zomerdag', .8),
+    p:'Op een hete zomerdag is het in een versteende straat veel heter dan in een park of langs het water. De kaart van de Klimaateffectatlas laat de gevoelstemperatuur zien. Vergelijk de binnenstad, de bedrijventerreinen en de parken: daar zie je hoeveel verschil groen en water maken.', link:'#stijl=nieuw&lagen=klimaat&klimaatkaart=hitte'},
+   {t:'Groen koelt', groot:'groenkaart', g:'GM0513', kaart:vhWms(NW.wms.find(w=>w.k==='leefomgeving').url, 'rivm_20240101_groenkaart_2022', 'rivm_20240101_groenkaart_2022', 'Groen per 10 bij 10 meter (2022)', .75),
+    p:'Bomen, struiken en gras geven schaduw en verdampen water: zo koelen ze de omgeving af. Op de groenkaart van het RIVM zie je per 10 bij 10 meter hoeveel groen er is. Meer groen in de kernen helpt tegen hitte én tegen wateroverlast.', link:'#stijl=nieuw&lagen=leefomgeving&leefomgevingkaart=groen'},
+   {t:'Als het hard regent', groot:'wateroverlast', kaart:vhWms(DATA.klimaat.wms, 'nl_fcab_omgevingsscore_wateroverlast_v20260806', 'nl_fcab_omgevingsscore_wateroverlast_v20260806', 'Kans op wateroverlast bij hevige regen'),
+    p:'Bij een hevige bui kan het water niet altijd snel genoeg weg. Laaggelegen straten en plekken met veel verharding lopen dan onder. De kaart laat zien waar de omgeving gevoelig is voor wateroverlast.', link:'#stijl=nieuw&lagen=klimaat&klimaatkaart=water'},
+   {t:'Achter de dijken', groot:`${nl0.format(Math.round(kmt))} km dijk`, kaart:vhDijken,
+    p:`In en rond de regio liggen zo’n ${nl0.format(Math.round(kmt))} kilometer waterkeringen, waarvan ${nl0.format(Math.round(km.primair||0))} kilometer primaire kering langs de Lek en de Hollandse IJssel. Achter die dijken liggen polders die meters lager liggen dan het water.`, link:'#stijl=nieuw&lagen=dijken'},
+   {t:'Als een dijk doorbreekt', groot:'kleine kans', kaart:vhWms(DATA.klimaat.wms, 'maximale_waterdiepte_nederland_kleine_kans_20260128', 'maximale_waterdiepte_nederland_kleine_kans_20260128', 'Waterdiepte bij een overstroming (kleine kans)'),
+    p:'De kans dat een dijk doorbreekt is klein, maar de gevolgen zijn groot. De kaart laat zien hoe diep het water kan komen te staan bij een overstroming met een kleine kans. Hoe dieper de polder ligt, hoe hoger het water kan komen te staan.', link:'#stijl=nieuw&lagen=klimaat&klimaatkaart=overstroming'},
+   {t:'Het laagste punt van Nederland', groot:'6,78 m onder NAP', g:'GM1892', kaart:vhWms('https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/wms/v1_0', 'dtm_05m', 'ahn', 'Hoogte ten opzichte van NAP (AHN)', .8),
+    p:'In de Zuidplaspolder bij Nieuwerkerk aan den IJssel ligt het laagste punt van Nederland, volgens Rijkswaterstaat 6,78 meter onder NAP. Het nieuwe dorp Cortelande komt op een hoger deel van de polder, rond 4,45 meter onder NAP. Bouwen op zo’n diepe, slappe bodem vraagt veel kennis van water en funderingen.', bron:[VH_BRON.rwsNap, VH_BRON.nosCortelande], link:'#stijl=nieuw&lagen=ahn'},
+  ]; }},
+ {id:'groenehart', titel:'Het Groene Hart', kicker:'Landschap en erfgoed', kleur:'#4a8a5f', ic:'❦',
+  kort:'Een groot deel van de regio is landelijk gebied: weilanden, plassen, natuur en historische stadjes. Een verhaal over het landschap.',
+  intro:'Koeien in de wei, veenweiden met lange sloten, de Reeuwijkse Plassen en historische kernen als Gouda en Schoonhoven. Hoe ziet dat landschap eruit, en wat staat er te gebeuren?',
+  hfst:()=>{ const ks='omgevingsadressendichtheid', G=DATA.erfgoed.vlak.features.filter(f=>/gezicht/i.test(f.properties.s)).map(f=>f.properties.n.replace(/ Uitbreiding.*$/,'')), Gu=[...new Set(G)];
+   return [
+   {t:'Stad en land', groot:'stad en land', k:ks,
+    p:`Een groot deel van de regio is landelijk gebied. De kaart laat zien hoe stedelijk elke buurt is (adressen per km²): Gouda en de grote dorpen springen eruit, daaromheen ligt open land. Gemiddeld is de regio ${vhVgl(ks,vhReg(ks),vhNL(ks),'stedelijker','minder stedelijk')} dan Nederland.`, link:'#stijl=nieuw&thema='+ks+'&lagen=fill'},
+   {t:'Veen, plassen en polders', groot:'veenlandschap', kaart:vhLandschap,
+    p:'Het grootste deel van de regio is veenlandschap: veenweiden in de Krimpenerwaard en rond Bodegraven, de plassen bij Reeuwijk en drooggemaakte polders zoals de Zuidplaspolder. In het westen ligt glastuinbouw (de Greenport), langs de Lek buitendijkse natuur.', link:'#stijl=nieuw&lagen=kwaliteitskaart'},
+   {t:'Natuur en groene schakels', groot:'natuurnetwerk', kaart:vhNatuur,
+    p:'Delen van de regio horen bij het Natuurnetwerk Nederland en Natura 2000. Het groen is ook uitloopgebied voor de inwoners en de zuidelijke Randstad. Groene verbindingen tussen die gebieden zijn belangrijk voor planten, dieren en wandelaars.', link:'#stijl=nieuw&lagen=nnn,n2k'},
+   {t:'Eeuwen geschiedenis', groot:`${nl0.format(DATA.erfgoed.mon.length)} monumenten`, kaart:vhErfgoed,
+    p:`De regio telt ${nl0.format(DATA.erfgoed.mon.length)} rijksmonumenten: kerken, molens, boerderijen en grachtenpanden. ${Gu.length} plaatsen hebben een beschermd stads- of dorpsgezicht: ${Gu.slice(0,-1).join(', ')} en ${Gu[Gu.length-1]}.`, link:'#stijl=nieuw&lagen=erf'},
+   {t:'Bezoekers', groot:'Gouda en Schoonhoven', kaart:vhToerisme,
+    p:'Historische stadjes als Gouda en Schoonhoven, de plassen en het weidelandschap trekken bezoekers. De kaart toont waar je kunt overnachten en wat er te zien is, voor zover bekend in OpenStreetMap.', link:'#stijl=nieuw&lagen=toerisme'},
+  ]; }},
+];
+VERHALEN.push(...VERHALEN_EXTRA);
 let vhId='demo', vhExtra=null, vhLegCache={};
 function vhLegThema(key){
   const t=THEMES.find(x=>x.key===key); if(!t) return '';
@@ -6959,7 +7128,7 @@ function vhToon(i){
     vhLaag.setStyle({fillOpacity:0, color:'#5b0065', weight:.35, opacity:.5});
   } else {
     const kl=vhKleuren(h.k), t=THEMES.find(x=>x.key===h.k);
-    vhLaag.setStyle(f=>({fillColor:kl(cleanK(f.properties,h.k)), fillOpacity:.88, color:'#fff', weight:.7, opacity:1}));
+    vhLaag.setStyle(f=>{ const v=cleanK(f.properties,h.k); return {fillColor:kl(v), fillOpacity:v==null?.22:.88, color:'#fff', weight:.7, opacity:1}; });
     titel=t.label+(t.trend?` (${TJ}–${KJ})`:''); leg=vhLegThema(h.k);
   }
   $('vhTitel').textContent=titel;
@@ -6973,7 +7142,7 @@ function vhToon(i){
 function openVerhaal(id='demo'){
   const V=vhVind(id); if(!V) return; vhId=V.id;
   $('verhaal').hidden=false; $('verhaal').style.setProperty('--vh-kleur', V.kleur||'#5b0065'); vhHoofdstukken=V.hfst(); vhNu=-1;
-  const bron=b=>b&&b.length?`<p class="vh-bron">Bron: ${b.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`:'';
+  const bron=b=>b&&b.length?`<p class="vh-bron">Bron: ${b.map(([t,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)).join(' · ')}</p>`:'';
   const i=VERHALEN.findIndex(v=>v.id===V.id), volgende=i>=0?VERHALEN[(i+1)%VERHALEN.length]:null;
   $('vhTekst').innerHTML=`<div class="vh-intro"><span class="vh-demo">${esc(V.kicker)}</span><h2>${esc(V.titel)}</h2><p>${esc(V.intro)}</p><p class="vh-scroll">Scroll naar beneden ↓</p></div>`
     + vhHoofdstukken.map((h,j)=>`<section class="vh-hfst" data-i="${j}"><span class="vh-nr">Hoofdstuk ${j+1}</span><h3>${esc(h.t)}</h3>${h.groot?`<div class="vh-groot">${esc(h.groot)}</div>`:''}<p>${esc(h.p)}</p>${bron(h.bron)}${h.link&&nwAan?`<button type="button" class="vh-link" data-link="${h.link}">Bekijk op de kaart →</button>`:''}</section>`).join('')
