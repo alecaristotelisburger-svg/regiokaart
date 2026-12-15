@@ -5438,7 +5438,6 @@ const VH_BRON = {
   middengebied:['Provincie Zuid-Holland: bestuurlijke overeenkomst Middengebied Zuidplaspolder','https://www.zuid-holland.nl/politiek-bestuur/gedeputeerde-staten/besluiten/besluit/bestuurlijke-overeenkomst-ontwikkeling-middengebied-zuidplaspolder'],
   goudaWarmte:['Gemeente Gouda: Transitievisie Warmte (2021)','https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2021-75095/1/bijlage/exb-2021-75095.pdf'],
   waddWarmte:['Gemeente Waddinxveen: Transitievisie Warmte (2021)','https://zoek.officielebekendmakingen.nl/gmb-2021-365421.pdf'],
-  agenda:['Regio Midden-Holland: Strategische agenda 2026–2030 (concept, december 2026)', null],
   rwsNap:['Rijkswaterstaat: Normaal Amsterdams Peil','https://www.rijkswaterstaat.nl/zakelijk/open-data/normaal-amsterdams-peil'],
   nosCortelande:['NOS: nieuw dorp op laagste punt van Nederland gaat Cortelande heten','https://nos.nl/l/2540523'],
 };
@@ -5576,7 +5575,7 @@ const VERHALEN = [
     p:`In ${vhF('ea_totaal',vhReg('ea_totaal'))} van de woningen woont een huishouden dat moeite heeft met de energierekening (TNO-definitie van energiearmoede). Juist zij kunnen niet zelf investeren in isolatie of een warmtepomp. Daar ligt een opgave voor gemeenten en corporaties.`, link:'#stijl=nieuw&thema=ea_totaal&lagen=fill'},
   ]; }},
 ];
-/* ---------- Zes extra verhalen (15-12-2026), naar aanleiding van de strategische agenda 2026–2030 ----------
+/* ---------- Zes extra verhalen (15-12-2026) over de opgaven van de regio ----------
    Alleen kaarten die (bijna) overal een waarde hebben: buurtthema's met weinig lege buurten, of kaartlagen die de hele regio dekken. */
 const vhVgl = (k,a,b,meer='meer',minder='minder') => a==null||b==null ? 'ongeveer evenveel' : vhF(k,a)===vhF(k,b) ? 'evenveel' : a>b ? meer : minder;
 const vhGmUiterst = (k,r=1) => { const g=Object.keys(GM).filter(g=>vhGm(k,g)!=null).sort((a,b)=>r*(vhGm(k,b)-vhGm(k,a)))[0]; return g ? `${GM[g]} (${vhF(k,vhGm(k,g))})` : '–'; };
@@ -5641,18 +5640,18 @@ function vhBouwlocaties(){
 const VERHALEN_EXTRA = [
  {id:'jonggezin', titel:'Een regio van gezinnen', kicker:'Bevolking', kleur:'#4fae9f', ic:'☺',
   kort:'Meer kinderen, meer gezinnen en grotere huishoudens dan gemiddeld. Waar wonen de jonge gezinnen, en wat vraagt dat?',
-  intro:'De strategische agenda noemt het ‘groene druk’ en ‘grijze druk’: Midden-Holland krijgt meer jongeren en gezinnen, en tegelijk meer ouderen. Dit verhaal gaat over de jonge kant van de regio.',
+  intro:'Midden-Holland vergrijst, maar er wonen ook veel jonge gezinnen. Dit verhaal gaat over de jonge kant van de regio: waar kinderen opgroeien en wat dat vraagt.',
   hfst:()=>{ const kk='percentage_huishoudens_met_kinderen', k0='percentage_personen_0_tot_15_jaar', kg='geboortes_per_1000_inwoners', kj='percentage_personen_15_tot_25_jaar', kh='gemiddelde_huishoudsgrootte', ke='percentage_eenpersoonshuishoudens';
    const S=(DATA.pendel||{}).studenten, sj=S?S.jaren.length-1:0, mbo=S?Object.keys(GM).reduce((a,g)=>a+((S[g]||{}).mbo||[])[sj]||a,0):null;
    return [
    {t:'Gezinnen met kinderen', groot:vhF(kk,vhReg(kk)), k:kk,
-    p:`In de regio woont in ${vhF(kk,vhReg(kk))} van de huishoudens een gezin met kinderen, ${vhVgl(kk,vhReg(kk),vhNL(kk))} dan in Nederland (${vhF(kk,vhNL(kk))}). Het hoogst is het in ${vhNaam(kk)}. De strategische agenda verwacht dat de regio de komende jaren nog meer jongeren en gezinnen krijgt.`, bron:[VH_BRON.agenda], link:'#stijl=nieuw&thema='+kk+'&lagen=fill'},
+    p:`In de regio woont in ${vhF(kk,vhReg(kk))} van de huishoudens een gezin met kinderen, ${vhVgl(kk,vhReg(kk),vhNL(kk))} dan in Nederland (${vhF(kk,vhNL(kk))}). Het hoogst is het in ${vhNaam(kk)}.`, link:'#stijl=nieuw&thema='+kk+'&lagen=fill'},
    {t:'Waar kinderen opgroeien', groot:vhF(k0,vhReg(k0)), k:k0,
     p:`${vhF(k0,vhReg(k0))} van de inwoners is jonger dan 15 (Nederland ${vhF(k0,vhNL(k0))}). Per buurt loopt dat sterk uiteen: van ${vhNaam(k0,-1)} tot ${vhNaam(k0)}. Waar veel kinderen wonen, zijn scholen, kinderopvang en speelplekken dichtbij het belangrijkst.`, link:'#stijl=nieuw&thema='+k0+'&lagen=fill'},
    {t:'Veel geboortes', groot:vhF(kg,vhReg(kg)), k:kg,
     p:`Per 1.000 inwoners werden er in de regio ${vhF(kg,vhReg(kg)).replace(' per 1.000','')} kinderen geboren, tegen ${vhF(kg,vhNL(kg)).replace(' per 1.000','')} in Nederland. Het hoogst is het in ${vhNaam(kg)}. Meer geboortes betekent op termijn meer vraag naar kinderopvang, scholen en later naar woningen voor starters.`, link:'#stijl=nieuw&thema='+kg+'&lagen=fill'},
    {t:'Jongeren en studenten', groot:vhF(kj,vhReg(kj)), k:kj,
-    p:`${vhF(kj,vhReg(kj))} van de inwoners is tussen 15 en 25 jaar (Nederland ${vhF(kj,vhNL(kj))}).${mbo?` In ${S.jaren[sj]} volgden ${nl0.format(Math.round(mbo/10)*10)} inwoners van de regio een mbo-opleiding.`:''} De regio wil hen hier houden: via Campus Gouda worden onderwijs en bedrijven aan elkaar gekoppeld, zodat er genoeg vakmensen komen in techniek, zorg en ICT.`, bron:[VH_BRON.agenda], link:'#stijl=nieuw&thema='+kj+'&lagen=fill'},
+    p:`${vhF(kj,vhReg(kj))} van de inwoners is tussen 15 en 25 jaar (Nederland ${vhF(kj,vhNL(kj))}).${mbo?` In ${S.jaren[sj]} volgden ${nl0.format(Math.round(mbo/10)*10)} inwoners van de regio een mbo-opleiding.`:''} Zij zijn de vakmensen van straks, in techniek, zorg en ICT.`, link:'#stijl=nieuw&thema='+kj+'&lagen=fill'},
    {t:'Grotere huishoudens', groot:vhF(kh,vhReg(kh)), k:kh,
     p:`Een huishouden in de regio telt gemiddeld ${vhF(kh,vhReg(kh))} (Nederland ${vhF(kh,vhNL(kh))}). ${vhF(ke,vhReg(ke))} van de huishoudens is een eenpersoonshuishouden, ${vhVgl(ke,vhReg(ke),vhNL(ke))} dan landelijk (${vhF(ke,vhNL(ke))}). Per gemeente loopt de gemiddelde grootte uiteen van ${vhGmUiterst(kh,-1)} tot ${vhGmUiterst(kh)}. Dat bepaalt mee welke woningen er nodig zijn.`, link:'#stijl=nieuw&thema='+kh+'&lagen=fill'},
   ]; }},
@@ -5664,17 +5663,17 @@ const VERHALEN_EXTRA = [
    {t:'Vooral koopwoningen', groot:vhF(kk,vhReg(kk)), k:kk,
     p:`${vhF(kk,vhReg(kk))} van de woningen in de regio is een koopwoning, ${vhVgl(kk,vhReg(kk),vhNL(kk))} dan in Nederland (${vhF(kk,vhNL(kk))}). Per gemeente loopt het uiteen van ${vhGmUiterst(kk,-1)} tot ${vhGmUiterst(kk)}.`, link:'#stijl=nieuw&thema='+kk+'&lagen=fill'},
    {t:'Sociale huur', groot:vhF(kc,vhReg(kc)), k:kc,
-    p:`${vhF(kc,vhReg(kc))} van alle woningen is van een woningcorporatie (Nederland ${vhF(kc,vhNL(kc))}). De nieuwe wet vraagt dat op regioniveau 30% van de nieuwbouw sociale huur is en twee derde betaalbaar. De sociale huurwoningen staan niet gelijk verdeeld: het hoogste aandeel is in ${vhNaam(kc)}.`, bron:[VH_BRON.agenda], link:'#stijl=nieuw&thema='+kc+'&lagen=fill'},
+    p:`${vhF(kc,vhReg(kc))} van alle woningen is van een woningcorporatie (Nederland ${vhF(kc,vhNL(kc))}). De Wet versterking regie volkshuisvesting stuurt erop dat van de nieuwe woningen twee derde betaalbaar is en 30% sociale huur. De sociale huurwoningen staan niet gelijk verdeeld: het hoogste aandeel is in ${vhNaam(kc)}.`, link:'#stijl=nieuw&thema='+kc+'&lagen=fill'},
    {t:'Eengezinswoning of appartement', groot:vhF(ka,vhReg(ka)), k:ka,
     p:`${vhF(ka,vhReg(ka))} van de woningen is een appartement (Nederland ${vhF(ka,vhNL(ka))}); de rest zijn eengezinswoningen. Voor ouderen die kleiner willen wonen en voor starters zijn er dus relatief weinig appartementen. Per gemeente: van ${vhGmUiterst(ka,-1)} tot ${vhGmUiterst(ka)}.`, link:'#stijl=nieuw&thema='+ka+'&lagen=fill'},
    {t:'Nieuw gebouwd', groot:vhF(kn,vhReg(kn)), k:kn,
-    p:`${vhF(kn,vhReg(kn))} van de woningen is in de afgelopen tien jaar gebouwd (Nederland ${vhF(kn,vhNL(kn))}). In de Woondeal is afgesproken om in 2022–2030 zo’n 19.800 woningen te bouwen. Dat lukt nog niet: bouwen op slappe bodem is duurder, het stroomnet zit vol en niet elke corporatie kan genoeg investeren.`, bron:[VH_BRON.agenda], link:'#stijl=nieuw&thema='+kn+'&lagen=fill'},
-   {t:'De grote locaties', groot:'8.000 · 1.500 · 1.500', kaart:vhBouwlocaties,
-    p:'De grootste nieuwe locaties zijn Cortelande in de Zuidplaspolder (8.000 woningen), de Spoorzone in Gouda (1.500) en de Noordkade in Waddinxveen (1.500). De Triangel in Waddinxveen en Westergouwe in Gouda zijn bijna klaar. Ook de kleine kernen willen groeien, voor de eigen jongeren en ouderen.', bron:[VH_BRON.agenda], link:'#stijl=nieuw&lagen=woningbouw,nieuwbouw'},
+    p:`${vhF(kn,vhReg(kn))} van de woningen is in de afgelopen tien jaar gebouwd (Nederland ${vhF(kn,vhNL(kn))}). Bouwen gaat hier niet vanzelf: bouwen op slappe bodem is duurder en het stroomnet zit vol.`, link:'#stijl=nieuw&thema='+kn+'&lagen=fill'},
+   {t:'De grote locaties', groot:'8.000 woningen', kaart:vhBouwlocaties,
+    p:'De grootste nieuwe locatie is Cortelande in de Zuidplaspolder: een nieuw dorp met zo’n 8.000 woningen. Op de kaart staan de grote bouwlocaties van de provincie en alle panden waar nu gebouwd wordt of een vergunning voor is.', bron:[VH_BRON.nosCortelande], link:'#stijl=nieuw&lagen=woningbouw,nieuwbouw'},
   ]; }},
  {id:'nabij', titel:'Alles om de hoek?', kicker:'Voorzieningen', kleur:'#e0a040', ic:'◎',
   kort:'Hoe ver is het naar de supermarkt, de huisarts, de school en het ziekenhuis? Een verhaal over nabijheid.',
-  intro:'Groei vraagt dat voorzieningen meegroeien. De strategische agenda wil een regionaal overzicht van voorzieningen en hoe bereikbaar ze zijn. Dit verhaal laat zien hoe ver de dagelijkse voorzieningen gemiddeld van huis liggen, buurt voor buurt.',
+  intro:'Groei vraagt dat voorzieningen meegroeien. Dit verhaal laat zien hoe ver de dagelijkse voorzieningen gemiddeld van huis liggen, buurt voor buurt.',
   hfst:()=>{ const ks='grote_supermarkt_gemiddelde_afstand_in_km', kh='huisartsenpraktijk_gemiddelde_afstand_in_km', kb='basisonderwijs_gemiddelde_afstand_in_km';
    return [
    {t:'De supermarkt', groot:vhF(ks,vhReg(ks)), k:ks,
@@ -5686,13 +5685,13 @@ const VERHALEN_EXTRA = [
    {t:'Fietsen naar de middelbare school', groot:vhF('rt_vo',vhReg('rt_vo')), k:'rt_vo',
     p:`Een scholier fietst gemiddeld ${vhF('rt_vo',vhReg('rt_vo'))} naar de dichtstbijzijnde middelbare school. Vanuit ${vhNaam('rt_vo')} duurt dat het langst. Die tocht maken jongeren vijf of zes jaar lang, elke schooldag.`, link:'#stijl=nieuw&thema=rt_vo&lagen=fill'},
    {t:'Het ziekenhuis', groot:vhF('rt_ziekenhuis',vhReg('rt_ziekenhuis')), k:'rt_ziekenhuis',
-    p:`Met de auto ben je gemiddeld in ${vhF('rt_ziekenhuis',vhReg('rt_ziekenhuis'))} bij een ziekenhuis. Vanuit ${vhNaam('rt_ziekenhuis')} is het het verst. Veel regionale voorzieningen staan in Gouda en worden door inwoners van alle vijf gemeenten gebruikt.`, bron:[VH_BRON.agenda], link:'#stijl=nieuw&thema=rt_ziekenhuis&lagen=fill'},
+    p:`Met de auto ben je gemiddeld in ${vhF('rt_ziekenhuis',vhReg('rt_ziekenhuis'))} bij een ziekenhuis. Vanuit ${vhNaam('rt_ziekenhuis')} is het het verst.`, link:'#stijl=nieuw&thema=rt_ziekenhuis&lagen=fill'},
    {t:'Per kern bekeken', groot:`${KN?KN.kernen.length:36} kernen`, kaart:vhKernen,
-    p:'Op de pagina Voorzieningen staan alle 36 kernen en wijken van de regio naast elkaar: afstanden, reistijden, inwoners en hoe de bevolking verandert. Zonder oordeel, zodat gemeenten zelf het gesprek kunnen voeren over wat waar nodig is.', bron:[VH_BRON.agenda], link:'#stijl=nieuw&voorzieningen=regio'},
+    p:'Op de pagina Voorzieningen staan alle 36 kernen en wijken van de regio naast elkaar: afstanden, reistijden, inwoners en hoe de bevolking verandert. Zonder oordeel, zodat gemeenten zelf het gesprek kunnen voeren over wat waar nodig is.', link:'#stijl=nieuw&voorzieningen=regio'},
   ]; }},
  {id:'werk', titel:'Meer dan een forensenregio', kicker:'Economie', kleur:'#7a3fb5', ic:'⚙',
   kort:'Veel inwoners werken in Rotterdam, Utrecht of Den Haag. Maar de regio heeft ook een sterke eigen economie. Waar wordt hier gewerkt?',
-  intro:'Midden-Holland wil niet alleen een forensenregio zijn. De regio heeft veel mkb en familiebedrijven, maakindustrie, logistiek en de Greenport. Maar de ruimte voor bedrijven is krap. Een verhaal over werk en werklocaties.',
+  intro:'Veel inwoners werken buiten de regio. Maar Midden-Holland heeft ook een eigen economie, met mkb en familiebedrijven, maakindustrie, logistiek en glastuinbouw. En de ruimte voor bedrijven is krap. Een verhaal over werk en werklocaties.',
   hfst:()=>{ const pg=Object.keys(GM).filter(g=>vhPendelEigen(g)!=null).sort((a,b)=>vhPendelEigen(b)-vhPendelEigen(a)), pf=g=>`${GM[g]} (${Math.round(vhPendelEigen(g))}%)`; const R=(DATA.pendel||{}).regio, i=R?R.uit.totaal.length-1:0, jr=DATA.pendel?DATA.pendel.jaren[i]:'', bin=R&&R.uit.totaal[i]?R.uit.binnen[i]/R.uit.totaal[i]*100:null;
    const BT=DATA.bedrijventerreinen.features, nT=t=>BT.filter(f=>f.properties.type===t).length, topT=BT.slice().sort((a,b)=>(b.properties.wp||0)-(a.properties.wp||0))[0], ha=BT.reduce((a,f)=>a+(f.properties.bruto||0),0), wp=BT.reduce((a,f)=>a+(f.properties.wp||0),0), ug=BT.reduce((a,f)=>a+(f.properties.uitg||0),0), vol=BT.filter(f=>!(f.properties.uitg>0)).length;
    return [
@@ -5703,43 +5702,43 @@ const VERHALEN_EXTRA = [
    {t:'Banen op de terreinen', groot:nl0.format(Math.round(wp/100)*100), kaart:vhBedr('banen'),
     p:`Op de bedrijventerreinen werken samen zo’n ${nl0.format(Math.round(wp/100)*100)} mensen (monitor bedrijventerreinen van de provincie). Hoe groter de stip, hoe meer werkzame personen. De meeste mensen werken op ${topT.properties.n} in ${topT.properties.gm||topT.properties.kern||''} (${nl0.format(Math.round(topT.properties.wp/10)*10)}).`, link:'#stijl=nieuw&lagen=bedrijven'},
    {t:'Bijna vol', groot:`${nl0.format(Math.round(ug))} ha vrij`, kaart:vhBedr('ruimte'),
-    p:`Op ${vol} van de ${BT.length} terreinen is geen grond meer uit te geven; in totaal is nog zo’n ${nl0.format(Math.round(ug))} hectare beschikbaar. Bedrijven die willen groeien, kunnen daardoor moeilijk in de regio blijven. De regio vraagt de provincie daarom om ruimte voor nieuwe werklocaties, zoals Doelwijk II, Gouwepark II en Rijnhoek II.`, bron:[VH_BRON.agenda], link:'#stijl=nieuw&lagen=bedrijven'},
+    p:`Op ${vol} van de ${BT.length} terreinen is geen grond meer uit te geven; in totaal is nog zo’n ${nl0.format(Math.round(ug))} hectare beschikbaar. Bedrijven die willen groeien, kunnen daardoor moeilijk in de regio blijven.`, link:'#stijl=nieuw&lagen=bedrijven'},
    {t:'Banen op fietsafstand', groot:vhF('bereik_fiets',vhReg('bereik_fiets')), k:'bereik_fiets',
     p:`Binnen een halfuur fietsen bereik je vanuit de regio gemiddeld ${vhF('bereik_fiets',vhReg('bereik_fiets'))} (Goudappel, 2023). Vanuit ${vhNaam('bereik_fiets')} zijn dat er het meest. Werk dicht bij huis betekent minder files op de A12 en A20 en meer tijd voor iets anders.`, link:'#stijl=nieuw&thema=bereik_fiets&lagen=fill'},
   ]; }},
  {id:'klimaat', titel:'Hitte, regen en hoog water', kicker:'Klimaatadaptatie', kleur:'#34609f', ic:'☂',
   kort:'Het wordt vaker te heet, te nat of te droog. En een groot deel van de regio ligt onder zeeniveau. Hoe bereidt de regio zich voor?',
-  intro:'Als iets Midden-Holland al eeuwen verenigt, zijn het water en de slappe bodem, schrijft de strategische agenda. Door klimaatverandering is de regio een van de gevoeligste gebieden van Nederland. Dit verhaal laat zien waar de risico’s liggen.',
+  intro:'Water en slappe bodem horen al eeuwen bij Midden-Holland. Door klimaatverandering wordt het vaker te heet, te nat of te droog. Dit verhaal laat zien waar de risico’s liggen.',
   hfst:()=>{ const km={}; DATA.keringen.features.forEach(f=>{ km[f.properties.c]=(km[f.properties.c]||0)+vhKm(f); }); const kmt=Object.values(km).reduce((a,b)=>a+b,0);
    return [
    {t:'Hete stenen', groot:'hittekaart', g:'GM0513', kaart:vhWms(DATA.klimaat.wms, 'gevoelstemperatuur_2022', 'gevoelstemperatuur_2022', 'Gevoelstemperatuur op een hete zomerdag', .8),
     p:'Op een hete zomerdag is het in een versteende straat veel heter dan in een park of langs het water. De kaart van de Klimaateffectatlas laat de gevoelstemperatuur zien. Vergelijk de binnenstad, de bedrijventerreinen en de parken: daar zie je hoeveel verschil groen en water maken.', link:'#stijl=nieuw&lagen=klimaat&klimaatkaart=hitte'},
    {t:'Groen koelt', groot:'groenkaart', g:'GM0513', kaart:vhWms(NW.wms.find(w=>w.k==='leefomgeving').url, 'rivm_20240101_groenkaart_2022', 'rivm_20240101_groenkaart_2022', 'Groen per 10 bij 10 meter (2022)', .75),
-    p:'Bomen, struiken en gras geven schaduw en verdampen water: zo koelen ze de omgeving af. Op de groenkaart van het RIVM zie je per 10 bij 10 meter hoeveel groen er is. De strategische agenda wil klimaatadaptatie gebruiken om de kernen groener te maken.', bron:[VH_BRON.agenda], link:'#stijl=nieuw&lagen=leefomgeving&leefomgevingkaart=groen'},
+    p:'Bomen, struiken en gras geven schaduw en verdampen water: zo koelen ze de omgeving af. Op de groenkaart van het RIVM zie je per 10 bij 10 meter hoeveel groen er is. Meer groen in de kernen helpt tegen hitte én tegen wateroverlast.', link:'#stijl=nieuw&lagen=leefomgeving&leefomgevingkaart=groen'},
    {t:'Als het hard regent', groot:'wateroverlast', kaart:vhWms(DATA.klimaat.wms, 'nl_fcab_omgevingsscore_wateroverlast_v20260806', 'nl_fcab_omgevingsscore_wateroverlast_v20260806', 'Kans op wateroverlast bij hevige regen'),
     p:'Bij een hevige bui kan het water niet altijd snel genoeg weg. Laaggelegen straten en plekken met veel verharding lopen dan onder. De kaart laat zien waar de omgeving gevoelig is voor wateroverlast.', link:'#stijl=nieuw&lagen=klimaat&klimaatkaart=water'},
    {t:'Achter de dijken', groot:`${nl0.format(Math.round(kmt))} km dijk`, kaart:vhDijken,
-    p:`In en rond de regio liggen zo’n ${nl0.format(Math.round(kmt))} kilometer waterkeringen, waarvan ${nl0.format(Math.round(km.primair||0))} kilometer primaire kering langs de Lek en de Hollandse IJssel. De regio is van nationaal belang voor het beschermen van de Randstad: een deel van dijkring 14 en de stormvloedkering in de Hollandse IJssel liggen hier.`, bron:[VH_BRON.agenda], link:'#stijl=nieuw&lagen=dijken'},
+    p:`In en rond de regio liggen zo’n ${nl0.format(Math.round(kmt))} kilometer waterkeringen, waarvan ${nl0.format(Math.round(km.primair||0))} kilometer primaire kering langs de Lek en de Hollandse IJssel. Achter die dijken liggen polders die meters lager liggen dan het water.`, link:'#stijl=nieuw&lagen=dijken'},
    {t:'Als een dijk doorbreekt', groot:'kleine kans', kaart:vhWms(DATA.klimaat.wms, 'maximale_waterdiepte_nederland_kleine_kans_20260128', 'maximale_waterdiepte_nederland_kleine_kans_20260128', 'Waterdiepte bij een overstroming (kleine kans)'),
     p:'De kans dat een dijk doorbreekt is klein, maar de gevolgen zijn groot. De kaart laat zien hoe diep het water kan komen te staan bij een overstroming met een kleine kans. Hoe dieper de polder ligt, hoe hoger het water kan komen te staan.', link:'#stijl=nieuw&lagen=klimaat&klimaatkaart=overstroming'},
    {t:'Het laagste punt van Nederland', groot:'6,78 m onder NAP', g:'GM1892', kaart:vhWms('https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/wms/v1_0', 'dtm_05m', 'ahn', 'Hoogte ten opzichte van NAP (AHN)', .8),
-    p:'In de Zuidplaspolder bij Nieuwerkerk aan den IJssel ligt het laagste punt van Nederland, volgens Rijkswaterstaat 6,78 meter onder NAP. Het nieuwe dorp Cortelande komt op een hoger deel van de polder, rond 4,45 meter onder NAP. De regio wil met zulke projecten laten zien hoe je goed bouwt op slappe bodem: de ‘Brainport van de bodemtechnologie’.', bron:[VH_BRON.rwsNap, VH_BRON.nosCortelande, VH_BRON.agenda], link:'#stijl=nieuw&lagen=ahn'},
+    p:'In de Zuidplaspolder bij Nieuwerkerk aan den IJssel ligt het laagste punt van Nederland, volgens Rijkswaterstaat 6,78 meter onder NAP. Het nieuwe dorp Cortelande komt op een hoger deel van de polder, rond 4,45 meter onder NAP. Bouwen op zo’n diepe, slappe bodem vraagt veel kennis van water en funderingen.', bron:[VH_BRON.rwsNap, VH_BRON.nosCortelande], link:'#stijl=nieuw&lagen=ahn'},
   ]; }},
  {id:'groenehart', titel:'Het Groene Hart', kicker:'Landschap en erfgoed', kleur:'#4a8a5f', ic:'❦',
-  kort:'Twee derde van de regio is landelijk gebied: weilanden, plassen, natuur en historische stadjes. Een verhaal over het landschap.',
-  intro:'Koeien in de wei, veenweiden met lange sloten, de Reeuwijkse Plassen en historische kernen als Gouda en Schoonhoven. Groen is een kernwaarde van Midden-Holland. Hoe ziet dat landschap eruit, en wat staat er te gebeuren?',
+  kort:'Een groot deel van de regio is landelijk gebied: weilanden, plassen, natuur en historische stadjes. Een verhaal over het landschap.',
+  intro:'Koeien in de wei, veenweiden met lange sloten, de Reeuwijkse Plassen en historische kernen als Gouda en Schoonhoven. Hoe ziet dat landschap eruit, en wat staat er te gebeuren?',
   hfst:()=>{ const ks='omgevingsadressendichtheid', G=DATA.erfgoed.vlak.features.filter(f=>/gezicht/i.test(f.properties.s)).map(f=>f.properties.n.replace(/ Uitbreiding.*$/,'')), Gu=[...new Set(G)];
    return [
-   {t:'Stad en land', groot:'twee derde landelijk', k:ks,
-    p:`Twee derde van de regio is landelijk gebied. De kaart laat zien hoe stedelijk elke buurt is (adressen per km²): Gouda en de grote dorpen springen eruit, daaromheen ligt open land. Gemiddeld is de regio ${vhVgl(ks,vhReg(ks),vhNL(ks),'stedelijker','minder stedelijk')} dan Nederland.`, bron:[VH_BRON.agenda], link:'#stijl=nieuw&thema='+ks+'&lagen=fill'},
+   {t:'Stad en land', groot:'stad en land', k:ks,
+    p:`Een groot deel van de regio is landelijk gebied. De kaart laat zien hoe stedelijk elke buurt is (adressen per km²): Gouda en de grote dorpen springen eruit, daaromheen ligt open land. Gemiddeld is de regio ${vhVgl(ks,vhReg(ks),vhNL(ks),'stedelijker','minder stedelijk')} dan Nederland.`, link:'#stijl=nieuw&thema='+ks+'&lagen=fill'},
    {t:'Veen, plassen en polders', groot:'veenlandschap', kaart:vhLandschap,
     p:'Het grootste deel van de regio is veenlandschap: veenweiden in de Krimpenerwaard en rond Bodegraven, de plassen bij Reeuwijk en drooggemaakte polders zoals de Zuidplaspolder. In het westen ligt glastuinbouw (de Greenport), langs de Lek buitendijkse natuur.', link:'#stijl=nieuw&lagen=kwaliteitskaart'},
    {t:'Natuur en groene schakels', groot:'natuurnetwerk', kaart:vhNatuur,
-    p:'Delen van de regio horen bij het Natuurnetwerk Nederland en Natura 2000. Het groen is ook uitloopgebied voor de inwoners en de zuidelijke Randstad. Maar er ontbreken groene verbindingen, vooral tussen de Krimpenerwaard, de Hollandse IJssel, Nesselande, de Rottemeren en het Bentwoud.', bron:[VH_BRON.agenda], link:'#stijl=nieuw&lagen=nnn,n2k'},
+    p:'Delen van de regio horen bij het Natuurnetwerk Nederland en Natura 2000. Het groen is ook uitloopgebied voor de inwoners en de zuidelijke Randstad. Groene verbindingen tussen die gebieden zijn belangrijk voor planten, dieren en wandelaars.', link:'#stijl=nieuw&lagen=nnn,n2k'},
    {t:'Eeuwen geschiedenis', groot:`${nl0.format(DATA.erfgoed.mon.length)} monumenten`, kaart:vhErfgoed,
     p:`De regio telt ${nl0.format(DATA.erfgoed.mon.length)} rijksmonumenten: kerken, molens, boerderijen en grachtenpanden. ${Gu.length} plaatsen hebben een beschermd stads- of dorpsgezicht: ${Gu.slice(0,-1).join(', ')} en ${Gu[Gu.length-1]}.`, link:'#stijl=nieuw&lagen=erf'},
    {t:'Bezoekers', groot:'Gouda en Schoonhoven', kaart:vhToerisme,
-    p:'Voor 2040 ziet de regio recreatie en toerisme rond Gouda en Schoonhoven als een van de sterke kanten van de economie, met recreatief groen dat aansluit op de buurregio’s, samen met erfgoed, natuurherstel en schoon water. De kaart toont waar je kunt overnachten en wat er te zien is, voor zover bekend in OpenStreetMap.', bron:[VH_BRON.agenda], link:'#stijl=nieuw&lagen=toerisme'},
+    p:'Historische stadjes als Gouda en Schoonhoven, de plassen en het weidelandschap trekken bezoekers. De kaart toont waar je kunt overnachten en wat er te zien is, voor zover bekend in OpenStreetMap.', link:'#stijl=nieuw&lagen=toerisme'},
   ]; }},
 ];
 VERHALEN.push(...VERHALEN_EXTRA);
