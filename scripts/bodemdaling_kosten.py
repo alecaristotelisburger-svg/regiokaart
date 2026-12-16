@@ -178,6 +178,9 @@ def main():
     alle = [x for c, s in sat.items() if c[2:6] == g[2:] for x in s.get('tot', [])]
     uit_g[g]['dal'] = r(statistics.median(alle), 1) if alle else None
 
+  alle_regio = [x for c, s_ in sat.items() for x in s_.get('tot', [])]
+  regio_dal = r(statistics.median(alle_regio), 1) if alle_regio else None
+
   # --- standaardberekening (laag/hoog) voor controle en CSV
   def herstellen(g, s):
     t = 0.0
@@ -204,7 +207,7 @@ def main():
     'opgehaald': kea.get('opgehaald', '')[:10],
     'bron': BRON, 'kengetal': KENGETAL,
     'klassen': {'paalrot': [1, 3, 6, 15], 'verschilzetting': [1, 5, 10, 25]},
-    'buurten': uit_b, 'gemeenten': uit_g,
+    'buurten': uit_b, 'gemeenten': uit_g, 'regio_dal': regio_dal,
     'nl_buurten_met_score': len(nl),
   }
   json.dump(uit, open(P('data', 'kosten.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
