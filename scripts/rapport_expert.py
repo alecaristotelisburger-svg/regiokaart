@@ -95,6 +95,11 @@ with open(os.path.join(D, 'gegevenswoordenboek.csv'), 'w', newline='', encoding=
                                   bron_tekst(t), t['voorbeeld'], re.sub(r'\s+', ' ', t['note'])])
 geo = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {k: v for k, v in r.items() if v is not None}, 'geometry': g} for r, g in zip(M['buurt'], M['geo'])]}
 json.dump(geo, open(os.path.join(D, 'buurten.geojson'), 'w'), ensure_ascii=False, separators=(',', ':'))
+from lagenregister import register as _register, MAANDNAAM as _MN
+LR = _register()
+with open(os.path.join(D, 'lagenregister.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+    w = csv.writer(f); w.writerow(['id', 'soort', 'naam', 'bron', 'peil', 'cyclus', 'laatst_verwerkt', 'volgende_update', 'status', 'verversen', 'url', 'beheerder', 'noot'])
+    for r in LR: w.writerow([r['id'], r['soort'], r['naam'], r['bron'], r['peil'], r['cyclus'], r['verwerkt'] or '', r['volgende'] or r['verwacht'] or '', r['status'], r['script'], r['url'], r['beheerder'], r['noot']])
 groottes = {n: os.path.getsize(os.path.join(D, n)) for n in os.listdir(D)}
 kb = lambda n: (f"{groottes[n] / 1048576:.1f} MB" if groottes[n] > 1048576 else f"{round(groottes[n] / 1024)} kB").replace('.', ',')
 
@@ -118,6 +123,20 @@ for gr in groepen:
         woord += (f"<tr data-zoek='{e((t['key'] + ' ' + t['label'] + ' ' + t['g'] + ' ' + bron_tekst(t)).lower())}'><td><code>{e(t['key'])}</code></td><td><b>{e(t['label'])}</b><br><span class='fijn' style='white-space:normal'>{e(t['note'])}</span></td>"
                   f"<td>{jaar(t)}</td><td>{e(r[0])}<br><span class='fijn'><code>{e(r[1])}</code></span></td>"
                   f"<td>{'officieel' if t['officieel'] else ('verandering' if t['trend'] else 'uit buurten')}</td><td class='fijn' style='white-space:normal'>{e(bron_tekst(t))}</td></tr>")
+LR_ST = {'verversen': ('verversen', 'nu verversen'), 'binnenkort': ('binnenkort', 'binnenkort'), 'actueel': ('actueel', 'actueel'), 'naar behoefte': ('behoefte', 'naar behoefte'), 'live': ('live', 'live'), 'onbekend': ('behoefte', 'onbekend')}
+LR_SOORT = {'thema': 'cijfers per buurt', 'pagina': 'pagina', 'laag': 'kaartlaag'}
+_dd = lambda d: datetime.date.fromisoformat(d).strftime('%-d-%-m-%Y') if d else '–'
+_vol = lambda r: 'live' if r['cyclus'] == 'live' else (r['verwacht'] or (f"{_MN[int(r['volgende'][5:7]) - 1]} {r['volgende'][:4]}" if r['volgende'] else 'als de bron verandert'))
+_volgorde = ['verversen', 'binnenkort', 'actueel', 'onbekend', 'naar behoefte', 'live']
+lr_rijen = ''
+for r in sorted(LR, key=lambda r: (_volgorde.index(r['status']), r['volgende'] or '9999', r['naam'])):
+    k, t = LR_ST[r['status']]
+    lr_rijen += (f"<tr><td><span class='lr {k}'>{t}</span></td><td><b>{e(r['naam'])}</b><br><span class='fijn'>{LR_SOORT[r['soort']]} · <code>{e(r['id'])}</code></span>{('<br><span class=\'fijn\' style=\'white-space:normal\'>' + e(r['noot']) + '</span>') if r['noot'] else ''}</td>"
+                 f"<td>{e(r['bron'])}<br><span class='fijn' style='white-space:normal'>{e(r['peil'])} · <a href='{e(r['url'])}' rel='noopener'>bron</a></span></td>"
+                 f"<td>{_dd(r['verwerkt']) if r['verwerkt'] else '–'}<br><span class='fijn' style='white-space:normal'>{e(r['cyclus'])} · volgende: {e(_vol(r))}</span></td>"
+                 f"<td class='fijn' style='white-space:normal'><code>{e(r['script'])}</code></td><td class='fijn'>{e(r['beheerder']) or '<i>nog toe te wijzen</i>'}</td></tr>")
+_tel = {s: sum(1 for r in LR if r['status'] == s) for s in _volgorde}
+lr_tel = ', '.join(f"{n} {LR_ST[s][1]}" for s, n in _tel.items() if n)
 n_off = sum(1 for t in TH if t['officieel'])
 import json as _j
 _v = _j.load(open(P('tests', 'uit', 'validatie.json'))) if os.path.exists(P('tests', 'uit', 'validatie.json')) else None
@@ -130,6 +149,7 @@ VUL = {'N_GECONTROLEERD': n_gecontroleerd, 'N_OFF_GECONTROLEERD': n_off_gec, 'N_
        'KJ': M['kj'], 'TJ': M['tj'], 'BRONNEN': bron_rijen, 'WOORDENBOEK': woord, 'DATUM': datetime.date.today().strftime('%-d-%-m-%Y'),
        'KB_BUURT': kb('buurtcijfers.csv'), 'KB_GEB': kb('gebieden.csv'), 'KB_WOORD': kb('gegevenswoordenboek.csv'), 'KB_GEO': kb('buurten.geojson'),
        'VB_GOUDA': f"{voorbeeld['gebied']['GM0513']:.1f}".replace('.', ','), 'NIEUWE_BUURTEN': ', '.join(KWB.get('nieuwe_buurten', [])),
+       'LAGENREGISTER': lr_rijen, 'LR_TEL': lr_tel, 'KB_LR': kb('lagenregister.csv'),
        'RAMP': ''.join(f"<i style='background:{c}'></i>" for c in M['ramp'])}
 STIJL = re.search(r'<style>.*?</style>', open(P('rapporten', 'datakwaliteit.sjabloon.html')).read(), re.S).group(0)
 uit = open(P('rapporten', 'data-expert.sjabloon.html')).read().replace('{{STIJL}}', STIJL)

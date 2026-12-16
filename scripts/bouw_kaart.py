@@ -32,6 +32,10 @@ s = s.replace('<!--LEAFLET_JS-->', '<script>' + js + '</script>\n<script>' + pdf
 names = ['buurten', 'gemeenten', 'nnn', 'n2k', 'roads', 'rail', 'stations', 'buslines', 'busstops', 'voorz', 'locaties', 'net', 'erfgoed', 'trend', 'prognose', 'klimaat', 'sociaal', 'leefbaarometer', 'reistijd', 'ongevallen', 'gezondheid', 'politie', 'statline', 'keringen', 'bedrijventerreinen', 'energie', 'bodem', 'kwb_jaar', 'bwextra', 'bw', 'thermostaat', 'regiostijl', 'nieuw', 'meer', 'ovreis', 'prov', 'legendas', 'pendel', 'trends', 'kernen', 'kosten', 'cbsmbw']
 data = {k: json.load(open(P('data', k + '.json'))) for k in names}
 data['natuur'] = json.load(open(P('data', 'natuur_gm.json')))
+# register per laag (bron, peildatum, laatst verwerkt, volgende update) voor het paneel Info
+import sys as _sys; _sys.path.insert(0, os.path.dirname(__file__))
+from lagenregister import register as _register
+data['lagenregister'] = [{k: r[k] for k in ('id', 'soort', 'naam', 'bron', 'peil', 'cyclus', 'verwerkt', 'volgende', 'verwacht', 'url', 'noot')} for r in _register()]
 # provinciegrenzen (CBS 2024) voor de kaartjes bij Vergelijken; alleen de naam is nodig
 prv = json.load(open(P('data', 'provincie_2024.geojson')))
 data['provincies'] = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {'statnaam': f['properties']['statnaam']}, 'geometry': f['geometry']} for f in prv['features']]}

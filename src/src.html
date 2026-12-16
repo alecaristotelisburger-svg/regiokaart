@@ -165,6 +165,17 @@
   .popklein{margin:6px 0 4px;padding:6px 8px;background:#fff4e5;border-left:3px solid #fc7c00;border-radius:4px;font-size:12.5px;line-height:1.35;color:#5a3b00}
   .kl-n{font-size:12px;line-height:1.3;color:var(--muted);margin-top:5px;max-width:210px}
   .bronkwal{margin:0 0 8px;line-height:1.45}
+  /* actualiteit per laag (16-12-2026) */
+  .lr-klap{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .lr-klap summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:14px}
+  .lr-tel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .lr-kop{font:700 12px "Barlow Semi Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:12px 0 4px}
+  .lr-rij{padding:7px 0;border-bottom:1px solid #f2ebf0;font-size:13px}
+  .lr-rij b{display:block;font-weight:600}
+  .lr-rij small{display:block;color:var(--ink2);font-size:12px;line-height:1.45}
+  .lr-st{display:inline-block;font:600 11px Barlow,sans-serif;border-radius:9px;padding:1px 7px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+  .lr-st.actueel{background:#e3f1e8;color:#21633d} .lr-st.binnenkort{background:#fff1d6;color:#7a4d00} .lr-st.verversen{background:#fbe1dc;color:#9c2f1c}
+  .lr-st.live{background:#e6edf8;color:#264d8a} .lr-st.behoefte{background:#efe9ee;color:#5e5160}
   .data-info{padding-bottom:22px}
   .data-info .note{margin:0 0 10px}
   .data-knop{display:block;text-align:center;text-decoration:none;margin:0 0 8px}
@@ -1207,6 +1218,7 @@
       <p class="note">Hoe betrouwbaar zijn de cijfers, en hoe zijn ze gemaakt?</p>
       <a class="btn data-knop" href="https://alecaristotelisburger-svg.github.io/regiokaart/rapporten/datakwaliteit.html" target="_blank" rel="noopener">Kloppen de cijfers? Bekijk de datacheck</a>
       <a class="btn licht data-knop" href="https://alecaristotelisburger-svg.github.io/regiokaart/rapporten/data-expert.html" target="_blank" rel="noopener">Voor de data-expert</a>
+      <details id="klapActueel" class="lr-klap"><summary>Hoe actueel is elke laag?</summary><div id="lrLijst"></div></details>
     </section>
   </div>
   <div id="map"></div>
@@ -5059,6 +5071,27 @@ function sluitVz(){ $('vzp').hidden=true; schrijfHash(); }
 $('vzSluit').onclick=sluitVz;
 if(!KN){ $('nwVz').hidden=true; }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('vzp').hidden && !window.presActief) sluitVz(); });
+/* ---------- Actualiteit per laag (16-12-2026): register uit scripts/lagenregister.py ---------- */
+const LR = DATA.lagenregister || [];
+const LR_MAAND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+function lrStatus(r){
+  if(r.cyclus==='live') return ['live','live'];
+  if(r.cyclus==='vast'||r.cyclus==='naar behoefte') return ['behoefte','naar behoefte'];
+  if(r.verwacht||!r.volgende) return ['actueel','actueel'];
+  const v=new Date(r.volgende+'T00:00:00'), nu=new Date(), d=(v-nu)/864e5;
+  return d<=0 ? ['verversen','nu verversen'] : d<=92 ? ['binnenkort','binnenkort'] : ['actueel','actueel'];
+}
+const lrVolgende = r => r.cyclus==='live' ? 'wordt live opgevraagd bij de bron' : r.verwacht ? 'volgende update: '+r.verwacht : r.volgende ? `volgende update verwacht: ${LR_MAAND[+r.volgende.slice(5,7)-1]} ${r.volgende.slice(0,4)}` : 'verversen als de bron verandert';
+function lrRender(){
+  if(!$('lrLijst') || !LR.length){ if($('klapActueel')) $('klapActueel').hidden=true; return; }
+  const tel={}; LR.forEach(r=>{ const [k,t]=lrStatus(r); tel[k]=tel[k]||[t,0]; tel[k][1]++; });
+  const groep=(soort,kop)=>`<div class="lr-kop">${kop}</div>`+LR.filter(r=>r.soort===soort).map(r=>{ const [k,t]=lrStatus(r);
+    return `<div class="lr-rij"><b><span class="lr-st ${k}">${t}</span>${esc(r.naam)}</b><small>${esc(r.bron)} · gegevens: ${esc(r.peil)}${r.verwerkt?` · verwerkt ${dmy(r.verwerkt)}`:''}<br>${esc(lrVolgende(r))}</small></div>`; }).join('');
+  $('lrLijst').innerHTML=`<p class="note" style="margin:8px 0 0">Per onderdeel van de kaart: van wie de gegevens zijn, waar ze over gaan, wanneer ze zijn verwerkt en wanneer er nieuwe komen. Het volledige overzicht met scripts staat op de pagina voor de data-expert.</p>
+    <div class="lr-tel">${['verversen','binnenkort','actueel','behoefte','live'].filter(k=>tel[k]).map(k=>`<span class="lr-st ${k}">${tel[k][0]}: ${tel[k][1]}</span>`).join('')}</div>
+    ${groep('thema','Cijfers per buurt')}${groep('pagina','Pagina’s')}${groep('laag','Kaartlagen')}`;
+}
+lrRender();
 /* ---------- Kosten van bodemdaling (16-12-2026) ----------
    Rekenhulp voor de orde van grootte per gemeente, geen raming per pand. Bouwstenen en bronnen uit data/kosten.json
    (scripts/bodemdaling_kosten.py). Vier posten, elk apart (niet opgeteld: per jaar tegenover eenmalig, en de veenweide is
