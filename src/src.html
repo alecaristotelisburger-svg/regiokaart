@@ -1282,7 +1282,7 @@
   </div>
   <div id="bw" role="dialog" aria-labelledby="bwTitel" hidden>
     <div class="bw-balk kop-uit"><h2 id="bwTitel">Brede welvaart</h2>
-      <div class="kop-midden"><div class="bw-tabs" role="tablist"><button type="button" role="tab" data-tab="thermometer">Thermometer</button><button type="button" role="tab" data-tab="cbs">CBS-monitor</button><button type="button" role="tab" data-tab="thermostaat">Thermostaat</button><button type="button" role="tab" data-tab="uitleg">Hoe we scoren</button></div></div>
+      <div class="kop-midden"><div class="bw-tabs" role="tablist"><button type="button" role="tab" data-tab="thermometer">Thermometer</button><button type="button" role="tab" data-tab="thermostaat">Thermostaat</button><button type="button" role="tab" data-tab="uitleg">Hoe we scoren</button><button type="button" role="tab" data-tab="cbs">CBS-monitor</button></div></div>
       <div class="kop-rechts"><div class="bw-pdf"><p id="bwDl" class="note" aria-live="polite"></p><button type="button" class="btn" id="bwPdfRegio" title="De thermometer op één A4">Download als PDF</button></div>
       <button type="button" class="tk-knop" id="bwSluit" title="Sluiten (Esc)" aria-label="Brede welvaart sluiten" style="font-size:20px;width:36px;height:36px">✕</button></div></div>
     <div id="bwInhoud"></div>
@@ -4536,7 +4536,6 @@ function bwCbs(){
   if(!CM) return '<p class="bw-intro">De gegevens van het CBS ontbreken in deze versie.</p>';
   const geb=CM_GEB(), dimNaam=d=>d==='H'?'Hier en nu':'Later';
   const kop=`<div class="bw-kop" style="grid-template-columns:1fr"><div class="bw-kop-tekst"><p class="bw-kicker">CBS · Regionale Monitor Brede Welvaart · editie ${esc(CM.editie)}</p>
-      <h3>De officiële meting, naast de thermometer</h3>
       <p>Het CBS meet elk jaar de brede welvaart per gemeente, in opdracht van het ministerie van Binnenlandse Zaken. Dat gebeurt in twee delen: <b>hier en nu</b> (hoe het de inwoners nu gaat) en <b>later</b> (wat er overblijft voor volgende generaties), met ${CM.indicatoren.filter(i=>!i.dubbel).length} indicatoren in totaal. Hieronder staan de vijf gemeenten naast Zuid-Holland en Nederland.</p>
       <p>Alle oordelen zijn die van het CBS zelf. Het <b>bolletje</b> is de plaats op de ranglijst van alle ${CM.n_gemeenten} gemeenten: groen is het bovenste kwart, rood het onderste kwart. De <b>pijl</b> is de trend 2018–2025: groen betekent een stijging van de brede welvaart, rood een daling, grijs geen duidelijke verandering. Volgens het CBS hebben de kleuren alleen een signaalfunctie: de afweging is aan politiek en beleid.</p>
       <p class="bw-kop-noot">Verschil met de thermometer: die gebruikt de elf dimensies van RaboResearch met eigen drempels, en gaat ook over de regio en de buurten. Het CBS meet geen cijfer voor Midden-Holland als geheel: de COROP-gebieden vallen niet samen met de regio. Gegevens tot ${dmy(CM.tot)}, opgehaald ${dmy(CM.opgehaald)}.</p></div></div>`;
