@@ -9,12 +9,13 @@ def check(n, c, i=''):
     (ok if c else mis).append(n); print(('  ok   ' if c else '  FOUT ') + n, '' if c else i)
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
-    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1');localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")
+    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v2','1')}catch(e){}")
     pg = ctx.new_page(); fout = []; pg.on('pageerror', lambda e: fout.append(str(e))); pg.on('dialog', lambda d: d.accept())
     pg.goto(U); pg.wait_for_timeout(1500)
 
     # ---------- Kaart voor nota ----------
-    pg.select_option('#theme', 'percentage_personen_65_jaar_en_ouder'); pg.wait_for_timeout(500)
+    pg.evaluate("$('theme').value='percentage_personen_65_jaar_en_ouder'; $('theme').dispatchEvent(new Event('change'))"); pg.wait_for_timeout(500)
+    pg.evaluate("nwPaneel('delen')"); pg.wait_for_timeout(200)
     check('ander formaat zit dicht', not pg.is_visible('#nkFormaat')); pg.click('.notakaart summary'); pg.wait_for_timeout(200)
     for f, (w, h) in {'nota': (1000, 625), 'dia': (1280, 720), 'vierkant': (900, 900), 'smal': (1200, 400)}.items():
         pg.select_option('#nkFormaat', f); z0 = pg.evaluate('map.getZoom()')
@@ -28,7 +29,7 @@ with sync_playwright() as p:
     d.value.save_as(os.path.join(UIT, 'nota-titel.png'))
 
     # ---------- Vergelijken ----------
-    pg.click('#btnVergelijken'); pg.wait_for_timeout(400)
+    pg.click('#nwVgl'); pg.wait_for_timeout(400)
     check('vergelijken opent', pg.is_visible('#vgl'))
     sel = pg.query_selector_all('.vg-kies'); check('twee keuzelijsten', len(sel) == 2)
     opties = pg.evaluate("[...document.querySelectorAll('.vg-kies')[0].options].map(o=>o.textContent)")
@@ -73,11 +74,11 @@ with sync_playwright() as p:
 
     # ---------- Presentatie ----------
     pg.goto(U); pg.wait_for_timeout(1500); pg.keyboard.press('Escape')
-    pg.click('#btnPresenteren'); pg.wait_for_timeout(300); check('presentatiepaneel open', pg.is_visible('#presPaneel'))
+    pg.evaluate("$('btnPresenteren').click()"); pg.wait_for_timeout(300); check('presentatiepaneel open', pg.is_visible('#presPaneel'))
     check('start uit zonder dia’s', pg.is_disabled('#presStart'))
     pg.click('#presVoorbeeld'); pg.wait_for_timeout(200)
     check('voorbeeld: 7 dia’s', len(pg.query_selector_all('#presLijst li[data-i]')) == 7)
-    pg.select_option('#theme', 'gemiddelde_woningwaarde'); pg.wait_for_timeout(300)
+    pg.evaluate("$('theme').value='gemiddelde_woningwaarde'; $('theme').dispatchEvent(new Event('change'))"); pg.wait_for_timeout(300)
     pg.click('#presNieuw'); pg.wait_for_timeout(200)
     check('eigen dia toegevoegd', len(pg.query_selector_all('#presLijst li[data-i]')) == 8 and 'WOZ' in pg.input_value('#presLijst li[data-i="7"] .pres-titel'))
     pg.fill('#presLijst li[data-i="7"] .pres-titel', 'Mijn dia'); check('titel bewaard', pg.evaluate("JSON.parse(localStorage.getItem('regiokaart-presentatie-v1'))[7].titel") == 'Mijn dia')
@@ -85,7 +86,7 @@ with sync_playwright() as p:
     check('dia omhoog', pg.evaluate('presDias[6].titel') == 'Mijn dia')
     pg.click('#presLijst li[data-i="6"] [data-a=weg]'); check('dia verwijderd', pg.evaluate('presDias.length') == 7)
     pg.click('#presStart'); pg.wait_for_timeout(1500)
-    check('presenteren: paneel weg, kaart schermvullend', pg.evaluate("document.body.classList.contains('presenteren')") and not pg.is_visible('#panel') and pg.evaluate("document.getElementById('map').getBoundingClientRect().width") == 1440)
+    check('presenteren: paneel weg, kaart schermvullend', pg.evaluate("document.body.classList.contains('presenteren')") and not pg.is_visible('#nwRail') and pg.evaluate("document.getElementById('map').getBoundingClientRect().width") == 1440)
     check('titel dia 1', 'één oogopslag' in pg.inner_text('#presTitel') and pg.inner_text('#presTeller') == '1 / 7')
     check('dia 1: overzichtskaart aan', pg.evaluate("document.getElementById('lyrSnap').checked"))
     pg.screenshot(path=os.path.join(UIT, 'presentatie-1.png'))
@@ -104,10 +105,10 @@ with sync_playwright() as p:
     pg.click('#presPen'); pg.wait_for_timeout(200)          # balk dicht
     pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(1200); check('terug: dia 4', pg.inner_text('#presTeller') == '4 / 7' and pg.evaluate('tkItems.length') == 0)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(800)
-    check('Esc stopt, paneel terug, thema van voor de presentatie', not pg.evaluate("document.body.classList.contains('presenteren')") and pg.is_visible('#panel') and pg.evaluate("document.getElementById('theme').value") == 'gemiddelde_woningwaarde')
+    check('Esc stopt, menubalk terug, thema van voor de presentatie', not pg.evaluate("document.body.classList.contains('presenteren')") and pg.is_visible('#nwRail') and pg.evaluate("document.getElementById('theme').value") == 'gemiddelde_woningwaarde')
     check('geen JS-fouten', not fout, fout)
     # mobiel: knoppen verborgen
     m = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); mp = m.new_page(); mp.goto(U); mp.wait_for_timeout(1500)
-    check('mobiel: geen knoppen Vergelijken/Presenteren', not mp.is_visible('#btnPresenteren') and not mp.is_visible('#btnVergelijken'))
+    check('mobiel: geen knoppen Vergelijken/Presenteren', not mp.is_visible('#nwPres') and not mp.is_visible('#nwVgl'))
     b.close()
 print(f'{len(ok)} goed, {len(mis)} fout'); print('fouten:', mis)

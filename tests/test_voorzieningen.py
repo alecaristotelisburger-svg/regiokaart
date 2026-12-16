@@ -22,10 +22,10 @@ check('regio-groei uit gemeenterijen', K['regioDem']['groei'] is not None and 0 
 
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
-    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1');localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")
+    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v2','1')}catch(e){}")
     pg = ctx.new_page(); fout = []; pg.on('pageerror', lambda e: fout.append(str(e)))
     pg.goto(U); pg.wait_for_timeout(1800)
-    knop = pg.is_visible('#btnVz') or pg.is_visible('#btnMeer')
+    knop = pg.is_visible('#nwVz')
     check('knop Voorzieningen in de oude knoppenbalk (of onder Meer)', knop)
     pg.evaluate("openVz()"); pg.wait_for_timeout(600)
     check('pagina opent met kaart, 36 kernen in de lijst plus regio', pg.is_visible('#vzp') and pg.evaluate("document.querySelectorAll('#vzLijst tbody tr').length") == 37)
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     check('CSV met 36 kernen + regio', len(txt) == 38 and txt[0].startswith('"Kern"'), len(txt))
     pg.evaluate("document.getElementById('vzDetailVak').scrollIntoView()"); pg.wait_for_timeout(200); pg.screenshot(path=S + '/voorzieningen-oud.png')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200); check('Esc sluit', not pg.is_visible('#vzp'))
-    pg.click('#progKnoppen [data-p=agenda-groei]'); pg.wait_for_timeout(200); pg.click('.agknop'); pg.wait_for_timeout(500)
+    pg.evaluate("nwPaneel('themas')"); pg.click('#progKnoppen [data-p=agenda-groei]'); pg.wait_for_timeout(200); pg.click('.agknop'); pg.wait_for_timeout(500)
     check('knop bij het speerpunt Wonen, werken en voorzieningen opent de pagina', pg.is_visible('#vzp')); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     # link in de nieuwe huisstijl
     p2 = ctx.new_page(); p2.goto(U + '#stijl=nieuw&voorzieningen=WK189202&vzkaart=dem-p65'); p2.wait_for_timeout(2200)
@@ -74,9 +74,9 @@ with sync_playwright() as p:
     check('met een thema: alleen grenzen, buurten blijven aanklikbaar', p4.evaluate("!kernVlak.options.interactive && kernMetThema()"))
     # buurt aanklikken -> knop naar de voorzieningen van de kern
     p4.evaluate("(()=>{const l=Object.values(buurtLayer._layers).find(x=>x.feature.properties.buurtcode==='BU19310300'); l.fire('click',{latlng:l.getBounds().getCenter(),originalEvent:{}})})()"); p4.wait_for_timeout(500)
-    check('buurt-pop-up heeft knop naar de kern', p4.is_visible('.pop-vz'), p4.evaluate("document.querySelector('.pop-vz')&&document.querySelector('.pop-vz').textContent"))
-    if p4.is_visible('.pop-vz'):
-        p4.click('.pop-vz'); p4.wait_for_timeout(600)
+    check('buurtkaart heeft knop naar de kern', p4.is_visible('#nwVzKern'))
+    if p4.is_visible('#nwVzKern'):
+        p4.click('#nwVzKern'); p4.wait_for_timeout(600)
         check('knop opent Voorzieningen van de juiste kern', p4.is_visible('#vzp') and p4.evaluate("window.kernVan('BU19310300').code===vzSel"))
         # wissel kernenkaart op de pagina
         p4.click('#vzStijl [data-s=kernen]'); p4.wait_for_timeout(400)
