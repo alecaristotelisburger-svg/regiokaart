@@ -30,7 +30,7 @@ with sync_playwright() as p:
         check(f'laag {l} bestaat', l in ids)
     check('blok Nieuw bovenaan Kaartlagen', pg.evaluate("document.querySelector('#secLagen h2').nextElementSibling.id==='nieuwLagen'"))
     check('blok Nieuw standaard ingeklapt', pg.evaluate("$('nieuwLagenIn').hidden && $('nieuwKop').getAttribute('aria-expanded')==='false'"))
-    pg.click('#nieuwKop'); pg.wait_for_timeout(200)
+    pg.evaluate("nwPaneel('lagen')"); pg.click('#nieuwKop'); pg.wait_for_timeout(200)
     check('blok Nieuw klapt uit', pg.evaluate("!$('nieuwLagenIn').hidden") and pg.locator('#lyrFund').is_visible())
     pg.click('#nieuwKop')
     check('label Nieuw bij elke nieuwe laag', pg.evaluate("document.querySelectorAll('#nieuwLagen .layer .nieuw-tag').length") == len(LAGEN))

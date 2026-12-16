@@ -4,18 +4,23 @@ Gebruik: .venv/bin/python tests/test_tekenen.py   (schermafbeeldingen in tests/u
 import os, sys
 from playwright.sync_api import sync_playwright
 UIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uit'); os.makedirs(UIT, exist_ok=True)
-U = 'file://' + os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'regiokaart-midden-holland.html')
+# via een eigen lokale server: met file:// bewaart Chromium localStorage niet altijd tussen twee keer laden
+import threading, functools, http.server
+_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(type('H', (http.server.SimpleHTTPRequestHandler,), {'log_message': lambda *a: None}), directory=_root))
+threading.Thread(target=_srv.serve_forever, daemon=True).start()
+U = f'http://127.0.0.1:{_srv.server_port}/regiokaart-midden-holland.html'
 ok, mis = [], []
 def check(n, c, i=''):
     (ok if c else mis).append(n); print(('  ok   ' if c else '  FOUT ') + n, '' if c else i)
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
-    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v1','1');localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")
+    ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v2','1')}catch(e){}")
     pg = ctx.new_page(); fout = []; pg.on('pageerror', lambda e: fout.append(str(e))); pg.on('dialog', lambda d: d.accept())
     pg.goto(U); pg.wait_for_timeout(1500)
     n = lambda: pg.evaluate('tkItems.length')
     check('balk dicht bij start', pg.evaluate("getComputedStyle(document.getElementById('tekenBalk')).opacity") == '0')
-    pg.click('#btnTekenen'); pg.wait_for_timeout(500)
+    pg.click('#nwTeken'); pg.wait_for_timeout(500)
     check('balk rolt uit, nog geen tekengereedschap actief', pg.evaluate("getComputedStyle(document.getElementById('tekenBalk')).opacity") == '1' and pg.evaluate('tkTool') == 'hand')
     pg.mouse.move(700,400); pg.mouse.down(); pg.mouse.move(800,450, steps=5); pg.mouse.up(); check('slepen na openen verschuift de kaart, tekent niet', pg.evaluate('tkItems.length')==0)
     pg.wait_for_timeout(900); pg.evaluate('regioInBeeld(false); 0'); pg.wait_for_timeout(500); pg.click('[data-tool=pen]')
@@ -69,12 +74,13 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_timeout(1500); check('na herladen nog aanwezig', n() == 5 and pg.is_visible('.tk-tekst'))
     check('balk dicht na herladen, kaart te bewegen', not pg.evaluate("document.getElementById('tekenvlak').classList.contains('aan')"))
     # export
+    pg.evaluate("nwPaneel('delen')")
     with pg.expect_download(timeout=60000) as d: pg.click('#btnMapPng')
     d.value.save_as(os.path.join(UIT, 'tekenen-export.png'))
     with pg.expect_download(timeout=60000) as d: pg.click('#btnMapPdf')
     d.value.save_as(os.path.join(UIT, 'tekenen-export.pdf')); check('export PNG en PDF', True)
     # dataweergave
-    pg.click('#wissel button[data-w=data]'); pg.wait_for_timeout(400); pg.click('#btnTekenen'); pg.wait_for_timeout(400); pg.click('[data-tool=pen]')
+    pg.click('#nwTabel'); pg.wait_for_timeout(400); pg.click('#nwTeken'); pg.wait_for_timeout(400); pg.click('[data-tool=pen]')
     check('werkt in de dataweergave', pg.evaluate("document.getElementById('tekenvlak').classList.contains('aan')"))
     pg.click('#tkWis'); pg.wait_for_timeout(200); check('alles wissen', n() == 0)
     print('fouten:', fout); print(f'{len(ok)} goed, {len(mis)} fout'); b.close()

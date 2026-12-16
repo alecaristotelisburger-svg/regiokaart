@@ -14,7 +14,7 @@ async def main():
     async with async_playwright() as p:
         br = await p.chromium.launch()
         ctx = await br.new_context(viewport={'width': 1400, 'height': 900}, accept_downloads=True)
-        await ctx.add_init_script("try{localStorage.setItem('regiokaart-stijl-v1','oud')}catch(e){}")   # deze test gaat over de oude weergave
+        await ctx.add_init_script("try{localStorage.setItem('regiokaart-rondleiding-v2','1')}catch(e){}")   # geen rondleiding in de weg
         pg = await ctx.new_page()
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -23,11 +23,14 @@ async def main():
             return await (r.continue_() if r.request.url.startswith('file:') else r.abort())
         await pg.route('**/*', route)
         await pg.goto((ROOT / 'regiokaart-midden-holland.html').as_uri()); await pg.wait_for_timeout(1200)
-        await pg.select_option('#theme', 'perc_huurwoningen_in_bezit_woningcorporaties')
+        await pg.click('#nwThemaKnop'); await pg.click('#nwCatalogus [data-k=perc_huurwoningen_in_bezit_woningcorporaties]')
+        await pg.click('#nwRail [data-p=lagen]')
         for lyr in ['#lyrRail', '#lyrOv', '#lyrVz', '#lyrRoads', '#lyrNnn', '#lyrN2k']:
             await pg.check(lyr)
         await pg.wait_for_timeout(400)
+        await pg.click('#nwPaneelX'); await pg.wait_for_timeout(300)
         await pg.screenshot(path=str(UIT / 'kaart.png'))
+        await pg.click('#nwRail [data-p=delen]')
         async with pg.expect_download() as d: await pg.click('#btnMapPdf')
         await (await d.value).save_as(str(UIT / 'kaart.pdf'))
         await pg.select_option('#profGm', 'GM0513')
