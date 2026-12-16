@@ -690,6 +690,47 @@
   .vz-gm b.verder{color:#b2302a} .vz-gm b.dichter{color:var(--accent)}
   @media (max-width:1100px){ .vz-twee{grid-template-columns:1fr} .vz-tegels{grid-template-columns:repeat(3,minmax(0,1fr))} .vz-gm{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:760px){ #vzp .gp-balk.kop-uit{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:10px 12px} #vzp .kop-uit>h2{font-size:18px;white-space:normal} #vzp .kop-midden{grid-column:1/-1;grid-row:2} #vzp .kop-rechts{grid-column:2;grid-row:1} #vzKeuze{flex:1;max-width:none;min-width:0;width:100%} #vzDl:empty{display:none} #vzInhoud{padding:14px 12px 30px} #vzKaart{height:360px} .vz-rij{grid-template-columns:minmax(0,1fr) 54px minmax(70px,1fr);} .vz-rij>:nth-child(4){grid-column:1/-1;margin-top:-4px} .vz-rij.kop>:nth-child(4){display:none} .vz-tegels{grid-template-columns:repeat(2,minmax(0,1fr))} .gp-balk.kop-uit .vz-kies{display:none} }
+  /* ---------- kosten van bodemdaling (16-12-2026) ---------- */
+  #kbp{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1450;background:var(--soft);display:flex;flex-direction:column;font-family:Barlow,sans-serif;color:var(--ink)}
+  #kbp[hidden]{display:none} body.nieuw #kbp{left:var(--rail,88px)}
+  #kbDl{margin:0 0 0 auto;font-size:12px}
+  #kbInhoud{flex:1;overflow:auto;padding:22px 26px 40px}
+  #kbInhoud>*{max-width:1180px;margin-left:auto;margin-right:auto}
+  .kb-let{display:flex;gap:10px;align-items:flex-start;background:#fff7e8;border:1px solid #f0d9a8;border-radius:10px;padding:10px 14px;margin:12px 0 0;font-size:13.5px;color:#5a4410}
+  .kb-let b{color:#5a4410}
+  .kb-twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;margin-bottom:14px}
+  .kb-inst h3,.kb-res h3{margin:0 0 4px}
+  .kb-preset{margin:4px 0 12px}
+  .kb-schuif{padding:10px 0;border-bottom:1px solid #f2ebf0}
+  .kb-schuif:last-child{border-bottom:0}
+  .kb-schuif label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:13.5px}
+  .kb-schuif label output{font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+  .kb-schuif input[type=range]{width:100%;margin:6px 0 2px;accent-color:var(--accent)}
+  .kb-schuif .kb-uit{font-size:12.5px;color:var(--ink2);margin:2px 0 0}
+  .kb-bron{font-size:12px;color:var(--accent);margin-right:8px;white-space:nowrap}
+  .kb-schaal{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+  .kb-tab{width:100%;border-collapse:collapse;font-size:13.5px}
+  .kb-tab th{text-align:left;font:600 12px Barlow,sans-serif;color:var(--muted);padding:6px;border-bottom:1px solid var(--line)}
+  .kb-tab td{padding:7px 6px;border-bottom:1px solid #f2ebf0;vertical-align:middle}
+  .kb-tab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .kb-tab tbody tr{cursor:pointer} .kb-tab tbody tr:hover td{background:#fbf6f9} .kb-tab tr.aan td{background:var(--accent-soft)}
+  .kb-tab tr.regio td{font-weight:700;border-top:2px solid var(--line)}
+  .kb-tab tr:focus-visible{outline:2px solid var(--magenta);outline-offset:-2px}
+  .kb-band{position:relative;height:12px;min-width:90px;background:#f2ebf0;border-radius:6px}
+  .kb-band i{position:absolute;top:0;bottom:0;background:#d995ce;border-radius:6px}
+  .kb-band b{position:absolute;top:-3px;width:4px;height:18px;margin-left:-2px;background:var(--accent);border-radius:2px}
+  .kb-post{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+  .kb-post button{all:unset;cursor:pointer;font:600 13px Barlow,sans-serif;color:var(--accent);padding:6px 12px;border-radius:16px;background:var(--soft)}
+  .kb-post button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .kb-post button:focus-visible{outline:2px solid var(--magenta)}
+  .kb-som{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+  #kbKaart{height:480px;border-radius:10px;background:#f6f1f4}
+  .kb-uitleg h3{margin:0 0 6px} .kb-uitleg ol{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink2)} .kb-uitleg li{margin:0 0 8px}
+  .kb-uitleg code{font:12.5px ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;color:var(--ink)}
+  .kb-top{display:grid;grid-template-columns:minmax(0,1fr) 70px 80px;gap:6px 10px;font-size:13px;margin-top:6px} .kb-top span.n{text-align:right;font-variant-numeric:tabular-nums}
+  .kb-top .kop{font-weight:600;color:var(--muted);font-size:12px}
+  @media (max-width:1100px){ .kb-twee{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:760px){ #kbInhoud{padding:14px 12px 30px} #kbKaart{height:340px} .kb-tab .kb-bandcel{display:none} #kbDl:empty{display:none} }
   .gp-balk{display:flex;align-items:center;gap:14px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line)}
   .gp-balk h2{margin:0;font:700 20px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent)}
   .gp-keuze{display:flex;gap:4px;background:var(--soft);border-radius:18px;padding:3px}
@@ -939,7 +980,7 @@
     body.nieuw{--rail:0px;--balk:calc(60px + env(safe-area-inset-bottom,0px))}
     #nwRail{top:auto;bottom:0;right:0;width:auto;height:var(--balk);flex-direction:row;justify-content:space-around;align-items:stretch;padding:0 4px env(safe-area-inset-bottom,0px);border-right:0;border-top:1px solid var(--line);overflow:hidden;box-shadow:0 -2px 10px rgba(40,0,50,.06)}
     #nwRail button{width:auto;max-width:none;flex:1 1 0;padding:8px 2px 6px;justify-content:center;font-size:11.5px;border-radius:10px;min-height:44px}
-    #nwRail .nw-logo,#nwRail .nw-naam,#nwRail .nw-sep,#nwRail .nw-vul,#nwRail [data-p=mijn],#nwRail [data-p=delen],#nwRail [data-p=info],#nwTabel,#nwVgl,#nwBw,#nw3d,#nwTeken,#nwVz{display:none !important}
+    #nwRail .nw-logo,#nwRail .nw-naam,#nwRail .nw-sep,#nwRail .nw-vul,#nwRail [data-p=mijn],#nwRail [data-p=delen],#nwRail [data-p=info],#nwTabel,#nwVgl,#nwBw,#nw3d,#nwTeken,#nwVz,#nwKb{display:none !important}
     #nwRail .nw-alleen-mobiel{display:flex !important}
     #nwRail button svg{width:22px;height:22px}
     .nw-zoek,body.nw-paneel-open .nw-zoek{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));gap:6px}
@@ -955,7 +996,7 @@
     body.nieuw .leaflet-top.leaflet-right{bottom:calc(var(--balk) + 10px)}
     body.nieuw .leaflet-bottom{bottom:var(--balk)}
     body.nieuw .kaartlegenda{max-width:min(250px,70vw);max-height:40vh}
-    #gp,#vhKies,body.nieuw #vzp{left:0;bottom:var(--balk)}
+    #gp,#vhKies,body.nieuw #vzp,body.nieuw #kbp{left:0;bottom:var(--balk)}
     body.nieuw .leaflet-top.leaflet-right{bottom:calc(var(--balk) + 30px)}
     body.nieuw .leaflet-control-attribution{font-size:9.5px;line-height:1.3;max-width:100vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     /* kopbalken van de pagina's: titel en sluiten bovenaan, keuze eronder (horizontaal scrollen als het niet past) */
@@ -1117,6 +1158,7 @@
         <li>Bouwjaar van gebouwen: Basisregistratie Adressen en Gebouwen (BAG), Kadaster, via PDOK</li>
         <li>Bevolkingsprognose: CBS en PBL, Regionale prognose 2023–2050</li>
         <li>Klimaat (hitte, wateroverlast, overstromingsdiepte, bodemdaling): Klimaateffectatlas</li>
+        <li>Kosten van bodemdaling (rekenhulp, indicatie): funderingsscores en satellietmetingen uit de Klimaateffectatlas (Deltares); veen uit de bodemkaarten van de Provincie Zuid-Holland; geplande woningen uit het woningbouwprogramma 2025 (Provincie Zuid-Holland); kengetallen van het Platform Slappe Bodem (Sweco), de AFM, het NOBV en CPB/PBL</li>
         <li>Sociaal domein (Wmo, jeugdzorg, armoede, inkomen): CBS Kerncijfers Wijken en Buurten 2024 en 2023</li>
         <li>Leefbaarheid: Leefbaarometer (Rijksoverheid), via Provincie Zuid-Holland</li>
         <li>Reistijden: routes over OpenStreetMap (OSRM, routing.openstreetmap.de)</li>
@@ -1157,6 +1199,7 @@
     <span class="nw-sep" aria-hidden="true"></span>
     <button type="button" id="nwGm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l5-3v14M9 20V4l7 4v12M16 20v-8l4 2v6M3 20h18"/></svg>Gemeenten</button>
     <button type="button" id="nwVz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>Voorzie&shy;ningen</button>
+    <button type="button" id="nwKb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 13c3 0 4 2 6 2s3-3 6-3 3 1 6 1"/><path d="M12 15v5M9 18l3 3 3-3"/></svg>Bodem&shy;daling</button>
     <button type="button" id="nwTabel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 15h18M9 5v14"/></svg>Tabel</button>
     <button type="button" id="nwVgl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></svg>Vergelijk</button>
     <button type="button" id="nwBw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg>Welvaart</button>
@@ -1179,6 +1222,10 @@
   <div id="vzp" role="dialog" aria-labelledby="vzTitel" hidden>
     <div class="gp-balk kop-uit"><h2 id="vzTitel">Voorzieningen per kern</h2><div class="kop-midden"><label class="vz-kies" for="vzKeuze">Kaart en lijst tonen</label><select id="vzKeuze"></select><p id="vzDl" class="note" aria-live="polite"></p></div><div class="kop-rechts"><button type="button" class="btn licht" id="vzCsv">CSV</button><button type="button" class="tk-knop" id="vzSluit" aria-label="Sluiten">✕</button></div></div>
     <div id="vzInhoud"></div>
+  </div>
+  <div id="kbp" role="dialog" aria-labelledby="kbTitel" hidden>
+    <div class="gp-balk kop-uit"><h2 id="kbTitel">Kosten van bodemdaling</h2><div class="kop-midden"><div class="gp-keuze" id="kbKeuze" role="group" aria-label="Kies een gemeente of de regio"></div><p id="kbDl" class="note" aria-live="polite"></p></div><div class="kop-rechts"><button type="button" class="btn licht" id="kbCsv">CSV</button><button type="button" class="tk-knop" id="kbSluit" aria-label="Sluiten">✕</button></div></div>
+    <div id="kbInhoud"></div>
   </div>
   <div id="mlBalk" class="ml-balk" hidden role="toolbar" aria-label="Eigen kaartlaag bewerken">
     <span class="ml-bnaam">Je bewerkt:<b id="mlBalkNaam"></b></span><span class="ml-sep"></span>
@@ -4519,7 +4566,7 @@ function nwBouwPanelen(){
   nwVerplaats($('status'), vak('info')); nwVerplaats($('klapBron'), vak('info')); nwVerplaats($('secDataInfo'), vak('info'));
   nwVerplaats($('zoek'), $('nwZoekVak')); nwVerplaats($('zoekRes'), $('nwZoekVak'));
   // telefoon: wat niet in de balk onderin past
-  vak('meer').innerHTML=`<div class="nw-meer">${[['nwVz','Voorzieningen per kern','Afstanden en bereikbaarheid in de 36 kernen'],['p:delen','Delen en downloaden','Link, kaart als PDF of PNG, gemeenteprofiel'],['p:info','Over de kaart','Bronnen en hoe betrouwbaar de cijfers zijn']]
+  vak('meer').innerHTML=`<div class="nw-meer">${[['nwVz','Voorzieningen per kern','Afstanden en bereikbaarheid in de 36 kernen'],['nwKb','Kosten van bodemdaling','Rekenhulp per gemeente: openbare ruimte, funderingen, nieuwbouw, veenweide'],['p:delen','Delen en downloaden','Link, kaart als PDF of PNG, gemeenteprofiel'],['p:info','Over de kaart','Bronnen en hoe betrouwbaar de cijfers zijn']]
     .map(([k,t,d])=>`<button type="button" data-k="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
   vak('meer').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(k.startsWith('p:')) nwPaneel(k.slice(2)); else { nwPaneel(null); $(k).click(); } });
   $('nwThemaZoek').oninput=nwCatalogus; nwCatalogus();
@@ -4746,7 +4793,7 @@ function openGp(g){ if(g) gpGm=g; nwPaneel(null); $('gp').hidden=false; renderGp
 function sluitGp(){ $('gp').hidden=true; schrijfHash(); }
 $('gpSluit').onclick=sluitGp;
 // menuknoppen die een pagina openen werken als aan/uit-knop; er staat steeds één pagina open (1-12-2026)
-const NW_PAGINAS = {nwGm:['gp', ()=>openGp(), ()=>sluitGp()], nwVz:['vzp', ()=>openVz(), ()=>sluitVz()], nwVgl:['vgl', ()=>openVgl(), ()=>sluitVgl()], nwBw:['bw', ()=>openBw(), ()=>sluitBw()],
+const NW_PAGINAS = {nwGm:['gp', ()=>openGp(), ()=>sluitGp()], nwVz:['vzp', ()=>openVz(), ()=>sluitVz()], nwKb:['kbp', ()=>openKb(), ()=>sluitKb()], nwVgl:['vgl', ()=>openVgl(), ()=>sluitVgl()], nwBw:['bw', ()=>openBw(), ()=>sluitBw()],
   nw3d:['d3', ()=>open3D(), ()=>sluit3D()], nwVerhalen:['vhKies', ()=>openVerhalen(), ()=>sluitVerhalen()]};
 function nwPaginaKnop(knop){
   const [id, open, dicht] = NW_PAGINAS[knop];
@@ -4904,6 +4951,189 @@ function sluitVz(){ $('vzp').hidden=true; schrijfHash(); }
 $('vzSluit').onclick=sluitVz;
 if(!KN){ $('nwVz').hidden=true; }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('vzp').hidden && !window.presActief) sluitVz(); });
+/* ---------- Kosten van bodemdaling (16-12-2026) ----------
+   Rekenhulp voor de orde van grootte per gemeente, geen raming per pand. Bouwstenen en bronnen uit data/kosten.json
+   (scripts/bodemdaling_kosten.py). Vier posten, elk apart (niet opgeteld: per jaar tegenover eenmalig, en de veenweide is
+   een maatschappelijke waarde, geen uitgave): openbare ruimte, funderingen, nieuwbouw, veenweide (CO2).
+   Schuifjes in de link als &kinst=openbaar~scenario~herstel~nieuwbouw~co2ha~co2prijs. */
+const KB = DATA.kosten || null;
+const KB_LAAG = {openbaar:100, scen:'laag', herstel:54000, nieuwbouw:47500, co2ha:10.5, co2prijs:119};
+const KB_HOOG = {openbaar:400, scen:'hoog', herstel:92000, nieuwbouw:47500, co2ha:16.2, co2prijs:346};
+let kbInst = {...KB_LAAG}, kbGm = null, kbKaart = null, kbLaag = null, kbGrens = null, kbKaartSoort = 'fund';
+const KB_SCEN = {nu:'Nu (huidig klimaat)', laag:'2050, beperkte klimaatverandering', hoog:'2050, sterke klimaatverandering'};
+const kbGms = () => Object.keys(GM);
+const kbEuro = v => { if(v==null||!isFinite(v)) return '–'; const a=Math.abs(v);
+  if(a>=1e9) return '€ '+nl1v.format(v/1e9)+' mld'; if(a>=1e5) return '€ '+(a>=1e8?nl0:nl1v).format(v/1e6)+' mln'; if(a>=1e3) return '€ '+nl0.format(Math.round(v/100)*100); return '€ '+nl0.format(v); };
+const kbBron = keys => (keys||[]).map(k=>KB.bron[k]).filter(Boolean).map(([t,u])=>`<a class="kb-bron" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t)}">bron ↗</a>`).join('');
+function kbHerstel(gm, scen){   // aantal 'volledige funderingsherstellen' (woning-equivalenten); gm=null: regio
+  let t=0; for(const [c,b] of Object.entries(KB.buurten)){ if(gm && c.slice(2,6)!==gm.slice(2)) continue; t+=b.w*((b['p_'+scen]||0)+(b['v_'+scen]||0))/100; } return t;
+}
+function kbGebied(gm){   // gemeentecijfers, of de som voor de regio
+  if(gm) return KB.gemeenten[gm];
+  const s={inw:0, won:0, veen_ox:0, nieuwbouw:0, ha:0}; for(const g of kbGms()) for(const k in s) s[k]+=KB.gemeenten[g][k]||0; return s;
+}
+const kbNieuwbouw = {};   // eigen aantal geplande woningen per gemeente (niet in de link)
+const kbNb = gm => gm ? (kbNieuwbouw[gm] ?? KB.gemeenten[gm].nieuwbouw) : kbGms().reduce((a,g)=>a+kbNb(g),0);
+function kbPosten(gm, I=kbInst){
+  const G=kbGebied(gm);
+  return {
+    openbaar: G.inw*I.openbaar,
+    fundering: kbHerstel(gm, I.scen)*I.herstel,
+    nieuwbouw: kbNb(gm)*I.nieuwbouw,
+    veenweide: G.veen_ox*I.co2ha*I.co2prijs,
+  };
+}
+const KB_POST = [
+  ['openbaar','Openbare ruimte','per jaar','Extra beheer en onderhoud van wegen en riolering door bodemdaling.'],
+  ['fundering','Funderingen','eenmalig, tot 2050','Herstel van funderingen van woningen (paalrot en verschilzetting), opgeteld tot 2050.'],
+  ['nieuwbouw','Nieuwbouw','eenmalig, 2026–2035','Meerkosten om de geplande nieuwe woningen bodemdalingsbestendig aan te leggen.'],
+  ['veenweide','Veenweide: CO₂','per jaar, maatschappelijke waarde','De waarde van de CO₂ die vrijkomt uit verterend veen. Geen uitgave van de gemeente.'],
+];
+function kbInstLink(){ const I=kbInst, D=KB_LAAG; if(Object.keys(D).every(k=>I[k]===D[k])) return '';
+  return [I.openbaar,I.scen,I.herstel,I.nieuwbouw,I.co2ha,I.co2prijs].join('~'); }
+function kbInstUitLink(t){ if(!t||!KB) return; const p=t.split('~'); if(p.length!==6) return;
+  const n=(x,lo,hi)=>{ const v=+x; return isFinite(v)?Math.min(hi,Math.max(lo,v)):null; };
+  const o={openbaar:n(p[0],0,600), scen:KB_SCEN[p[1]]?p[1]:null, herstel:n(p[2],0,200000), nieuwbouw:n(p[3],0,100000), co2ha:n(p[4],0,40), co2prijs:n(p[5],0,1000)};
+  for(const k in o) if(o[k]!=null) kbInst[k]=o[k]; }
+const KB_SCHUIF = [   // sleutel, naam, min, max, stap, opmaak, kengetal
+  ['openbaar','Openbare ruimte: extra kosten per inwoner per jaar',0,500,10,v=>'€ '+nl0.format(v),'openbaar'],
+  ['herstel','Funderingsherstel: kosten per woning',30000,150000,1000,v=>'€ '+nl0.format(v),'herstel'],
+  ['nieuwbouw','Nieuwbouw: meerkosten per woning',0,60000,500,v=>'€ '+nl0.format(v),'nieuwbouw'],
+  ['co2ha','Veenweide: uitstoot per hectare per jaar',0,30,.1,v=>nl1v.format(v)+' ton CO₂','co2ha'],
+  ['co2prijs','Veenweide: waarde per ton CO₂',0,500,1,v=>'€ '+nl0.format(v),'co2prijs'],
+];
+function kbInstHtml(){
+  const K=KB.kengetal, gelijk=P=>Object.keys(P).every(k=>kbInst[k]===P[k]);
+  const sch=([k,naam,mi,ma,st,f,kg])=>{ const G=K[kg];
+    return `<div class="kb-schuif"><label for="kbS_${k}">${esc(naam)}<output id="kbO_${k}">${f(kbInst[k])}</output></label>
+      <input type="range" id="kbS_${k}" data-k="${k}" min="${mi}" max="${ma}" step="${st}" value="${kbInst[k]}">
+      <div class="kb-schaal"><span>bron: ${G.laag===0?'':f(G.laag)+' – '}${f(G.hoog)}${G.laag===0?' (bovengrens)':''}</span><span>${kbBron(G.bron)}</span></div>
+      <p class="kb-uit">${esc(G.uitleg)}</p></div>`; };
+  const scen = `<div class="kb-schuif"><label>Klimaat en grondwater voor de funderingen</label>
+      <div class="progwissel" id="kbScen" role="group" aria-label="Klimaatscenario" style="margin:6px 0 2px">${Object.entries(KB_SCEN).map(([k,n])=>`<button type="button" data-s="${k}" aria-pressed="${kbInst.scen===k}">${k==='nu'?'Nu':k==='laag'?'2050 beperkt':'2050 sterk'}</button>`).join('')}</div>
+      <p class="kb-uit">${esc(KB_SCEN[kbInst.scen])}. Schadescore per buurt uit de risicokaarten funderingen van de Klimaateffectatlas (Deltares). ${kbBron(['keaFund','ngrFund'])}</p></div>`;
+  const won = `<div class="kb-schuif"><label>Geplande nieuwe woningen 2026–2035</label>
+      <div class="kb-top" style="grid-template-columns:minmax(0,1fr) 110px">${kbGms().map(g=>`<span>${esc(GM[g])}</span><input type="number" min="0" step="10" data-nb="${g}" value="${kbNb(g)}" aria-label="Geplande woningen ${esc(GM[g])}" style="font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;text-align:right">`).join('')}</div>
+      <p class="kb-uit">Bruto geplande woningen uit het vastgestelde regionale woningbouwprogramma 2025 (Gedeputeerde Staten, 3 maart 2026). Niet elke woning komt op slappe bodem; pas het aantal gerust aan. ${kbBron(['pzhWbp'])}</p></div>`;
+  return `<div class="gp-blok kb-inst"><h3>Instellingen</h3>
+    <div class="progwissel kb-preset" id="kbPreset" role="group" aria-label="Snelle keuze"><button type="button" data-p="laag" aria-pressed="${gelijk(KB_LAAG)}">Laag</button><button type="button" data-p="hoog" aria-pressed="${gelijk(KB_HOOG)}">Hoog</button><button type="button" data-p="eigen" aria-pressed="${!gelijk(KB_LAAG)&&!gelijk(KB_HOOG)}" disabled>Eigen keuze</button></div>
+    <p class="kb-uit" style="margin:-6px 0 6px">Laag: de lage bedragen uit de bronnen en beperkte klimaatverandering. Hoog: de hoge bedragen en sterke klimaatverandering. Met de schuifjes maak je een eigen keuze.</p>
+    ${sch(KB_SCHUIF[0])}${scen}${sch(KB_SCHUIF[1])}${sch(KB_SCHUIF[2])}${won}${sch(KB_SCHUIF[3])}${sch(KB_SCHUIF[4])}</div>`;
+}
+function kbResHtml(){
+  const rijen=[...kbGms(), null], laag=g=>kbPosten(g, KB_LAAG), hoog=g=>kbPosten(g, KB_HOOG), nu=g=>kbPosten(g);
+  const blok=([k,naam,wanneer,uit])=>{
+    const max=Math.max(...rijen.filter(Boolean).map(g=>Math.max(hoog(g)[k], nu(g)[k])))||1;
+    const band=g=>{ if(!g) return ''; const lo=k==='nieuwbouw'?0:laag(g)[k], hi=hoog(g)[k], v=nu(g)[k];
+      return `<div class="kb-band" title="Bandbreedte volgens de bronnen: ${kbEuro(lo)} – ${kbEuro(hi)}"><i style="left:${lo/max*100}%;width:${Math.max(.5,(hi-lo)/max*100)}%"></i><b style="left:${Math.min(100,v/max*100)}%"></b></div>`; };
+    return `<div class="gp-blok" style="margin-bottom:12px"><h3>${esc(naam)} <small>${esc(wanneer)}</small></h3><p class="kb-uit" style="margin:0 0 6px;font-size:13px;color:var(--ink2)">${esc(uit)}</p>
+      <table class="kb-tab"><thead><tr><th>Gebied</th><th class="n">Jouw instelling</th><th class="n">Bandbreedte (bronnen)</th><th class="kb-bandcel" style="min-width:120px"></th></tr></thead><tbody>
+      ${rijen.map(g=>{ const lo=k==='nieuwbouw'?0:laag(g)[k], hi=hoog(g)[k];
+        return `<tr data-g="${g||''}" tabindex="0" class="${g?'':'regio'} ${(g||null)===kbGm?'aan':''}"><td>${g?esc(GM[g]):'Regio Midden-Holland'}</td><td class="n">${kbEuro(nu(g)[k])}</td><td class="n">${k==='nieuwbouw'?'tot '+kbEuro(hi):kbEuro(lo)+' – '+kbEuro(hi)}</td><td class="kb-bandcel">${band(g)}</td></tr>`; }).join('')}
+      </tbody></table></div>`; };
+  return `<div class="kb-res"><div class="kb-post" role="note"><span class="note" style="margin:0">De vier posten staan los van elkaar en worden niet opgeteld: twee zijn per jaar, twee eenmalig, en de veenweide is een maatschappelijke waarde. Het blokje in de balk is jouw instelling, de gekleurde balk de bandbreedte volgens de bronnen.</span></div>
+    ${KB_POST.map(blok).join('')}</div>`;
+}
+function kbDetailHtml(){
+  const gm=kbGm, G=kbGebied(gm), naam=gm?GM[gm]:'Regio Midden-Holland';
+  const h={nu:kbHerstel(gm,'nu'), laag:kbHerstel(gm,'laag'), hoog:kbHerstel(gm,'hoog')};
+  const dal=gm?KB.gemeenten[gm].dal:null;
+  const tegel=(w,lab,sub)=>`<div><b>${w}</b><span>${lab}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+  const nm={}; for(const f of DATA.buurten.features) nm[f.properties.buurtcode]=f.properties.buurtnaam;
+  const top=Object.entries(KB.buurten).filter(([c])=>!gm||c.slice(2,6)===gm.slice(2)).map(([c,b])=>[c,b,b.w*((b['p_'+kbInst.scen]||0)+(b['v_'+kbInst.scen]||0))/100]).sort((a,b)=>b[2]-a[2]).slice(0,8);
+  return `<div class="gp-blok vz-det"><p class="bw-kicker">${gm?'Gemeente':'Vijf gemeenten samen'}</p><h2>${esc(naam)}</h2>
+    <div class="vz-tegels">${tegel(nl0.format(G.inw),'inwoners')}${tegel(nl0.format(G.won),'woningen')}
+      ${tegel(nl0.format(Math.round(h[kbInst.scen])),'funderingsherstellen tot 2050', `nu ${nl0.format(Math.round(h.nu))} · beperkt ${nl0.format(Math.round(h.laag))} · sterk ${nl0.format(Math.round(h.hoog))}`)}
+      ${tegel(nl0.format(Math.round(G.veen_ox)),'hectare veen gevoelig voor veenoxidatie', nl0.format(G.veen_ox/G.ha*100)+'% van het land')}
+      ${tegel(dal==null?'–':nl1v.format(-dal)+' mm','daling per jaar (satelliet)', gm?'midden van alle meetpunten':'zie de gemeenten')}</div>
+    <div class="gp-raster"><div><h3>Buurten met de grootste funderingsopgave <small>${esc(KB_SCEN[kbInst.scen].toLowerCase())}</small></h3>
+      <div class="kb-top"><span class="kop">Buurt</span><span class="kop n">Woningen</span><span class="kop n">Herstellen</span>${top.map(([c,b,e])=>`<span>${esc(nm[c]||c)}${gm?'':` <small style="color:var(--muted)">${esc(GM['GM'+c.slice(2,6)]||'')}</small>`}</span><span class="n">${nl0.format(b.w)}</span><span class="n">${nl0.format(Math.round(e))}</span>`).join('')}</div>
+      <p class="note" style="margin:8px 0 0">'Herstellen' = woningen × schadescore ÷ 100: zoveel volledige funderingsherstellen komt de schade in de buurt overeen. Het zegt niets over één bepaald huis.</p></div>
+    <div class="kb-uitleg"><h3>Zo rekenen we</h3><ol>
+      <li><b>Openbare ruimte</b>: <code>inwoners × bedrag per inwoner</code>. ${kbBron(KB.kengetal.openbaar.bron)}</li>
+      <li><b>Funderingen</b>: per buurt <code>woningen × schadescore ÷ 100 × herstelkosten</code>, opgeteld. De schadescore weegt de panden per schadeklasse naar hun herstelkosten; 100 betekent dat elk pand een nieuwe fundering nodig heeft. Paalrot (houten palen) en verschilzetting (zonder palen) gaan over andere panden en tellen op. ${kbBron(['keaFund','afm'])}</li>
+      <li><b>Nieuwbouw</b>: <code>geplande woningen × meerkosten per woning</code>. ${kbBron(['pzhWbp','psb'])}</li>
+      <li><b>Veenweide</b>: <code>hectare veen × ton CO₂ per hectare × waarde per ton</code>. ${kbBron(['pzhVeen','nobv','wloCo2'])}</li></ol></div></div></div>`;
+}
+function kbKaartTeken(){
+  if(!$('kbKaart')) return;
+  if(!kbKaart){ kbKaart=L.map('kbKaart',{zoomControl:true, attributionControl:false, scrollWheelZoom:false, zoomSnap:.25});
+    kbGrens=L.geoJSON(DATA.gemeenten,{interactive:false, style:{color:'#3b1c3f', weight:2, fill:false, opacity:.8}}); }
+  if(kbLaag) kbKaart.removeLayer(kbLaag);
+  const fund=kbKaartSoort==='fund', grenzen=fund?[10,30,60,150]:[1,2,3,5];
+  const waarde=b=>{ if(!b) return null; if(fund){ if(b.nieuw) return null; const s=(b['p_'+kbInst.scen]||0)+(b['v_'+kbInst.scen]||0); return s*10; } return b.dal==null?null:-b.dal; };
+  const kleur=v=>v==null?'#e9e4e8':RAMP[grenzen.filter(x=>v>=x).length];
+  const nm={}; for(const f of DATA.buurten.features) nm[f.properties.buurtcode]=f.properties.buurtnaam;
+  kbLaag=L.geoJSON(DATA.buurten,{ style:f=>{ const b=KB.buurten[f.properties.buurtcode], v=waarde(b), uit=kbGm && f.properties.gemeentecode!==kbGm;
+      return {color:'#fff', weight:.7, fillColor:kleur(v), fillOpacity:uit?.25:(b&&b.w<20&&fund?.45:.9)}; },
+    onEachFeature:(f,l)=>{ const c=f.properties.buurtcode, b=KB.buurten[c]||{};
+      const s=(b['p_'+kbInst.scen]||0)+(b['v_'+kbInst.scen]||0);
+      l.bindTooltip(`<b>${esc(nm[c]||c)}</b><br>${nl0.format(b.w||0)} woningen`+(b.nieuw?'<br>Nieuwe buurt: geen score (nieuwbouw)':`<br>Funderingsherstellen: ${nl0.format(Math.round((b.w||0)*s/100))} (${nl1v.format(s*10)} per 1.000 woningen)<br><small>paalrot ${nl1v.format(b['p_'+kbInst.scen]||0)} · verschilzetting ${nl1v.format(b['v_'+kbInst.scen]||0)}</small>`)+(b.dal!=null?`<br>Daling: ${nl1v.format(-b.dal)} mm per jaar (satelliet)`:''), {sticky:true, className:'hover-tip'});
+      l.on('click', ()=>kbKies(f.properties.gemeentecode)); } }).addTo(kbKaart);
+  kbGrens.addTo(kbKaart); kbKaart.invalidateSize();
+  if(!kbKaart._pas){ kbKaart.fitBounds(kbLaag.getBounds(),{padding:[8,8]}); kbKaart._pas=true; }
+  document.querySelectorAll('#kbKaartSoort button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.s===kbKaartSoort));
+  const lab=fund?['minder dan 10','10 – 30','30 – 60','60 – 150','150 of meer']:['minder dan 1','1 – 2','2 – 3','3 – 5','5 of meer'];
+  $('kbLeg').innerHTML=`<b style="width:100%;color:var(--ink)">${fund?'Funderingsherstellen per 1.000 woningen tot 2050 ('+esc(KB_SCEN[kbInst.scen].toLowerCase())+')':'Bodemdaling in mm per jaar, gemeten door satellieten'}</b>`+lab.map((t,i)=>`<span><i style="background:${RAMP[i]}"></i>${t}</span>`).join('')+`<span><i style="background:#e9e4e8"></i>${fund?'nieuwe buurt, geen score':'geen meting'}</span>`
+    +`<span style="width:100%">${fund?'Grenzen volgen de klassen van de Klimaateffectatlas voor paalrot (zeer laag tot zeer hoog). Vaag: minder dan 20 woningen.':'Midden van alle meetpunten in de buurt. Satellieten meten vooral gebouwen en verharding, weinig in het weiland.'} ${kbBron(fund?['keaFund']:['keaSat'])}</span>`;
+}
+function renderKb(){
+  if(!KB) return;
+  if(kbKaart){ kbKaart.remove(); kbKaart=null; kbLaag=null; kbGrens=null; }
+  $('kbKeuze').innerHTML=[...kbGms(), null].map(g=>`<button type="button" data-g="${g||''}" class="${g?'':'gp-regio'}" aria-pressed="${(g||null)===kbGm}">${g?esc(GM[g]):'Regio'}</button>`).join('');
+  $('kbInhoud').innerHTML=`<div class="vz-intro"><p class="bw-kicker">Rekenhulp · orde van grootte</p>
+      <h2>Wat kost een zakkende bodem?</h2>
+      <p>Bodemdaling kost geld: aan wegen en riolen, aan funderingen van huizen, bij het bouwen van nieuwe wijken en, in de veenweide, door CO₂ die vrijkomt. Deze pagina rekent dat per gemeente uit met openbare kengetallen. Elk bedrag heeft een bron, en met de schuifjes zie je hoe gevoelig de uitkomst is voor de aannames.</p>
+      <div class="kb-let"><span aria-hidden="true">⚠</span><span><b>Indicatie, nog niet nagekeken.</b> Dit zijn schattingen voor de orde van grootte, gebaseerd op landelijke modellen en gemiddelden. Ze gaan niet over één bepaald pand of één bepaalde weg. De uitwerking wordt nog voorgelegd aan deskundigen.</span></div></div>
+    <div class="kb-twee"><div id="kbInstVak">${kbInstHtml()}</div><div id="kbResVak">${kbResHtml()}</div></div>
+    <div class="gp-blok" style="margin-bottom:14px"><div class="progwissel vz-stijl" id="kbKaartSoort" role="group" aria-label="Kaart"><button type="button" data-s="fund" aria-pressed="true">Funderingsopgave per buurt</button><button type="button" data-s="dal" aria-pressed="false">Bodemdaling gemeten</button></div><div id="kbKaart" role="img" aria-label="Kaart van de buurten; klik op een buurt om die gemeente te kiezen"></div><div class="vz-leg" id="kbLeg"></div></div>
+    <div id="kbDetailVak">${kbDetailHtml()}</div>
+    <p class="note">Bronnen: ${Object.values(KB.bron).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}. Funderingsscores en satellietmetingen opgehaald op ${esc(KB.opgehaald)}; buurtindeling 2024 (de drie nieuwe buurten van Gouda uit 2025 hebben geen score).</p>`;
+  kbKoppel(); setTimeout(kbKaartTeken, 0);
+}
+function kbVernieuw(alles){
+  $('kbResVak').innerHTML=kbResHtml(); $('kbDetailVak').innerHTML=kbDetailHtml();
+  if(alles){ $('kbInstVak').innerHTML=kbInstHtml(); }
+  else document.querySelectorAll('#kbPreset button').forEach(b=>{ const P=b.dataset.p==='laag'?KB_LAAG:b.dataset.p==='hoog'?KB_HOOG:null, g=P&&Object.keys(P).every(k=>kbInst[k]===P[k]);
+    b.setAttribute('aria-pressed', P?g:!Object.keys(KB_LAAG).every(k=>kbInst[k]===KB_LAAG[k]) && !Object.keys(KB_HOOG).every(k=>kbInst[k]===KB_HOOG[k])); });
+  kbKoppel(); kbKaartTeken(); schrijfHash();
+}
+function kbKoppel(){
+  $('kbKeuze').querySelectorAll('button').forEach(b=>b.onclick=()=>kbKies(b.dataset.g||null));
+  document.querySelectorAll('#kbPreset button[data-p=laag],#kbPreset button[data-p=hoog]').forEach(b=>b.onclick=()=>{ kbInst={...(b.dataset.p==='laag'?KB_LAAG:KB_HOOG)}; kbVernieuw(true); });
+  document.querySelectorAll('#kbScen button').forEach(b=>b.onclick=()=>{ kbInst.scen=b.dataset.s; document.querySelectorAll('#kbScen button').forEach(x=>x.setAttribute('aria-pressed', x===b)); kbVernieuw(false); });
+  document.querySelectorAll('#kbInstVak input[type=range]').forEach(r=>r.oninput=()=>{ const k=r.dataset.k, d=KB_SCHUIF.find(x=>x[0]===k); kbInst[k]=+r.value; $('kbO_'+k).textContent=d[5](kbInst[k]); kbVernieuw(false); });
+  document.querySelectorAll('#kbInstVak input[data-nb]').forEach(i=>i.onchange=()=>{ const v=Math.max(0, Math.round(+i.value||0)); kbNieuwbouw[i.dataset.nb]=v; i.value=v; kbVernieuw(false); });
+  document.querySelectorAll('#kbResVak tbody tr').forEach(tr=>{ tr.onclick=()=>kbKies(tr.dataset.g||null); tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); kbKies(tr.dataset.g||null); } }; });
+  document.querySelectorAll('#kbKaartSoort button').forEach(b=>b.onclick=()=>{ kbKaartSoort=b.dataset.s; kbKaartTeken(); });
+}
+function kbKies(g){
+  kbGm=g||null; $('kbKeuze').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', (b.dataset.g||null)===kbGm));
+  $('kbResVak').innerHTML=kbResHtml(); $('kbDetailVak').innerHTML=kbDetailHtml(); kbKoppel(); kbKaartTeken(); schrijfHash();
+  if(kbKaart && kbLaag){ const fs=kbLaag.getLayers().filter(l=>!kbGm||l.feature.properties.gemeentecode===kbGm); if(fs.length) kbKaart.fitBounds(L.featureGroup(fs).getBounds(),{padding:[8,8]}); }
+}
+function kbVhKaart(){   // kaart voor het verhaal 'Zakkend land': funderingsopgave per buurt (eigen data, werkt ook zonder internet)
+  const g=[10,30,60,150], k=v=>v==null?'#e9e4e8':RAMP[g.filter(x=>v>=x).length];
+  const laag=L.geoJSON(DATA.buurten,{interactive:false, style:f=>{ const b=KB.buurten[f.properties.buurtcode]||{}, v=b.nieuw?null:((b.p_hoog||0)+(b.v_hoog||0))*10;
+    return {color:'#fff', weight:.6, fillColor:k(v), fillOpacity:b.w<20?.45:.9}; }});
+  const lab=['minder dan 10','10 – 30','30 – 60','60 – 150','150 of meer'];
+  return {titel:'Funderingsherstellen per 1.000 woningen tot 2050', laag, leg:`<div class="kl-t">Per 1.000 woningen, 2050, sterke klimaatverandering</div>`+lab.map((t,i)=>`<div class="kl-r"><i style="background:${RAMP[i]}"></i>${t}</div>`).join('')+`<div class="kl-r"><i style="background:#e9e4e8"></i>nieuwe buurt</div>`};
+}
+function openKb(g){ if(!KB) return; if(g!==undefined) kbGm=g; nwPaneel(null); $('kbp').hidden=false; renderKb(); $('kbInhoud').scrollTop=0; schrijfHash(); }
+function sluitKb(){ $('kbp').hidden=true; schrijfHash(); }
+$('kbSluit').onclick=sluitKb;
+if(!KB){ $('nwKb').hidden=true; }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('kbp').hidden && !window.presActief) sluitKb(); });
+$('kbCsv').onclick=()=>{
+  const c=v=>v==null?'':String(Math.round(v)), q=s=>`"${String(s).replace(/"/g,'""')}"`;
+  const kop=['Gebied','Inwoners','Woningen','Funderingsherstellen tot 2050 (instelling)','Hectare veen (veenoxidatie)','Geplande woningen 2026-2035',
+    ...KB_POST.flatMap(([k,n,w])=>[`${n} - jouw instelling (EUR, ${w})`,`${n} - laag (EUR)`,`${n} - hoog (EUR)`])];
+  const rij=g=>{ const G=kbGebied(g), nu=kbPosten(g), lo=kbPosten(g,KB_LAAG), hi=kbPosten(g,KB_HOOG);
+    return [q(g?GM[g]:'Regio Midden-Holland'), G.inw, G.won, c(kbHerstel(g,kbInst.scen)), c(G.veen_ox), kbNb(g), ...KB_POST.flatMap(([k])=>[c(nu[k]), c(k==='nieuwbouw'?0:lo[k]), c(hi[k])])].join(';'); };
+  const inst=`Instelling: openbare ruimte EUR ${kbInst.openbaar}/inwoner/jaar; klimaat ${KB_SCEN[kbInst.scen]}; herstel EUR ${kbInst.herstel}/woning; nieuwbouw EUR ${kbInst.nieuwbouw}/woning; ${String(kbInst.co2ha).replace('.',',')} t CO2/ha; EUR ${kbInst.co2prijs}/t CO2. Indicatie voor de orde van grootte, niet per pand.`;
+  const r=[q(inst), kop.map(q).join(';'), ...[...kbGms(), null].map(rij)];
+  dlTarget='kbDl'; saveFile(`kosten-bodemdaling-${stamp()}.csv`, new Blob(['﻿'+r.join('\r\n')], {type:'text/csv;charset=utf-8'}));
+};
 /* ---------- Kaartlaag 'Kernen en wijken' (8-12-2026) ----------
    De 36 kernen uit DATA.kernen (CBS-wijken; in Gouda en Waddinxveen stadsdelen). Zonder thema: zachte kleur per gemeente,
    aanklikbaar (pop-up met knop naar Voorzieningen). Met een thema op de buurten: alleen lijnen en namen, zodat de buurten aanklikbaar blijven.
@@ -5390,6 +5620,9 @@ const VERHALEN = [
     p:'De Klimaateffectatlas rekent uit hoeveel de bodem tot 2050 nog daalt als we doorgaan zoals nu, bij een warm en droog klimaatscenario. In het veenweidegebied kan dat oplopen tot tientallen centimeters; de kaart laat zien waar.', link:'#stijl=nieuw&lagen=klimaat&klimaatkaart=bodemdaling'},
    {t:'Huizen op houten palen', groot:'3 mm per jaar', kaart:vhWms(DATA.klimaat.wms, 'risicopaalrot_huidig', 'risicopaalrot_huidig', 'Risico op paalrot (nu)'),
     p:'Ook de stad zakt. De Goudse binnenstad daalt volgens de gemeente gemiddeld zo’n 3 millimeter per jaar. Veel oude panden staan op houten palen of hebben geen diepe fundering; zakt het grondwater, dan kunnen die palen gaan rotten. Het Kaderplan Bodemdaling Binnenstad (2024) beschrijft hoe Gouda daarmee omgaat.', bron:[VH_BRON.goudaKader, VH_BRON.goudaStevig], link:'#stijl=nieuw&lagen=fundering&funderingkaart=paalrot'},
+   ...(DATA.kosten ? [{t:'Wat kost het?', groot:(()=>{ const lo=kbPosten(null,KB_LAAG).openbaar, hi=kbPosten(null,KB_HOOG).openbaar; return kbEuro(lo).replace(' mln','')+' – '+kbEuro(hi)+' per jaar'; })(), kaart:()=>kbVhKaart(),
+    p:(()=>{ const f=[kbPosten(null,KB_LAAG).fundering, kbPosten(null,KB_HOOG).fundering]; return `Gemeenten op slappe bodem geven voor wegen en riolering gemiddeld zo’n 100 euro per inwoner per jaar extra uit, en soms tot 400 euro. Voor de vijf gemeenten samen is dat het bedrag hierboven. Daar komt de schade aan funderingen bij: tot 2050 naar schatting ${kbEuro(f[0])} tot ${kbEuro(f[1])}, afhankelijk van het klimaat en de herstelkosten. Het zijn grove schattingen op basis van landelijke modellen, maar ze laten zien om welke orde van grootte het gaat.`; })(),
+    bron:[[KB.bron.psb[0], KB.bron.psb[1]], [KB.bron.afm[0], KB.bron.afm[1]], [KB.bron.keaFund[0], KB.bron.keaFund[1]]], knop:['Reken het zelf door', ()=>openKb()]}] : []),
    {t:'Wat eraan gedaan wordt', groot:'regiodeal', kaart:()=>{ const b=vhBod('veenweide'); return {titel:b.naam, laag:L.tileLayer.wms(b.wms,{layers:b.laag,format:'image/png',transparent:true,opacity:.45}), leg:legHtml(b.laag)}; },
     p:'Provincies, waterschappen en gemeenten in het Groene Hart, met de boeren, werken samen in een regiodeal bodemdaling. Het gaat om maatregelen als hogere waterpeilen waar dat kan, proeven met onderwaterdrainage en andere vormen van landbouw. Daling helemaal stoppen kan niet, wel afremmen.', bron:[VH_BRON.regiodeal]},
   ]},
@@ -5681,12 +5914,13 @@ function openVerhaal(id='demo'){
   const bron=b=>b&&b.length?`<p class="vh-bron">Bron: ${b.map(([t,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)).join(' · ')}</p>`:'';
   const i=VERHALEN.findIndex(v=>v.id===V.id), volgende=i>=0?VERHALEN[(i+1)%VERHALEN.length]:null;
   $('vhTekst').innerHTML=`<div class="vh-intro"><span class="vh-demo">${esc(V.kicker)}</span><h2>${esc(V.titel)}</h2><p>${esc(V.intro)}</p><p class="vh-scroll">Scroll naar beneden ↓</p></div>`
-    + vhHoofdstukken.map((h,j)=>`<section class="vh-hfst" data-i="${j}"><span class="vh-nr">Hoofdstuk ${j+1}</span><h3>${esc(h.t)}</h3>${h.groot?`<div class="vh-groot">${esc(h.groot)}</div>`:''}<p>${esc(h.p)}</p>${bron(h.bron)}${h.link&&nwAan?`<button type="button" class="vh-link" data-link="${h.link}">Bekijk op de kaart →</button>`:''}</section>`).join('')
+    + vhHoofdstukken.map((h,j)=>`<section class="vh-hfst" data-i="${j}"><span class="vh-nr">Hoofdstuk ${j+1}</span><h3>${esc(h.t)}</h3>${h.groot?`<div class="vh-groot">${esc(h.groot)}</div>`:''}<p>${esc(h.p)}</p>${bron(h.bron)}${h.link&&nwAan?`<button type="button" class="vh-link" data-link="${h.link}">Bekijk op de kaart →</button>`:''}${h.knop&&nwAan?`<button type="button" class="vh-link" data-knop="${j}" style="margin-left:14px">${esc(h.knop[0])} →</button>`:''}</section>`).join('')
     + (V.id==='demo' ? `<div class="vh-slot"><p>Einde van het verhaal.</p><button type="button" class="btn" id="vhTerug">Terug naar de thermometer</button></div>`
        : `<div class="vh-slot"><p>Einde van het verhaal. Getallen uit de kaart rekenen automatisch mee; feiten van buiten staan met hun bron bij het hoofdstuk.</p><div class="knoprij"><button type="button" class="btn" id="vhVolgende">Volgend verhaal: ${esc(volgende.titel)}</button><button type="button" class="btn licht" id="vhTerug">Alle verhalen</button></div></div>`);
   $('vhStip').innerHTML=vhHoofdstukken.map(()=>'<i></i>').join('');
   $('vhTerug').onclick=sluitVerhaal;
   if($('vhVolgende')) $('vhVolgende').onclick=()=>openVerhaal(volgende.id);
+  $('vhTekst').querySelectorAll('[data-knop]').forEach(b=>b.onclick=()=>{ const h=vhHoofdstukken[+b.dataset.knop]; sluitVerhaal(); $('vhKies').hidden=true; nwPaneel(null); h.knop[1](); });
   $('vhTekst').querySelectorAll('[data-link]').forEach(b=>b.onclick=()=>{ const l=b.dataset.link; sluitVerhaal(); $('vhKies').hidden=true; nwPaneel(null); leesHash(l, true); schrijfHash(); });
   setTimeout(()=>{
     if(!vhKaart){ vhKaart=L.map('vhKaart',{zoomControl:false, attributionControl:false, preferCanvas:true, scrollWheelZoom:false, zoomSnap:.25});
@@ -5735,10 +5969,11 @@ function stateHash(){
   if(progKeuze){ q.set('programma', progKeuze); const d=agDeelInfo(); if(progModus==='agenda' && d && d!==progInfo().delen[0]) q.set('onderdeel', d.k); }
   if(!$('gp').hidden) q.set('gemeente', gpGm);
   if(!$('vzp').hidden){ q.set('voorzieningen', vzSel||'regio'); if(vzKeus!=='vz:huisarts') q.set('vzkaart', vzKeus.replace(':','-')); }
+  if(!$('kbp').hidden){ q.set('kosten', kbGm||'regio'); const ki=kbInstLink(); if(ki) q.set('kinst', ki); }
   if(!$('vgl').hidden) q.set('vergelijk', vglL+'~'+vglR);
   if(!$('verhaal').hidden && vhId!=='demo') q.set('verhaal', vhId); else if(!$('vhKies').hidden) q.set('verhaal', 'alle');
   q.set('kaart', `${+map.getZoom().toFixed(2)}/${c.lat.toFixed(5)}/${c.lng.toFixed(5)}`);
-  return '#'+q.toString().replace(/%2C/g,',').replace(/%2F/g,'/');
+  return '#'+q.toString().replace(/%2C/g,',').replace(/%2F/g,'/').replace(/%7E/g,'~');
 }
 function schrijfHash(){ if(!hashKlaar) return; clearTimeout(hashTimer); hashTimer=setTimeout(()=>{ try{ history.replaceState(null,'',stateHash()); }catch(e){} }, 300); }
 function leesHash(h=location.hash, volledig=false){
@@ -5752,6 +5987,7 @@ function leesHash(h=location.hash, volledig=false){
   if(q.get('voorzieningen') && !volledig && KN){ const c=q.get('voorzieningen'), k=(q.get('vzkaart')||'').replace('-',':');
     if(k && vzInfo && (VZ_DEF[k.split(':')[1]]||VZ_REIS[k.split(':')[1]]||VZ_DEM[k.split(':')[1]])) vzKeus=k;
     setTimeout(()=>openVz(KN.kernen.some(x=>x.code===c)?c:null),0); }
+  if(q.get('kosten') && !volledig && KB){ const g=q.get('kosten'); kbInstUitLink(q.get('kinst')); setTimeout(()=>openKb(GM[g]?g:null),0); }
   if(q.get('vergelijk') && !volledig){ const [l,r]=q.get('vergelijk').split('~'); if(vglInfo(l)&&vglInfo(r)){ vglL=l; vglR=r; setTimeout(openVgl,0); } }
   if(q.get('programma')){ const k=q.get('programma'), m=AGENDA.some(x=>x.k===k)?'agenda':PROGRAMMAS.some(x=>x.k===k)?'tafels':null;
     if(m){ zetProgModus(m, true); progKeuze=k; agDeel=q.get('onderdeel')||null; renderProg(); if(!volledig && !MOBIEL) setTimeout(()=>nwPaneel('themas'),0); } }

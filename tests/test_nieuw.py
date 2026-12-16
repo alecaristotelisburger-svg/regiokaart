@@ -91,7 +91,7 @@ with sync_playwright() as p:
     p_ = m.evaluate("(()=>{const r=$('nwPaneel').getBoundingClientRect(); return [r.left, r.right, r.bottom]})()")
     check('telefoon: paneel schuift van onderen in beeld, boven de balk', p_[0]==0 and p_[1]>=389 and abs(p_[2]-r[0])<2, p_)
     m.click('#nwRail [data-p=meer]'); m.wait_for_timeout(300)
-    check('telefoon: Meer met voorzieningen, delen en info', m.evaluate("document.querySelectorAll('#nwPanelen [data-p=meer] [data-k]').length")==3)
+    check('telefoon: Meer met voorzieningen, kosten bodemdaling, delen en info', m.evaluate("document.querySelectorAll('#nwPanelen [data-p=meer] [data-k]').length")==4)
     m.click('#nwPanelen [data-p=meer] [data-k=nwVz]'); m.wait_for_timeout(600); check('telefoon: Voorzieningen opent', m.is_visible('#vzp')); m.evaluate("sluitVz()")
     m.evaluate("(()=>{const l=buurtLayer.getLayers().find(l=>l.feature.properties.buurtnaam==='Nieuwe Markt e.o.'); l.fire('click',{latlng:l.getBounds().getCenter(), originalEvent:{}});})()"); m.wait_for_timeout(400)
     k_ = m.evaluate("(()=>{const r=$('nwBuurt').getBoundingClientRect(); return [r.left, r.right, r.bottom]})()")
