@@ -44,7 +44,7 @@
   .merk{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px var(--kop);color:var(--paars)}
   .merk i{width:28px;height:28px;border-radius:8px;background:var(--paars);display:grid;place-items:center}
   .merk i svg{width:18px;height:18px}
-  .balk nav{display:flex;gap:22px;font:600 15px var(--romp)}
+  .balk nav{display:flex;align-items:center;gap:22px;font:600 15px/1 var(--romp)}
   .balk nav a{text-decoration:none;color:var(--tekst)} .balk nav a:hover{color:var(--paars)} .balk nav a.knop{color:var(--creme)}
   @media (max-width:760px){ .balk nav a:not(.naar){display:none} }
   .knop{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;background:var(--paars);color:var(--creme);font:600 16px var(--romp);text-decoration:none;border:2px solid var(--paars);transition:transform .15s,background .15s}
@@ -55,13 +55,15 @@
 
   /* Opening */
   .open{background:linear-gradient(160deg,var(--creme) 0%,#fff 62%);padding-block:64px 0;overflow:hidden}
+  .open-raster > div:first-child{padding-bottom:44px}
   .open-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
   .open h1{font-weight:700;font-size:clamp(40px,6.2vw,68px);line-height:1.02;margin-bottom:18px}
   .open h1 em{font-style:normal;color:var(--magtekst)}
   .open .intro{font-size:19.5px;color:#4a3a4f;max-width:520px}
   .knoppen{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
-  .labels{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-  .labels li{font:600 13.5px var(--romp);background:#fff;border:1px solid var(--lijn);border-radius:20px;padding:5px 12px;color:var(--paars)}
+  .labels{display:flex;flex-wrap:nowrap;gap:6px;margin:0;padding:0;list-style:none}
+  @media (max-width:1100px){ .labels{flex-wrap:wrap} }
+  .labels li{font:600 12.5px var(--romp);background:#fff;border:1px solid var(--lijn);border-radius:20px;padding:5px 10px;color:var(--paars);white-space:nowrap}
   .scherm{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 30px 70px -20px rgba(91,0,101,.35),0 0 0 1px rgba(91,0,101,.08);background:#fff;transform:translateY(24px)}
   .scherm .chroom{height:28px;background:#f2ebf0;display:flex;align-items:center;gap:6px;padding:0 12px}
   .scherm .chroom b{width:10px;height:10px;border-radius:50%;background:#dccfd9}
@@ -322,7 +324,7 @@
 <footer class="rand">
   <div class="kolom">
     <span>Regiokaart · Regio Midden-Holland · open source onder EUPL-1.2</span>
-    <span><a href="regiokaart-midden-holland.html">Naar de kaart</a> · <a href="https://github.com/alecaristotelisburger-svg/regiokaart">GitHub</a> · <a href="rapporten/datakwaliteit.html">Datacheck</a></span>
+    <span><a href="regiokaart-midden-holland.html">Naar de kaart</a> · <a href="https://github.com/alecaristotelisburger-svg/regiokaart">GitHub</a> · <a href="rapporten/data-expert.html">Voor de data-expert</a></span>
   </div>
 </footer>
 
