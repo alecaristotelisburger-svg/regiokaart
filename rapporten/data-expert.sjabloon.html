@@ -73,6 +73,7 @@
     <li><a href="#downloads">Downloads</a></li>
     <li><a href="#narekenen">Zelf narekenen</a></li>
     <li><a href="#kwaliteit">Controle en kwaliteit</a></li>
+    <li><a href="#beheer">Beheer per laag</a></li>
     <li><a href="#beperkingen">Beperkingen</a></li>
   </ol>
 
@@ -185,6 +186,7 @@ python3 scripts/rapport_expert.py         # deze pagina en de downloads</code></
       <a href="downloads/gebieden.csv" download><b>gebieden.csv</b><span>Alle thema’s per gemeente, regio, Zuid-Holland en Nederland · {{KB_GEB}}</span></a>
       <a href="downloads/buurten.geojson" download><b>buurten.geojson</b><span>Buurtgrenzen (WGS84) met alle thema’s, voor QGIS of Python · {{KB_GEO}}</span></a>
       <a href="downloads/gegevenswoordenboek.csv" download><b>gegevenswoordenboek.csv</b><span>Per thema: naam, jaar, rekenregel, bron, toelichting · {{KB_WOORD}}</span></a>
+      <a href="downloads/lagenregister.csv" download><b>lagenregister.csv</b><span>Per laag: bron, peil, verwerkt, volgende update, script, beheerder · {{KB_LR}}</span></a>
     </div>
     <p>De ruwe bronbestanden en alle scripts staan in de <a href="https://github.com/alecaristotelisburger-svg/regiokaart" rel="noopener">repository op GitHub</a> (mappen <code>bron-downloads/</code>, <code>data/</code> en <code>scripts/</code>). De bronnen hebben hun eigen licentie; CBS-data valt onder CC BY 4.0, OpenStreetMap onder ODbL.</p>
 
@@ -205,7 +207,19 @@ print(pd.DataFrame({'uit buurten': uit_buurten, 'kaart (officieel)': g[k]}).drop
     <p>Na elke dataverversing draait <code>scripts/valideer.py</code>. Dat opent de gebouwde kaart, leest per thema wat die per gemeente en voor Nederland toont, en legt dat naast het cijfer dat de bron zelf publiceert. Daarnaast rekent het de gemeente- en regiocijfers die uit buurten komen opnieuw uit in Python, en controleert het bereik, de dekking en uitschieters per buurt. De uitkomst staat in de <a href="datakwaliteit.html">datacheck</a>. Playwright-tests in <code>tests/</code> controleren de werking van de kaart (PDF’s, vergelijken, verhalen, enz.).</p>
     <p><a class="knop" href="datakwaliteit.html">Naar de datacheck</a></p>
 
-    <h2 id="beperkingen">12. Beperkingen</h2>
+    <h2 id="beheer">12. Beheer per laag</h2>
+    <p>Eén regel per onderdeel van de kaart: cijfers per buurt, pagina’s en kaartlagen. Per regel: de bronhouder, waar de gegevens over gaan (peil), wanneer ze voor het laatst zijn verwerkt, hoe vaak er nieuwe komen, de verwachte volgende update en hoe je ververst. Stand op {{DATUM}}: {{LR_TEL}}.</p>
+    <p><b>Laatst verwerkt</b> is de datum waarop de ruwe gegevens zijn opgehaald (veld <code>opgehaald</code> in het ruwe bestand), anders de laatste wijziging van het bestand in <code>data/</code>. De <b>volgende update</b> is een verwachting: laatst verwerkt plus de cyclus, of de maand waarin de bron meestal publiceert. <b>Live</b>-lagen worden bij elke weergave rechtstreeks bij de bron opgevraagd; daar valt niets te verversen, wel controleren of de dienst nog werkt. De kolom <b>beheerder</b> is nog leeg: vul in wie bij de regio de laag bijhoudt.</p>
+    <p>Het register staat in <code>scripts/lagenregister.py</code> (lijst <code>LAGEN</code>). Pas het daar aan; de kaart (paneel Info, ‘Hoe actueel is elke laag?’), deze pagina en de CSV volgen vanzelf bij de volgende bouw. Ook als <a href="downloads/lagenregister.csv">CSV</a> voor een eigen planning.</p>
+    <p><b>Jaarlijkse ronde.</b> Na het verversen van ruwe gegevens altijd: <code>bouw_kaart.py</code> → <code>valideer.py</code> → <code>rapport_datakwaliteit.py</code> → <code>rapport_expert.py</code>, en de tests in <code>tests/</code>.</p>
+  </div>
+  <div class="tabelvak"><table id="lrTabel">
+    <thead><tr><th>Status</th><th>Onderdeel</th><th>Bron en peil</th><th>Verwerkt · volgende</th><th>Verversen</th><th>Beheerder</th></tr></thead>
+    <tbody>{{LAGENREGISTER}}</tbody>
+  </table></div>
+
+  <div class="lees">
+    <h2 id="beperkingen">13. Beperkingen</h2>
     <ul>
       <li><b>Jaren verschillen per thema</b> (2022–2026). Vergelijk thema’s van verschillende jaren met beleid.</li>
       <li><b>Kleine buurten</b>: onder 100 inwoners zijn percentages onzeker; de kaart waarschuwt daarvoor.</li>
