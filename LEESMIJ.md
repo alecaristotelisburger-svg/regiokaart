@@ -21,4 +21,10 @@ python3 scripts/bouw_kaart.py   # data -> regiokaart-midden-holland.html
 python3 tests/test_kaart.py     # controle
 ```
 
+## Kopieer deze kaart
+
+De regiokaart is open source onder de **EUPL-1.2** (zie `LICENSE` en `LICENTIES.md`). Elke regio of gemeente mag hem gratis kopiëren en aanpassen. Uitleg: https://alecaristotelisburger-svg.github.io/regiokaart/kopieer.html
+
+Contact: Alec Burger, Regio Midden-Holland, aburger@regiomiddenholland.nl
+
 Bronnen: CBS (CC BY 4.0) via PDOK, Provincie Zuid-Holland, RVO, Rijkswaterstaat (AHN), Kadaster/PDOK, © OpenStreetMap-bijdragers (ODbL).
