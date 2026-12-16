@@ -811,6 +811,26 @@
   .bw-kop-kaart{text-align:center} .bw-kop-kaart .vg-kaartje{width:190px;height:auto;max-height:190px}
   .bw-kop-cijfers{margin-top:6px;font-size:12.5px;color:var(--ink2);line-height:1.5} .bw-kop-cijfers b{color:var(--accent)}
   @media (max-width:900px){ .bw-kop{grid-template-columns:1fr} }
+  /* CBS-monitor naast de thermometer (16-12-2026) */
+  .cm-tab{table-layout:fixed;min-width:980px} .cm-tab thead th:first-child{width:220px} .cm-tab tbody th[scope=row]{white-space:normal;line-height:1.3} .cm-tab td,.cm-tab thead th{padding:7px 6px} .cm-tab thead th{white-space:normal;line-height:1.2}
+  .cm-alleen{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-left:14px}
+  tr.cm-rij{cursor:pointer} tr.cm-rij:hover,tr.cm-rij.open{background:#fbf5fa}
+  .cm-pos{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+  .cm-pos.leeg{background:none;border:1px dashed #d9cfd6}
+  .cm-w{font-weight:600}
+  .cm-pijl{display:inline-block;margin-left:5px;font-weight:800;font-size:14px;line-height:1}
+  .cm-pijl.kds{text-decoration:underline dotted;text-underline-offset:3px}
+  .cm-pijl.leeg{color:#c9bfc7}
+  .cm-tussen th{background:var(--soft);font:700 12.5px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;padding:7px 10px}
+  .cm-tussen small{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500;margin-left:6px}
+  .cm-tel td{font-weight:600;font-size:14px}
+  .cm-balk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+  .cm-balk #cmCsv{margin-left:auto}
+  .cm-det{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr);gap:18px;white-space:normal;font-size:13px}
+  .cm-det p{margin:4px 0}
+  .cm-lijnleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ink2)} .cm-lijnleg i{display:inline-block;width:14px;height:3px;margin-right:4px;vertical-align:3px}
+  .cm-knop{margin-top:-6px}
+  @media (max-width:900px){ .cm-det{grid-template-columns:1fr} }
   .bw-legenda{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12.5px;margin-bottom:10px}
   .bw-legenda i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
   .bw-legenda small{color:var(--muted)} .bw-ref{color:var(--muted);margin-left:auto}
@@ -1158,6 +1178,7 @@
         <li>Bouwjaar van gebouwen: Basisregistratie Adressen en Gebouwen (BAG), Kadaster, via PDOK</li>
         <li>Bevolkingsprognose: CBS en PBL, Regionale prognose 2023–2050</li>
         <li>Klimaat (hitte, wateroverlast, overstromingsdiepte, bodemdaling): Klimaateffectatlas</li>
+        <li>CBS-monitor bij Brede welvaart: CBS, Regionale Monitor Brede Welvaart (editie december 2026), met de oordelen en posities van het CBS zelf</li>
         <li>Kosten van bodemdaling (rekenhulp, indicatie): funderingsscores en satellietmetingen uit de Klimaateffectatlas (Deltares); veen uit de bodemkaarten van de Provincie Zuid-Holland; geplande woningen uit het woningbouwprogramma 2025 (Provincie Zuid-Holland); kengetallen van het Platform Slappe Bodem (Sweco), de AFM, het NOBV en CPB/PBL</li>
         <li>Sociaal domein (Wmo, jeugdzorg, armoede, inkomen): CBS Kerncijfers Wijken en Buurten 2024 en 2023</li>
         <li>Leefbaarheid: Leefbaarometer (Rijksoverheid), via Provincie Zuid-Holland</li>
@@ -1261,7 +1282,7 @@
   </div>
   <div id="bw" role="dialog" aria-labelledby="bwTitel" hidden>
     <div class="bw-balk kop-uit"><h2 id="bwTitel">Brede welvaart</h2>
-      <div class="kop-midden"><div class="bw-tabs" role="tablist"><button type="button" role="tab" data-tab="thermometer">Thermometer</button><button type="button" role="tab" data-tab="thermostaat">Thermostaat</button><button type="button" role="tab" data-tab="uitleg">Hoe we scoren</button></div></div>
+      <div class="kop-midden"><div class="bw-tabs" role="tablist"><button type="button" role="tab" data-tab="thermometer">Thermometer</button><button type="button" role="tab" data-tab="thermostaat">Thermostaat</button><button type="button" role="tab" data-tab="uitleg">Hoe we scoren</button><button type="button" role="tab" data-tab="cbs">CBS-monitor</button></div></div>
       <div class="kop-rechts"><div class="bw-pdf"><p id="bwDl" class="note" aria-live="polite"></p><button type="button" class="btn" id="bwPdfRegio" title="De thermometer op één A4">Download als PDF</button></div>
       <button type="button" class="tk-knop" id="bwSluit" title="Sluiten (Esc)" aria-label="Brede welvaart sluiten" style="font-size:20px;width:36px;height:36px">✕</button></div></div>
     <div id="bwInhoud"></div>
@@ -4425,7 +4446,8 @@ function bwThermometer(){
       <p class="bw-kop-noot">Er is bewust geen totaalcijfer: de weging tussen de dimensies is een bestuurlijke keuze. Bij elke waarde staan de bron en het jaar; ‘Hoe we scoren’ legt de regels uit.</p></div>
     <div class="bw-kop-kaart">${svgKaartje('regio', VGL_A)}<div class="bw-kop-cijfers"><b>${nl0.format(gebiedWaarde('regio', THEMES.find(t=>t.key==='aantal_inwoners'), false))}</b> inwoners<br><b>5</b> gemeenten · <b>${NB}</b> buurten</div></div></div>`;
   const verhaalKnop = `<button type="button" class="bw-verhaal" id="bwVerhaal"><span class="ic" aria-hidden="true">▶</span><span><b>Bekijk het kaartverhaal</b><span>Midden-Holland in vijf kaarten: zo kan de jaarlijkse rapportage voor raad en inwoners eruitzien.</span></span><span class="demo">Demo</span></button>`;
-  return intro + verhaalKnop + `<div class="bw-legenda">${BW_TREDEN.map(t=>`<span><i style="background:${BW_KLEUR[t]}"></i>${t[0].toUpperCase()+t.slice(1)} <small>${t==='basis'?'0–2: duidelijk ongunstiger dan gemiddeld':t==='functioneel'?'2–4: rond het gemiddelde':'4–5: duidelijk gunstiger'}</small></span>`).join('')}<span class="bw-ref">Vergeleken met ${esc(BW.referentie)}. Klik op een dimensie voor de onderbouwing.</span></div>
+  const cbsKnop = CM ? `<button type="button" class="bw-verhaal cm-knop" id="bwNaarCbs"><span class="ic" aria-hidden="true">≡</span><span><b>Naast de thermometer: de CBS-monitor</b><span>De officiële Regionale Monitor Brede Welvaart van het CBS (${esc(CM.editie)}), voor de vijf gemeenten naast Zuid-Holland en Nederland.</span></span></button>` : '';
+  return intro + verhaalKnop + cbsKnop + `<div class="bw-legenda">${BW_TREDEN.map(t=>`<span><i style="background:${BW_KLEUR[t]}"></i>${t[0].toUpperCase()+t.slice(1)} <small>${t==='basis'?'0–2: duidelijk ongunstiger dan gemiddeld':t==='functioneel'?'2–4: rond het gemiddelde':'4–5: duidelijk gunstiger'}</small></span>`).join('')}<span class="bw-ref">Vergeleken met ${esc(BW.referentie)}. Klik op een dimensie voor de onderbouwing.</span></div>
     <div class="bw-tabelvak"><table class="bw-tabel"><thead><tr><th>Dimensie</th>${kop}<th>Trend</th><th title="Deel van de bedoelde gegevens dat er al is (regio)">Dekking</th></tr></thead><tbody>${rijen}</tbody></table></div>
     <h3 class="bw-h3">Vooruitblik <small>raming en context, geen score</small></h3>
     <div class="bw-tabelvak"><table class="bw-tabel bw-vooruit"><thead><tr><th></th>${kop}<th colspan="2"></th></tr></thead><tbody>
@@ -4470,10 +4492,96 @@ function bwUitleg(){
     <p><b>Kanttekeningen.</b> Gezondheid, welzijn, betrokkenheid en sociale contacten komen uit de Gezondheidsmonitor: schattingen op basis van een enquête. De jaren verschillen per indicator (2023 tot 2025) en staan overal bij. Bij Werk-privébalans gebruiken we de afstand tot station en snelweg als benadering, tot er cijfers over pendel en reistijd naar banen zijn. De richting van ‘Nieuwbouw’ (meer is gunstiger) is een keuze die past bij de groeiambitie van de regio.</p>
     <p class="bw-r">Versie ${BW.versie} · berekend ${dmy(BW.gemaakt)} · script scripts/brede_welvaart.py</p></div>`;
 }
+// ---- CBS Regionale Monitor Brede Welvaart (16-12-2026): de officiële meting naast de eigen thermometer ----
+// Data uit data/cbsmbw.json (scripts/cbs_mbw.py). Oordelen (trend, verandering, positie) zijn die van het CBS zelf.
+const CM = DATA.cbsmbw || null;
+let cmDim = 'H', cmOpen = null;
+const CM_GEB = () => [...Object.keys(GM), 'PV28', 'NL01'];
+const CM_NAAM = c => c==='PV28' ? 'Zuid-Holland' : c==='NL01' ? 'Nederland' : GM[c];
+const cmFmt = (i, v) => { if(v==null) return '–'; const d=Math.max(0,i.afr); if(i.afr<0){ const st=10**(-i.afr); v=Math.round(v/st)*st; } const f=new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d, maximumFractionDigits:d}), k=i.kort.trim();
+  if(k==='euro') return '€ '+f.format(v); if(k==='%') return f.format(v)+'%'; return f.format(v)+(k&&!k.includes(' ')?' '+k:''); };
+const cmLangeEenheid = i => { const k=i.kort.trim(); return k.includes(' ') ? k : ''; };
+const CM_KL = {groen:'#2e8b57', rood:'#c8553d', grijs:'#a79ba6', wit:'#ddd3da'};
+function cmPijl(x, soort='trend'){   // pijl in de richting van de waarde, kleur = oordeel van het CBS
+  if(!x) return '';
+  const kl=(soort==='trend'?x.trend:x.mut)||'wit', kds=kl.startsWith('raster_'), k=kl.replace('raster_','');
+  const tekst=soort==='trend'?x.trendTekst:x.mutOordeel;
+  if(k==='wit') return `<span class="cm-pijl leeg" title="${esc((soort==='trend'?'Trend 2018–2025':'Laatste verandering')+': '+(tekst||'onvoldoende gegevens'))}">·</span>`;
+  const r=x.reeks||[], n=r.length; let op=null;
+  if(soort==='mut'){ const m=parseFloat((x.mutTekst||'').replace(',','.')); op=isNaN(m)||m===0?null:m>0; }
+  else if(n>1){ const a=r.filter(p=>p[0]>=2018); if(a.length>1) op=a[a.length-1][1]>a[0][1]; }
+  const sym = k==='grijs' ? '→' : op==null ? '•' : op ? '↑' : '↓';
+  return `<span class="cm-pijl${kds?' kds':''}" style="color:${CM_KL[k]}" title="${esc((soort==='trend'?'Trend 2018–2025: ':'Laatste verandering'+(x.mutTekst?' ('+x.mutTekst+')':'')+': ')+(tekst||''))}${kds?' (modelschatting)':''}">${sym}</span>`;
+}
+const cmPos = x => !x||!x.pos ? '<i class="cm-pos leeg" title="Geen positie"></i>' : `<i class="cm-pos" style="background:${x.pos.kw==='boven'?CM_KL.groen:x.pos.kw==='onder'?CM_KL.rood:'#d9cfd6'}" title="Plaats ${nl0.format(x.pos.rang)} van ${nl0.format(x.pos.n)} ${x===null?'':'('+(x.pos.kw==='boven'?'bovenste kwart':x.pos.kw==='onder'?'onderste kwart':'middengroep')+')'}"></i>`;
+function cmTel(code, dim){
+  const t={boven:0, onder:0, op:0, neer:0, n:0};
+  for(const i of CM.indicatoren){ if(i.dim!==dim) continue; const x=i.g[code]; if(!x) continue; t.n++;
+    if(x.pos){ if(x.pos.kw==='boven') t.boven++; if(x.pos.kw==='onder') t.onder++; }
+    const k=(x.trend||'').replace('raster_',''); if(k==='groen') t.op++; if(k==='rood') t.neer++; }
+  return t;
+}
+function cmDetail(i){
+  const jaren=[...new Set(CM_GEB().flatMap(c=>(i.g[c]?.reeks||[]).map(p=>p[0])))].filter(j=>j>=2013).sort((a,b)=>a-b);
+  const kleur=c=>c==='PV28'?'#9a8f9c':c==='NL01'?'#24112a':TR_KLEUR[c];
+  const reeksen=CM_GEB().filter(c=>i.g[c]?.reeks?.length).map(c=>({v:jaren.map(j=>{ const p=i.g[c].reeks.find(q=>q[0]===j); return p?p[1]:null; }), kleur:kleur(c), streep:!c.startsWith('GM')}));
+  const marge=CM_GEB().filter(c=>i.g[c]&&i.g[c].o!=null).map(c=>`${esc(CM_NAAM(c))} ${cmFmt(i,i.g[c].o)} – ${cmFmt(i,i.g[c].b)}`).join(' · ');
+  return `<div class="cm-det"><div><p><b>${esc(i.label)}</b>: ${esc(i.omschrijving||i.eenheid)}</p>
+      <p class="bw-r">Eenheid: ${esc(i.eenheid)}. ${i.richting>0?'Hoger':'Lager'} is volgens het CBS gunstiger voor de brede welvaart.${i.voorlopig?' Cijfers zijn voorlopig: bij een nieuw jaar schat het CBS de hele reeks opnieuw.':''}</p>
+      ${marge?`<p class="bw-r">Marge (modelschatting, laatste jaar): ${marge}.</p>`:''}
+      <p class="bw-r">Laatste verandering per gebied: ${CM_GEB().filter(c=>i.g[c]).map(c=>`${esc(CM_NAAM(c))} ${cmPijl(i.g[c],'mut')} ${esc(i.g[c].mutTekst||'')}`).join(' · ')}</p></div>
+    <div>${jaren.length>1?gpLijnen(jaren, reeksen, 130, {vanNul:false}):''}<div class="cm-lijnleg">${CM_GEB().filter(c=>i.g[c]?.reeks?.length).map(c=>`<span><i style="background:${kleur(c)}"></i>${esc(CM_NAAM(c))}</span>`).join('')}</div></div></div>`;
+}
+function bwCbs(){
+  if(!CM) return '<p class="bw-intro">De gegevens van het CBS ontbreken in deze versie.</p>';
+  const geb=CM_GEB(), dimNaam=d=>d==='H'?'Hier en nu':'Later';
+  const kop=`<div class="bw-kop" style="grid-template-columns:1fr"><div class="bw-kop-tekst"><p class="bw-kicker">CBS · Regionale Monitor Brede Welvaart · editie ${esc(CM.editie)}</p>
+      <p>Het CBS meet elk jaar de brede welvaart per gemeente, in opdracht van het ministerie van Binnenlandse Zaken. Dat gebeurt in twee delen: <b>hier en nu</b> (hoe het de inwoners nu gaat) en <b>later</b> (wat er overblijft voor volgende generaties), met ${CM.indicatoren.filter(i=>!i.dubbel).length} indicatoren in totaal. Hieronder staan de vijf gemeenten naast Zuid-Holland en Nederland.</p>
+      <p>Alle oordelen zijn die van het CBS zelf. Het <b>bolletje</b> is de plaats op de ranglijst van alle ${CM.n_gemeenten} gemeenten: groen is het bovenste kwart, rood het onderste kwart. De <b>pijl</b> is de trend 2018–2025: groen betekent een stijging van de brede welvaart, rood een daling, grijs geen duidelijke verandering. Volgens het CBS hebben de kleuren alleen een signaalfunctie: de afweging is aan politiek en beleid.</p>
+      <p class="bw-kop-noot">Verschil met de thermometer: die gebruikt de elf dimensies van RaboResearch met eigen drempels, en gaat ook over de regio en de buurten. Het CBS meet geen cijfer voor Midden-Holland als geheel: de COROP-gebieden vallen niet samen met de regio. Gegevens tot ${dmy(CM.tot)}, opgehaald ${dmy(CM.opgehaald)}.</p></div></div>`;
+  const tel=['H','L'].map(d=>{ const T=Object.fromEntries(geb.filter(c=>c!=='NL01').map(c=>[c,cmTel(c,d)]));
+    const rij=(lab,f)=>`<tr><th scope="row">${lab}</th>${geb.filter(c=>c!=='NL01').map(c=>`<td>${f(T[c])}</td>`).join('')}</tr>`;
+    return `<tr class="cm-tussen"><th colspan="${geb.length}">${dimNaam(d)} <small>${T.GM0513.n} indicatoren</small></th></tr>
+      ${rij('<i class="cm-pos" style="background:'+CM_KL.groen+'"></i>Bovenste kwart van '+(d==='H'?'de gemeenten':'de gemeenten'), t=>t.boven)}
+      ${rij('<i class="cm-pos" style="background:'+CM_KL.rood+'"></i>Onderste kwart', t=>t.onder)}
+      ${rij('<span class="cm-pijl" style="color:'+CM_KL.groen+'">↑↓</span> Trend: stijging brede welvaart', t=>t.op)}
+      ${rij('<span class="cm-pijl" style="color:'+CM_KL.rood+'">↑↓</span> Trend: daling brede welvaart', t=>t.neer)}`; }).join('');
+  const samen=`<h3 class="bw-h3">In het kort <small>aantal indicatoren per gemeente (Zuid-Holland: plaats onder de twaalf provincies)</small></h3>
+    <div class="bw-tabelvak"><table class="bw-tabel cm-tel"><thead><tr><th></th>${geb.filter(c=>c!=='NL01').map(c=>`<th>${esc(CM_NAAM(c))}</th>`).join('')}</tr></thead><tbody>${tel}</tbody></table></div>`;
+  const themas=CM.themas.filter(t=>t.dim===cmDim);
+  let rijen='';
+  for(const t of themas){
+    rijen+=`<tr class="cm-tussen"><th colspan="${geb.length+1}">${esc(t.naam)}</th></tr>`;
+    for(const i of CM.indicatoren.filter(x=>x.dim===cmDim && x.thema===t.naam)){
+      const sl=i.id+'|'+cmDim, open=cmOpen===sl, jr=[...new Set(geb.map(c=>i.g[c]?.jaar).filter(Boolean))].sort().pop();
+      rijen+=`<tr class="cm-rij${open?' open':''}" data-i="${esc(sl)}"><th scope="row"><button type="button" class="bw-dimknop" aria-expanded="${open}"><span class="bw-pijl" aria-hidden="true">${open?'▾':'▸'}</span>${esc(i.label)}</button> <span class="bw-jaar">${jr||''}</span>${cmLangeEenheid(i)?`<span class="cm-alleen">in ${esc(cmLangeEenheid(i))}</span>`:''}${Object.keys(GM).every(c=>!i.g[c])?'<span class="cm-alleen">het CBS meet dit niet per gemeente</span>':''}</th>
+        ${geb.map(c=>{ const x=i.g[c]; return `<td class="${c==='NL01'?'bw-nl':''}">${x?`${c!=='NL01'?cmPos(x):''}<span class="cm-w">${cmFmt(i,x.w)}</span>${cmPijl(x)}`:'<span class="bw-r">–</span>'}</td>`; }).join('')}</tr>`;
+      if(open) rijen+=`<tr class="bw-detail"><td colspan="${geb.length+1}">${cmDetail(i)}</td></tr>`;
+    }
+  }
+  return kop + samen + `<h3 class="bw-h3">Per indicator <small>klik op een regel voor de uitleg en de ontwikkeling sinds 2013</small></h3>
+    <div class="cm-balk"><div class="progwissel" id="cmDim" role="group" aria-label="Dimensie"><button type="button" data-d="H" aria-pressed="${cmDim==='H'}">Hier en nu</button><button type="button" data-d="L" aria-pressed="${cmDim==='L'}">Later</button></div>
+      <div class="bw-legenda" style="margin:0"><span><i class="cm-pos" style="background:${CM_KL.groen}"></i>bovenste kwart</span><span><i class="cm-pos" style="background:#d9cfd6"></i>midden</span><span><i class="cm-pos" style="background:${CM_KL.rood}"></i>onderste kwart</span>
+      <span><b style="color:${CM_KL.groen}">↑↓</b> stijging brede welvaart</span><span><b style="color:${CM_KL.rood}">↑↓</b> daling</span><span><b style="color:${CM_KL.grijs}">→</b> geen duidelijke verandering</span><span><b class="cm-pijl kds" style="color:${CM_KL.grijs}">→</b> modelschatting</span></div>
+      <button type="button" class="btn licht" id="cmCsv">CSV</button></div>
+    <div class="bw-tabelvak"><table class="bw-tabel cm-tab"><thead><tr><th>Indicator</th>${geb.map(c=>`<th>${esc(CM_NAAM(c))}</th>`).join('')}</tr></thead><tbody>${rijen}</tbody></table></div>
+    <p class="bw-noot">Bron: <a href="${esc(CM.url)}" target="_blank" rel="noopener">CBS, Regionale Monitor Brede Welvaart</a> (editie ${esc(CM.editie)}); hoe het CBS trends, posities en kleuren bepaalt staat in de <a href="${esc(CM.toelichting)}" target="_blank" rel="noopener">technische toelichting</a>. Enkele indicatoren staan in beide delen (bijvoorbeeld ervaren gezondheid); ze tellen in elk deel mee. Bij enquêtecijfers rangschikt het CBS alleen gemeenten met genoeg waarnemingen.</p>`;
+}
+function cmKoppel(I){
+  I.querySelectorAll('#cmDim button').forEach(b=>b.onclick=()=>{ cmDim=b.dataset.d; cmOpen=null; renderBw(); });
+  I.querySelectorAll('tr.cm-rij').forEach(r=>r.onclick=()=>{ cmOpen = cmOpen===r.dataset.i ? null : r.dataset.i; renderBw(); const k=$('bwInhoud').querySelector(`tr.cm-rij[data-i="${CSS.escape(r.dataset.i)}"] .bw-dimknop`); if(k) k.focus(); });
+  if($('cmCsv')) $('cmCsv').onclick=()=>{
+    const q=s=>`"${String(s).replace(/"/g,'""')}"`, c=v=>v==null?'':String(v).replace('.',','), geb=CM_GEB();
+    const kop=['Dimensie','Thema','Indicator','Eenheid', ...geb.flatMap(g=>[CM_NAAM(g)+' waarde', CM_NAAM(g)+' jaar', CM_NAAM(g)+' trend 2018-2025', CM_NAAM(g)+' positie'])];
+    const r=CM.indicatoren.map(i=>[q(i.dim==='H'?'Hier en nu':'Later'), q(i.thema), q(i.label), q(i.eenheid), ...geb.flatMap(g=>{ const x=i.g[g]; return x?[c(x.w), x.jaar||'', q(x.trendTekst||''), x.pos?q(`${x.pos.rang} van ${x.pos.n}`):'']:['','','','']; })].join(';'));
+    dlTarget='bwDl'; saveFile(`cbs-brede-welvaart-midden-holland-${stamp()}.csv`, new Blob(['﻿'+[q('Bron: CBS, Regionale Monitor Brede Welvaart, editie '+CM.editie), kop.map(q).join(';'), ...r].join('\r\n')], {type:'text/csv;charset=utf-8'}));
+  };
+}
 function renderBw(){
   document.querySelectorAll('#bw .bw-tabs button').forEach(b=>{ const aan=b.dataset.tab===bwTab; b.classList.toggle('aan',aan); b.setAttribute('aria-selected',aan); });
   const I=$('bwInhoud');
-  I.innerHTML = bwTab==='thermometer' ? bwThermometer() : bwTab==='thermostaat' ? bwThermostaat() : bwUitleg();
+  I.innerHTML = bwTab==='thermometer' ? bwThermometer() : bwTab==='cbs' ? bwCbs() : bwTab==='thermostaat' ? bwThermostaat() : bwUitleg();
+  cmKoppel(I); if($('bwNaarCbs')) $('bwNaarCbs').onclick=()=>{ bwTab='cbs'; renderBw(); $('bwInhoud').scrollTop=0; };
   if($('bwVerhaal')) $('bwVerhaal').onclick=()=>openVerhaal('demo');
   // uitklappen via een echte knop in de eerste cel (schermlezer: "uitklappen"); klikken op de hele rij werkt ook
   I.querySelectorAll('tr.bw-dim').forEach(r=>{ r.onclick=()=>{ const d=r.dataset.d, focus=document.activeElement && document.activeElement.closest && document.activeElement.closest('tr.bw-dim')===r;
