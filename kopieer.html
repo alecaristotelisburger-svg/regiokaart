@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kopieer deze kaart · Regiokaart</title>
+<meta name="description" content="De regiokaart is gratis en open source. Kopieer hem voor jouw regio of gemeente: één gedeelde basis voor data en datavisualisatie, zoals Govroam dat is voor wifi.">
+<meta property="og:title" content="Kopieer deze kaart · Regiokaart">
+<meta property="og:description" content="Gratis en open source: de regiokaart voor jouw regio of gemeente. Eén gedeelde basis voor data en datavisualisatie.">
+<meta property="og:image" content="https://alecaristotelisburger-svg.github.io/regiokaart/og-afbeelding.png">
+<meta property="og:url" content="https://alecaristotelisburger-svg.github.io/regiokaart/kopieer.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(src/fonts/Barlow-400.woff2) format("woff2")}
+  @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(src/fonts/Barlow-500.woff2) format("woff2")}
+  @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(src/fonts/Barlow-600.woff2) format("woff2")}
+  @font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(src/fonts/BarlowSemiCondensed-600.woff2) format("woff2")}
+  @font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(src/fonts/BarlowSemiCondensed-700.woff2) format("woff2")}
+  :root{
+    --paars:#5b0065; --paars2:#7a1a84; --magenta:#ed56c2; --magtekst:#a8236f; --oranje:#fc7c00;
+    --creme:#fbf2ee; --zand:#f6f1ec; --lijn:#eadde6; --tekst:#24112a; --zacht:#6e6273; --wit:#fff;
+    --kop:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif; --romp:Barlow,"Helvetica Neue",Arial,sans-serif;
+    --breed:1120px; color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--wit);color:var(--tekst);font:17px/1.6 var(--romp)}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--paars)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:4px}
+  .rand{padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+  .kolom{max-width:var(--breed);margin:0 auto}
+  .lees{max-width:680px}
+  .kicker{font:600 13px var(--romp);letter-spacing:.14em;text-transform:uppercase;color:var(--magtekst);margin:0 0 10px}
+  h1,h2,h3{font-family:var(--kop);color:var(--paars);text-wrap:balance;margin:0}
+  h2{font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:16px}
+  h3{font-weight:700;font-size:21px;line-height:1.2;margin-bottom:6px}
+  p{margin:0 0 14px}
+  section{padding-block:72px}
+
+  /* Kop */
+  .balk{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn);padding-top:env(safe-area-inset-top,0px)}
+  .balk .kolom{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+  .merk{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px var(--kop);color:var(--paars)}
+  .merk i{width:28px;height:28px;border-radius:8px;background:var(--paars);display:grid;place-items:center}
+  .merk i svg{width:18px;height:18px}
+  .balk nav{display:flex;gap:22px;font:600 15px var(--romp)}
+  .balk nav a{text-decoration:none;color:var(--tekst)} .balk nav a:hover{color:var(--paars)} .balk nav a.knop{color:var(--creme)}
+  @media (max-width:760px){ .balk nav a:not(.naar){display:none} }
+  .knop{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;background:var(--paars);color:var(--creme);font:600 16px var(--romp);text-decoration:none;border:2px solid var(--paars);transition:transform .15s,background .15s}
+  .knop:hover{background:var(--paars2);transform:translateY(-1px)}
+  .knop.licht{background:transparent;color:var(--paars)}
+  .knop.licht:hover{background:var(--creme)}
+  .knop.klein{padding:8px 14px;font-size:14.5px}
+
+  /* Opening */
+  .open{background:linear-gradient(160deg,var(--creme) 0%,#fff 62%);padding-block:64px 0;overflow:hidden}
+  .open-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+  .open h1{font-weight:700;font-size:clamp(40px,6.2vw,68px);line-height:1.02;margin-bottom:18px}
+  .open h1 em{font-style:normal;color:var(--magtekst)}
+  .open .intro{font-size:19.5px;color:#4a3a4f;max-width:520px}
+  .knoppen{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+  .labels{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .labels li{font:600 13.5px var(--romp);background:#fff;border:1px solid var(--lijn);border-radius:20px;padding:5px 12px;color:var(--paars)}
+  .scherm{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 30px 70px -20px rgba(91,0,101,.35),0 0 0 1px rgba(91,0,101,.08);background:#fff;transform:translateY(24px)}
+  .scherm .chroom{height:28px;background:#f2ebf0;display:flex;align-items:center;gap:6px;padding:0 12px}
+  .scherm .chroom b{width:10px;height:10px;border-radius:50%;background:#dccfd9}
+  .scherm .chroom span{margin-left:10px;font:500 11.5px var(--romp);color:var(--zacht);background:#fff;border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .telefoon{position:absolute;right:-14px;bottom:-30px;width:132px;border-radius:20px;overflow:hidden;border:6px solid #241228;box-shadow:0 20px 40px -12px rgba(0,0,0,.35)}
+  .beeld{position:relative}
+  @media (max-width:900px){ .open-raster{grid-template-columns:minmax(0,1fr)} .telefoon{width:100px;right:6px} }
+
+  /* Cijfers */
+  .cijfers{background:var(--paars);color:var(--creme);padding-block:40px}
+  .cijfers ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .cijfers b{display:block;font:700 44px/1 var(--kop);color:#fff}
+  .cijfers span{font-size:15px;color:#e8cfe6}
+  @media (max-width:760px){ .cijfers ul{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+  /* Wat de kaart kan */
+  .functies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+  .functie{background:#fff;border:1px solid var(--lijn);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+  .functie img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-bottom:1px solid var(--lijn);background:var(--zand)}
+  .functie div{padding:16px 18px 18px}
+  .functie p{font-size:15.5px;color:#4a3a4f;margin:0}
+  @media (max-width:900px){ .functies{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:600px){ .functies{grid-template-columns:minmax(0,1fr)} }
+
+  /* Wat je krijgt */
+  .krijg{background:var(--zand)}
+  .vier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+  .vak{background:#fff;border-radius:14px;padding:22px 22px 18px;min-width:0}
+  .vak .ic{width:40px;height:40px;border-radius:10px;background:var(--creme);display:grid;place-items:center;margin-bottom:12px}
+  .vak .ic svg{width:22px;height:22px;stroke:var(--paars);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .vak p{font-size:15.5px;color:#4a3a4f;margin:0}
+  @media (max-width:700px){ .vier{grid-template-columns:minmax(0,1fr)} }
+
+  /* Govroam */
+  .govroam{background:radial-gradient(120% 140% at 0% 0%,#7a1a84 0%,var(--paars) 45%,#3a0041 100%);color:var(--creme);position:relative;overflow:hidden}
+  .govroam h2{color:#fff;font-size:clamp(32px,4.6vw,50px)}
+  .govroam .kicker{color:#f6a9df}
+  .govroam p{color:#f0dcee;font-size:18px}
+  .gov-raster{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+  .netwerk{width:100%;height:auto}
+  .vergelijking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:26px 0 8px}
+  .vergelijking div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 16px}
+  .vergelijking small{display:block;font:600 12px var(--romp);letter-spacing:.12em;text-transform:uppercase;color:#f6a9df;margin-bottom:4px}
+  .vergelijking p{font-size:15.5px;margin:0;color:#fbeef9}
+  .belofte{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+  .belofte li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:16.5px;color:#fbeef9}
+  .belofte li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--magenta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
+  @media (max-width:900px){ .gov-raster{grid-template-columns:minmax(0,1fr)} .netwerk{max-width:420px} .vergelijking{grid-template-columns:minmax(0,1fr)} }
+
+  /* Stappen */
+  .stappen{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+  .stappen li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start;background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:20px 22px}
+  .stappen li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--creme);color:var(--paars);font:700 24px/48px var(--kop);text-align:center}
+  .stappen p{margin:0;font-size:15.8px;color:#4a3a4f}
+  .stappen code{font-size:14px;background:var(--zand);border-radius:5px;padding:1px 6px}
+  .status{display:inline-block;font:600 12px var(--romp);letter-spacing:.05em;text-transform:uppercase;background:#fff1d6;color:#7a4d00;border-radius:10px;padding:2px 9px;margin-left:8px;vertical-align:3px}
+  @media (max-width:600px){ .stappen li{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px} .stappen li::before{width:38px;height:38px;font-size:20px;line-height:38px} }
+  .anders{margin-top:28px;border-left:4px solid var(--magenta);background:var(--creme);border-radius:0 12px 12px 0;padding:16px 20px}
+  .anders p{margin:0;font-size:15.8px}
+
+  /* Licentie */
+  .licentie{background:var(--zand)}
+  .twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+  .twee ul{padding-left:20px;margin:0 0 14px} .twee li{margin-bottom:6px;font-size:16px}
+  @media (max-width:760px){ .twee{grid-template-columns:minmax(0,1fr);gap:8px} }
+
+  /* Contact */
+  .contact-kaart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:#fff;border:1px solid var(--lijn);border-radius:18px;padding:26px 28px;box-shadow:0 20px 50px -30px rgba(91,0,101,.4);margin-top:28px}
+  .avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--paars),var(--magenta));color:#fff;display:grid;place-items:center;font:700 28px var(--kop)}
+  .contact-kaart h3{margin:0}
+  .contact-kaart .rol{color:var(--zacht);font-size:15px;margin:2px 0 6px}
+  .mail{font:600 17px var(--romp);user-select:all;overflow-wrap:anywhere}
+  .kopie{font:600 13px var(--romp);border:1px solid var(--lijn);background:#fff;color:var(--paars);border-radius:8px;padding:5px 10px;cursor:pointer;margin-left:6px}
+  @media (max-width:700px){ .contact-kaart{grid-template-columns:auto minmax(0,1fr)} .contact-kaart .knop{grid-column:1/-1;justify-content:center} }
+
+  footer{background:#24112a;color:#cbb7c9;font-size:14px;padding-block:30px calc(30px + env(safe-area-inset-bottom,0px))}
+  footer .kolom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer a{color:#f3d9ef}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .knop{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="balk rand">
+  <div class="kolom">
+    <a class="merk" href="./"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf2ee" stroke-width="2" stroke-linejoin="round"><path d="M4 7l5-3 6 3 5-3v13l-5 3-6-3-5 3z"/><path d="M9 4v13M15 7v13"/></svg></i>Regiokaart</a>
+    <nav aria-label="Op deze pagina">
+      <a href="#kaart">De kaart</a>
+      <a href="#govroam">Het idee</a>
+      <a href="#stappen">Zo kopieer je</a>
+      <a href="#contact">Contact</a>
+      <a class="naar knop klein" href="https://github.com/alecaristotelisburger-svg/regiokaart">Naar GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="open rand">
+    <div class="kolom open-raster">
+      <div>
+        <p class="kicker">Gratis · open source · EUPL-1.2</p>
+        <h1>Kopieer deze kaart voor <em>jouw regio</em> of gemeente</h1>
+        <p class="intro">De regiokaart zet open data over buurten, gemeenten en regio's op één plek, voor ambtenaren en bestuurders. Gemaakt door Regio Midden-Holland, en vrij te gebruiken door iedereen die hetzelfde wil.</p>
+        <div class="knoppen">
+          <a class="knop" href="#stappen">Kopieer deze kaart <span aria-hidden="true">→</span></a>
+          <a class="knop licht" href="regiokaart-midden-holland.html">Bekijk de kaart</a>
+        </div>
+        <ul class="labels" aria-label="Kenmerken">
+          <li>Geen server nodig</li><li>Geen licentiekosten</li><li>Werkt in elke browser</li><li>Ook op de telefoon</li>
+        </ul>
+      </div>
+      <div class="beeld">
+        <div class="scherm">
+          <div class="chroom" aria-hidden="true"><b></b><b></b><b></b><span>alecaristotelisburger-svg.github.io/regiokaart</span></div>
+          <img src="afbeeldingen/kopieer/kaart.jpg" width="1440" height="900" alt="De regiokaart met per buurt het aandeel 65-plussers in vijf kleuren, met links de menubalk en rechtsonder de legenda.">
+        </div>
+        <img class="telefoon" src="afbeeldingen/kopieer/telefoon.jpg" width="390" height="844" alt="Dezelfde kaart op een telefoon, met de menubalk onderin.">
+      </div>
+    </div>
+  </section>
+
+  <div class="cijfers rand" role="region" aria-label="De kaart in cijfers">
+    <ul class="kolom">
+      <li><b>130+</b><span>thema's per buurt</span></li>
+      <li><b>41</b><span>kaartlagen</span></li>
+      <li><b>16</b><span>open bronnen, van CBS tot RIVM</span></li>
+      <li><b>€ 0</b><span>licentiekosten, nu en later</span></li>
+    </ul>
+  </div>
+
+  <section id="kaart" class="rand">
+    <div class="kolom">
+      <div class="lees">
+        <p class="kicker">Eerst: de kaart</p>
+        <h2>Alles wat je over je gebied wilt weten, op één kaart</h2>
+        <p>De regiokaart begon als vraag van een regio: waar halen ambtenaren en bestuurders snel betrouwbare informatie over hun gebied? Het antwoord werd een kaart en kennisbank met cijfers van het CBS, de GGD, het RIVM, de Klimaateffectatlas, de provincie en meer. Per buurt, per gemeente en voor de hele regio, steeds naast de provincie en Nederland.</p>
+        <p>Elk cijfer heeft een bron en een jaar. Een datacheck vergelijkt de kaart met de officiële gemeentecijfers, en een register laat per laag zien hoe actueel hij is.</p>
+      </div>
+      <div class="functies">
+        <article class="functie"><img src="afbeeldingen/kopieer/kaart.jpg" alt="" loading="lazy" width="1440" height="900"><div><h3>Kaart per buurt</h3><p>Ruim 130 thema's: bevolking, wonen, zorg, inkomen, klimaat, energie en bereikbaarheid. Met lagen voor netcongestie, dijken, erfgoed en meer.</p></div></article>
+        <article class="functie"><img src="afbeeldingen/kopieer/gemeente.jpg" alt="" loading="lazy" width="1440" height="900"><div><h3>Gemeentepagina's</h3><p>Kerncijfers, prognose, woon-werkverkeer en de hoogste en laagste buurten, per gemeente en voor de regio.</p></div></article>
+        <article class="functie"><img src="afbeeldingen/kopieer/vergelijken.jpg" alt="" loading="lazy" width="1440" height="900"><div><h3>Vergelijken</h3><p>Twee gebieden naast elkaar: gemeente, regio, provincie of Nederland. Met grafieken en een tabel om te downloaden.</p></div></article>
+        <article class="functie"><img src="afbeeldingen/kopieer/welvaart.jpg" alt="" loading="lazy" width="1440" height="900"><div><h3>Brede welvaart</h3><p>Een thermometer op elf dimensies en de officiële Regionale Monitor Brede Welvaart van het CBS ernaast.</p></div></article>
+        <article class="functie"><img src="afbeeldingen/kopieer/verhaal.jpg" alt="" loading="lazy" width="1440" height="900"><div><h3>Kaartverhalen</h3><p>Twaalf verhalen over de opgaven van de regio. Scroll door de tekst en de kaart verandert mee.</p></div></article>
+        <article class="functie"><img src="afbeeldingen/kopieer/bodemdaling.jpg" alt="" loading="lazy" width="1440" height="900"><div><h3>Rekenhulpen</h3><p>Zoals de kosten van bodemdaling per gemeente: met schuifjes voor de aannames en een bron bij elk bedrag.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="krijg rand">
+    <div class="kolom">
+      <div class="lees">
+        <p class="kicker">Wat je krijgt</p>
+        <h2>Een complete kaart, zonder aanbesteding of abonnement</h2>
+      </div>
+      <div class="vier">
+        <div class="vak"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></div><h3>Eén bestand</h3><p>De hele kaart is één HTML-bestand. Geen server, geen database, geen beheer. Zet hem gratis online met GitHub Pages of op je eigen website.</p></div>
+        <div class="vak"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>Alleen open data</h3><p>Alle cijfers komen van openbare bronnen. De scripts om ze op te halen zitten erbij, dus je kunt de kaart elk jaar zelf verversen.</p></div>
+        <div class="vak"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Gecontroleerd</h3><p>Een datacheck legt de kaart naast de officiële cijfers per gemeente, en een pagina voor de data-analist legt elke berekening uit.</p></div>
+        <div class="vak"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><h3>Van jou om aan te passen</h3><p>Eigen logo, eigen kleuren, eigen thema's en verhalen. Je eigen data plakken kan zelfs in de kaart zelf, zonder iets te programmeren.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="govroam" class="govroam rand">
+    <div class="kolom gov-raster">
+      <div>
+        <p class="kicker">Ons idee</p>
+        <h2>Een Govroam voor data en datavisualisatie</h2>
+        <p>Met Govroam log je als ambtenaar in op de wifi van elke deelnemende overheidsorganisatie, met je eigen account. Niemand hoeft zelf een netwerk uit te vinden: er is één gedeelde basis, en iedereen doet mee.</p>
+        <p>Zo zien wij de regiokaart: één gedeelde basis voor data en datavisualisatie, die elke regio en gemeente kan gebruiken. Zelfde bronnen, zelfde rekenregels, zelfde kaart. Jij vult je eigen gebied en je eigen data in.</p>
+        <div class="vergelijking">
+          <div><small>Nu</small><p>Elke organisatie bouwt of koopt een eigen dashboard. Cijfers zijn moeilijk te vergelijken en het werk wordt overal opnieuw gedaan.</p></div>
+          <div><small>Met de regiokaart</small><p>Eén open basis. Wat een regio verbetert of toevoegt, komt bij alle anderen terecht. En de cijfers zijn naast elkaar te leggen.</p></div>
+        </div>
+        <ul class="belofte">
+          <li>Gratis, nu en later</li>
+          <li>Open source onder de Europese overheidslicentie EUPL-1.2</li>
+          <li>Van en voor de overheid: verbeteringen blijven open</li>
+        </ul>
+      </div>
+      <svg class="netwerk" viewBox="0 0 420 400" role="img" aria-label="Netwerk van regio's en gemeenten rond één gedeelde regiokaart">
+        <defs><radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ed56c2" stop-opacity=".55"/><stop offset="1" stop-color="#ed56c2" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="210" cy="200" r="150" fill="url(#gl)"/>
+        <g stroke="#f6a9df" stroke-opacity=".55" stroke-width="1.5" fill="none">
+          <circle cx="210" cy="200" r="120" stroke-dasharray="3 6"/>
+          <path d="M210 200L210 62M210 200L330 130M210 200L345 255M210 200L245 335M210 200L100 330M210 200L72 220M210 200L95 95"/>
+          <path d="M210 62L330 130L345 255L245 335L100 330L72 220L95 95Z" stroke-opacity=".25"/>
+        </g>
+        <g font-family="Barlow, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#fbeef9" text-anchor="middle">
+          <g><circle cx="210" cy="62" r="18" fill="#fbf2ee"/><text x="210" y="34">Midden-Holland</text></g>
+          <g><circle cx="330" cy="130" r="14" fill="#f6a9df"/><text x="330" y="104">Regio</text></g>
+          <g><circle cx="345" cy="255" r="12" fill="#f6a9df"/><text x="345" y="283">Gemeente</text></g>
+          <g><circle cx="245" cy="335" r="14" fill="#f6a9df"/><text x="245" y="365">Regio</text></g>
+          <g><circle cx="100" cy="330" r="12" fill="#f6a9df"/><text x="100" y="360">Gemeente</text></g>
+          <g><circle cx="72" cy="220" r="14" fill="#f6a9df"/><text x="72" y="248">Regio</text></g>
+          <g><circle cx="95" cy="95" r="11" fill="#f6a9df" stroke="#fbeef9" stroke-dasharray="3 3"/><text x="95" y="72">Jij?</text></g>
+        </g>
+        <g><circle cx="210" cy="200" r="48" fill="#fbf2ee"/><path d="M190 190l12-7 14 7 12-7v30l-12 7-14-7-12 7z" fill="none" stroke="#5b0065" stroke-width="3" stroke-linejoin="round"/><path d="M202 183v30M216 190v30" stroke="#5b0065" stroke-width="3"/><text x="210" y="270" text-anchor="middle" font-family="'Barlow Semi Condensed', Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Eén gedeelde kaart</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="stappen" class="rand">
+    <div class="kolom">
+      <div class="lees">
+        <p class="kicker">Kopieer deze kaart</p>
+        <h2>In vijf stappen een kaart voor jouw gebied</h2>
+        <p>Je hoeft geen ontwikkelaar te zijn. De kaart is gebouwd met Claude Code, een AI-assistent die de code leest en de stappen voor je uitvoert. De volledige uitleg staat in het bestand <code>CLAUDE.md</code> in de repository.</p>
+      </div>
+      <ol class="stappen">
+        <li><div><h3>Maak een kopie op GitHub</h3><p>Maak een gratis account op GitHub en kies op de pagina van de regiokaart voor <b>Fork</b>. Je hebt dan je eigen versie, die je helemaal zelf beheert.</p></div></li>
+        <li><div><h3>Vul je gebied in <span class="status">In ontwikkeling</span></h3><p>Naam, gemeenten en provincie van jouw regio of gemeente. We bouwen de kaart nu om zodat dat in één bestand kan. Tot die tijd regelt Claude Code dit met de uitleg in <code>CLAUDE.md</code>.</p></div></li>
+        <li><div><h3>Haal de data op</h3><p>De scripts halen de open data voor jouw gebied op bij CBS, PDOK, RIVM en de andere bronnen. Ze rekenen gemeente- en regiocijfers met dezelfde regels uit.</p></div></li>
+        <li><div><h3>Bouw en controleer</h3><p>Eén opdracht maakt het kaartbestand. De tests en de datacheck laten zien of de cijfers kloppen met de officiële gemeentecijfers.</p></div></li>
+        <li><div><h3>Zet hem online</h3><p>Zet GitHub Pages aan en je kaart staat op een eigen webadres, gratis. Een eigen domein van je organisatie koppelen kan later.</p></div></li>
+      </ol>
+      <div class="anders"><p><b>Wat is anders per gebied?</b> Sommige onderdelen gaan over Midden-Holland of Zuid-Holland: de regionale agenda, de overlegtafels, kaartverhalen met lokale feiten en de lagen van de provincie Zuid-Holland. Die verdwijnen vanzelf als er voor jouw gebied geen gegevens zijn, en je kunt ze vervangen door je eigen.</p></div>
+      <div class="knoppen"><a class="knop" href="https://github.com/alecaristotelisburger-svg/regiokaart">Kopieer deze kaart op GitHub <span aria-hidden="true">→</span></a><a class="knop licht" href="https://github.com/alecaristotelisburger-svg/regiokaart/blob/main/CLAUDE.md">Lees de uitleg</a></div>
+    </div>
+  </section>
+
+  <section class="licentie rand">
+    <div class="kolom">
+      <p class="kicker">Licentie en voorwaarden</p>
+      <h2>Vrij te gebruiken, onder één afspraak</h2>
+      <div class="twee">
+        <div>
+          <p>De code valt onder de <b>European Union Public Licence 1.2</b> (EUPL-1.2), de licentie die de Europese Commissie en de Nederlandse overheid aanraden voor publieke code.</p>
+          <ul><li>Je mag de kaart gratis gebruiken, kopiëren en aanpassen.</li><li>Deel je een aangepaste versie, dan blijft die ook open.</li><li>Laat de vermelding van de licentie en de makers staan.</li></ul>
+        </div>
+        <div>
+          <ul><li>Het logo en de naam van Regio Midden-Holland vallen er niet onder: zet je eigen logo en naam erin.</li><li>De data houdt de licentie van de bronhouder, zoals CC BY 4.0 voor het CBS en ODbL voor OpenStreetMap.</li></ul>
+          <p><a href="https://github.com/alecaristotelisburger-svg/regiokaart/blob/main/LICENTIES.md">Alle licenties op een rij</a> · <a href="https://github.com/alecaristotelisburger-svg/regiokaart/blob/main/LICENSE">Volledige tekst EUPL-1.2</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="rand">
+    <div class="kolom lees" style="max-width:820px">
+      <p class="kicker">Doe mee</p>
+      <h2>Ga je ermee aan de slag? Laat het ons weten</h2>
+      <p>We horen graag van regio's en gemeenten die de kaart willen gebruiken. Om te helpen bij de start, om ervaringen te delen en om verbeteringen terug te laten komen bij iedereen.</p>
+      <div class="contact-kaart">
+        <div class="avatar" aria-hidden="true">AB</div>
+        <div>
+          <h3>Alec Burger</h3>
+          <p class="rol">Initiatiefnemer · Regio Midden-Holland</p>
+          <span class="mail" id="mail">aburger@regiomiddenholland.nl</span><button class="kopie" type="button" id="kopieer">Kopieer</button>
+        </div>
+        <a class="knop" href="mailto:aburger@regiomiddenholland.nl?subject=Regiokaart%20kopi%C3%ABren">Stuur een mail</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rand">
+  <div class="kolom">
+    <span>Regiokaart · Regio Midden-Holland · open source onder EUPL-1.2</span>
+    <span><a href="regiokaart-midden-holland.html">Naar de kaart</a> · <a href="https://github.com/alecaristotelisburger-svg/regiokaart">GitHub</a> · <a href="rapporten/datakwaliteit.html">Datacheck</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('kopieer').addEventListener('click', async e => {
+    const b = e.currentTarget, t = document.getElementById('mail').textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Geselecteerd'; }
+    setTimeout(() => b.textContent = 'Kopieer', 2000);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+publiccodeYmlVersion: "0.4"
+name: Regiokaart Midden-Holland
+url: "https://github.com/alecaristotelisburger-svg/regiokaart"
+landingURL: "https://alecaristotelisburger-svg.github.io/regiokaart/kopieer.html"
+releaseDate: "2026-12-16"
+platforms:
+  - web
+categories:
+  - data-visualization
+  - geographic-information-systems
+  - knowledge-management
+developmentStatus: beta
+softwareType: standalone/web
+description:
+  nl:
+    localisedName: Regiokaart
+    shortDescription: >-
+      Interactieve kaart en kennisbank met open data per buurt, gemeente en regio.
+      Te kopiëren voor elke regio of gemeente.
+    longDescription: >-
+      De regiokaart zet open data van onder meer CBS, PDOK, RIVM, GGD, de
+      Klimaateffectatlas en de provincie op één kaart, per buurt, gemeente en
+      regio, met vergelijkingen met provincie en Nederland. Naast de kaart zijn
+      er gemeentepagina's, een vergelijker, brede welvaart, kaartverhalen,
+      voorzieningen per kern en een rekenhulp voor de kosten van bodemdaling.
+      Het resultaat is één zelfstandig HTML-bestand: geen server, geen
+      licentiekosten. De gedachte is die van Govroam: één gedeelde basis voor
+      data en datavisualisatie die elke regio of gemeente kan gebruiken,
+      aanvullen en verbeteren.
+    features:
+      - Kaart met meer dan 130 thema's per buurt
+      - Vergelijken van gemeenten, regio, provincie en Nederland
+      - Brede welvaart en CBS-monitor
+      - Kaartverhalen
+      - Downloads als PDF, PNG en CSV
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Regio Midden-Holland
+  repoOwner: Regio Midden-Holland
+maintenance:
+  type: internal
+  contacts:
+    - name: Alec Burger
+      email: aburger@regiomiddenholland.nl
+      affiliation: Regio Midden-Holland
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - nl
