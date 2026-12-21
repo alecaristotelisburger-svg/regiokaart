@@ -31,7 +31,7 @@
      Code die schermposities (getBoundingClientRect, clientX) met CSS-maten mengt, deelt door zf(). */
   @media (min-width:761px){ html{zoom:.8}
     /* 3D (MapLibre) rekent muisposities zonder zoom: daar weer op 100%; in de nieuwe huisstijl begint hij naast de menubalk */
-    #d3{zoom:1.25} body.nieuw #d3{left:calc(var(--rail) * .8)} }
+    #d3,#sc{zoom:1.25} body.nieuw #d3{left:calc(var(--rail) * .8)} }
   @media print{ html{zoom:1} }
   #app{display:flex;height:100%}
   #map{flex:1;height:100%;background:#f4eeeb}
@@ -970,6 +970,44 @@
   .d3-knop:hover,.d3-knop.aan{background:var(--accent);color:#fff;border-color:var(--accent)}
   .d3-balk .tk-knop{margin-left:auto;font-size:20px;width:36px;height:36px}
   #d3Kaart{flex:1;position:relative}
+  /* ---------- geheime laag SimRegio (typ 'simcity') ---------- */
+  #sc{position:fixed;inset:0;z-index:3000;background:#7fb4d8;font-family:"Barlow Semi Condensed",Barlow,sans-serif;color:#1d1b16;overflow:hidden}
+  #sc[hidden]{display:none}
+  #scKaart{position:absolute;inset:0}
+  .sc-paneel{position:absolute;background:#d6d0c2;border:2px solid;border-color:#f7f3ea #7d7564 #7d7564 #f7f3ea;box-shadow:0 0 0 1px #3a352c,0 8px 24px rgba(0,0,0,.35);z-index:3}
+  .sc-kop{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 10px}
+  .sc-logo{width:38px;height:38px;display:grid;place-items:center;background:#2e7d32;color:#fff;font:800 22px "Barlow Semi Condensed",sans-serif;transform:rotate(45deg);border:2px solid;border-color:#7bc67e #124d16 #124d16 #7bc67e}
+  .sc-logo span{transform:rotate(-45deg)}
+  .sc-kop h2{margin:0;font:800 22px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.02em}
+  .sc-kop p{margin:2px 0 0;font:600 12.5px Barlow,sans-serif;color:#4a4436}
+  .sc-dicht{position:absolute;top:14px;right:14px;width:40px;height:40px;font:800 20px Barlow,sans-serif;cursor:pointer;z-index:4;background:#d6d0c2;border:2px solid;border-color:#f7f3ea #7d7564 #7d7564 #f7f3ea;box-shadow:0 0 0 1px #3a352c}
+  .sc-dicht:active,.sc-knop:active,.sc-knop.aan{border-color:#7d7564 #f7f3ea #f7f3ea #7d7564;background:#c4bdad}
+  .sc-bedien{left:14px;bottom:14px;width:330px;padding:12px 14px 12px}
+  .sc-bedien h3{margin:10px 0 4px;font:800 13px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4a4436}
+  .sc-bedien h3:first-child{margin-top:0}
+  .sc-rij{display:flex;align-items:center;gap:8px}
+  .sc-rij input[type=range]{flex:1;accent-color:#2e7d32}
+  .sc-waarde{min-width:84px;text-align:right;font:800 16px "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+  .sc-stat{margin:4px 0 0;font:600 12.5px Barlow,sans-serif;color:#2b2720;min-height:18px}
+  .sc-stat b{color:#0d47a1}
+  .sc-noot{margin:5px 0 0;font:500 11.5px/1.35 Barlow,sans-serif;color:#5a5345}
+  .sc-knop{font:700 13px Barlow,sans-serif;padding:5px 10px;cursor:pointer;background:#d6d0c2;border:2px solid;border-color:#f7f3ea #7d7564 #7d7564 #f7f3ea;box-shadow:0 0 0 1px #3a352c;color:#1d1b16}
+  .sc-vinkjes{display:flex;flex-wrap:wrap;gap:4px 12px;font:600 13px Barlow,sans-serif}
+  .sc-vinkjes label{display:flex;align-items:center;gap:5px;cursor:pointer}
+  .sc-vinkjes input{accent-color:#2e7d32}
+  .sc-bedien select{font:600 13px Barlow,sans-serif;padding:4px 6px;background:#f2eee5;border:2px solid;border-color:#7d7564 #f7f3ea #f7f3ea #7d7564;flex:1}
+  #scLaden{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:rgba(127,180,216,.55)}
+  #scLaden[hidden]{display:none}
+  #scLaden div{padding:16px 22px;font:700 17px "Barlow Semi Condensed",sans-serif;text-align:center}
+  #scLaden i{display:block;height:10px;margin-top:10px;background:#f2eee5;border:2px solid;border-color:#7d7564 #f7f3ea #f7f3ea #7d7564}
+  #scLaden i b{display:block;height:100%;width:0;background:#2e7d32;transition:width .2s}
+  #sc .maplibregl-ctrl-bottom-right{bottom:34px;right:6px}
+  .sc-bron{position:absolute;right:14px;bottom:10px;z-index:3;font:500 11px Barlow,sans-serif;color:#1d1b16;background:rgba(246,242,233,.8);padding:3px 8px}
+  .sc-pop .maplibregl-popup-content{background:#f6f2e9;border:2px solid #3a352c;border-radius:0;padding:6px 9px;font:600 12.5px Barlow,sans-serif;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .sc-pop .maplibregl-popup-tip{display:none}
+  #sc.nacht .sc-bron{background:rgba(30,30,50,.7);color:#eee}
+  @media (max-width:760px){ .sc-bedien{left:8px;right:8px;width:auto;bottom:8px;max-height:46vh;overflow:auto} .sc-kop{top:8px;left:8px} .sc-dicht{top:8px;right:8px} .sc-kop p{display:none} }
+
   #d3Leg{position:absolute;left:20px;bottom:24px;z-index:3;background:rgba(255,255,255,.95);border-radius:10px;box-shadow:0 2px 10px rgba(40,0,50,.15);padding:10px 12px;font-size:12px;max-width:250px}
   .d3-lt{font:700 13px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--accent);margin-bottom:5px}
   .d3-lr{display:flex;align-items:center;gap:7px;line-height:1.65}
@@ -1389,6 +1427,26 @@
       <label><input type="checkbox" id="d3Bg" checked>Achtergrondkaart</label>
       <button type="button" class="tk-knop" id="d3Sluit" title="Sluiten (Esc)" aria-label="3D sluiten">✕</button></div>
     <div id="d3Kaart"><div id="d3Leg"></div><div class="d3-tip">Slepen = schuiven · rechtermuisknop of Ctrl + slepen = draaien en kantelen · scrollen = zoomen</div><div id="d3Melding" hidden></div></div>
+  </div>
+  <div id="sc" role="dialog" aria-labelledby="scTitel" hidden>
+    <div id="scKaart"></div>
+    <div class="sc-paneel sc-kop"><div class="sc-logo" aria-hidden="true"><span>R</span></div><div><h2 id="scTitel">SimRegio Midden-Holland</h2><p>Geheime laag · elk gebouw op echte hoogte</p></div></div>
+    <button type="button" class="sc-dicht" id="scDicht" title="Sluiten (Esc)" aria-label="SimRegio sluiten">✕</button>
+    <div class="sc-paneel sc-bedien">
+      <h3>Waterstand</h3>
+      <div class="sc-rij"><input type="range" id="scWater" min="-7" max="6" step="0.1" value="-7" aria-label="Waterstand in meter ten opzichte van NAP"><span class="sc-waarde" id="scWaterW">uit</span></div>
+      <p class="sc-stat" id="scWaterStat" aria-live="polite"></p>
+      <label class="sc-vinkjes" style="margin-top:4px"><input type="checkbox" id="scDijken" checked> Dijken houden het water tegen</label>
+      <h3>Tijd</h3>
+      <div class="sc-rij"><input type="range" id="scTijd" min="0" max="24" step="0.25" value="14" aria-label="Tijd van de dag"><span class="sc-waarde" id="scTijdW">14:00</span><button type="button" class="sc-knop" id="scSpeel" aria-pressed="false" title="Laat de dag lopen">▶</button></div>
+      <h3>Laten zien</h3>
+      <div class="sc-vinkjes"><label><input type="checkbox" id="scGebouwen" checked> Gebouwen</label><label><input type="checkbox" id="scBomen" checked> Bomen</label><label><input type="checkbox" id="scWallen" checked> Dijken</label><label><input type="checkbox" id="scMasten" checked> Hoogspanning</label></div>
+      <h3>Vliegen</h3>
+      <div class="sc-rij"><select id="scNaar" aria-label="Vlieg naar"></select><button type="button" class="sc-knop" id="scDraai" aria-pressed="false">Rondje</button></div>
+      <p class="sc-noot" id="scNoot">Ruwe schatting voor de lol, geen overstromingsberekening: maaiveld per 25 m (AHN), water komt binnen via Lek, Hollandse IJssel en Oude Rijn.</p>
+    </div>
+    <div class="sc-bron">3D BAG (TU Delft, CC BY 4.0) · AHN · waterschappen · Kadaster/PDOK</div>
+    <div id="scLaden"><div class="sc-paneel" style="position:static"><span id="scLadenT">De regio wordt gebouwd…</span><i><b id="scLadenB"></b></i></div></div>
   </div>
   <div id="nkBezig" hidden>Kaart wordt gemaakt…</div>
   <div id="tour" role="dialog" aria-labelledby="tourT" aria-live="polite" hidden>
@@ -4493,6 +4551,236 @@ $('d3Schuin').addEventListener('click', ()=>{ d3ZetDraai(false); d3Camera('schui
 $('d3Boven').addEventListener('click', ()=>{ d3ZetDraai(false); d3Camera('boven'); });
 $('d3Bg').addEventListener('change', e=>d3Achtergrond(e.target.checked));
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('d3').hidden && !window.presActief) sluit3D(); });
+
+/* ---------- Geheime laag: SimRegio (typ 'simcity' ergens op de kaart) ----------
+   Elk gebouw uit de 3D BAG op echte hoogte, bomen in de bossen (BRT), dijken als wallen, en een waterstand die via
+   Lek, Hollandse IJssel en Oude Rijn binnenkomt (maaiveld AHN per 25 m). Data in data/simcity/ (scripts/simcity.py),
+   pas opgehaald als de laag opengaat; werkt dus alleen op de website, niet in de claude.ai-artifact. */
+let scKaart=null, scMeta=null, scGeb=null, scDem=null, scVloedTimer=0, scSpeelRaf=0, scDraaiRaf=0, scPop=null, scBoomTimer=0;
+let scToets='';
+document.addEventListener('keydown', e=>{
+  const el=e.target; if(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+  if(e.key.length!==1) return;
+  scToets=(scToets+e.key.toLowerCase()).slice(-7);
+  if(scToets==='simcity'){ scToets=''; openSim(); }
+});
+// RD (EPSG:28992) naar WGS84, benadering van Schreutelkamp en Strang van Hees (± 1 m)
+function rdNaarWgs(x, y){
+  const dX=(x-155000)*1e-5, dY=(y-463000)*1e-5, X2=dX*dX, Y2=dY*dY;
+  const n=3235.65389*dY-32.58297*X2-0.2475*Y2-0.84978*X2*dY-0.0655*Y2*dY-0.01709*X2*Y2-0.00738*dX+0.0053*X2*X2-0.00039*X2*Y2*dY+0.00033*X2*X2*dY-0.00012*dX*dY;
+  const o=5260.52916*dX+105.94684*dX*dY+2.45656*dX*Y2-0.81885*X2*dX+0.05594*dX*Y2*dY-0.05607*X2*dX*dY+0.01199*dY-0.00256*X2*dX*Y2+0.00128*dX*Y2*Y2+0.00022*Y2-0.00022*X2+0.00026*X2*X2*dX;
+  return [5.38720621+o/3600, 52.15517440+n/3600];
+}
+// kleuren: SimCity-achtig, per hoogteklasse een paar tinten (k = 0..11)
+const SC_DAG = ['#e9c88a','#dba878','#f2dcae','#cf9468','#e5b98f','#a9cde8','#c3dcef','#dfe7ec','#9fc0d6','#f4f4f2','#86b8d8','#6d97b8'];
+const SC_NACHT=['#3b3a52','#ffd760','#34334a','#ffcc55','#403d58','#2f3b58','#fff0a0','#34405c','#ffe27a','#3a4766','#fff3b0','#2c3654'];
+function scKleur(f){ // f = 0 (dag) .. 1 (nacht)
+  const m=['match',['get','k']]; for(let i=0;i<12;i++) m.push(i, scMeng(SC_DAG[i], SC_NACHT[i], f)); m.push('#ccc'); return m;
+}
+function scMeng(a,b,f){ const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const A=p(a),B=p(b);
+  return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*f).toString(16).padStart(2,'0')).join(''); }
+function scLaden(t, frac){ $('scLadenT').textContent=t; $('scLadenB').style.width=Math.round(frac*100)+'%'; }
+async function scData(){
+  scLaden('Gebouwen ophalen…', .05);
+  const [meta, bin, dijken, png] = await Promise.all([
+    fetch('data/simcity/meta.json').then(r=>{ if(!r.ok) throw new Error('meta'); return r.json(); }),
+    fetch('data/simcity/gebouwen.bin').then(r=>{ if(!r.ok) throw new Error('gebouwen'); return r.arrayBuffer(); }),
+    fetch('data/simcity/dijken.json').then(r=>r.json()),
+    new Promise((ok,nee)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=nee; im.src='data/simcity/maaiveld.png'; })]);
+  scMeta=meta; scLaden('Gebouwen neerzetten…', .35); await new Promise(r=>setTimeout(r,30));
+  // gebouwen uitpakken (zie scripts/simcity.py)
+  const v=new DataView(bin), u8=new Uint8Array(bin), [X0,Y0]=meta.oorsprong, M=meta.maaiveld;
+  const feats=[], cellen=[]; let p=0, i=0;
+  const leb=()=>{ let r=0, s=0, b; do{ b=u8[p++]; r|=(b&0x7f)<<s; s+=7; }while(b&0x80); return (r>>>1)^-(r&1); };
+  while(p<u8.length){
+    const n=v.getUint8(p), h=v.getUint16(p+1,true)/10, mv=(v.getUint16(p+3,true)-200)/10; let x=v.getUint16(p+5,true), y=v.getUint16(p+7,true); p+=9;
+    const ring=[rdNaarWgs(x/2+X0, y/2+Y0)]; let sx=x, sy=y;
+    for(let j=1;j<n;j++){ x+=leb(); y+=leb(); sx+=x; sy+=y; ring.push(rdNaarWgs(x/2+X0, y/2+Y0)); }
+    ring.push(ring[0]);
+    const cx=sx/n/2+X0, cy=sy/n/2+Y0, r=Math.floor((M.linksboven[1]-cy)/M.cel), c=Math.floor((cx-M.linksboven[0])/M.cel);
+    cellen.push(r*M.b+c);
+    const klas = h<8 ? 0 : h<20 ? 5 : 9, var_ = klas===0 ? 5 : klas===5 ? 4 : 3;
+    feats.push({type:'Feature', geometry:{type:'Polygon', coordinates:[ring]}, properties:{h, mv, k: klas + ((i*2654435761)>>>0)%var_, i}});
+    i++;
+  }
+  scGeb={type:'FeatureCollection', features:feats, cellen};
+  // maaiveld uitlezen
+  const cv=document.createElement('canvas'); cv.width=M.b; cv.height=M.h; const cx=cv.getContext('2d', {willReadFrequently:true}); cx.drawImage(png,0,0);
+  const px=cx.getImageData(0,0,M.b,M.h).data, dem=new Uint8Array(M.b*M.h); for(let k=0;k<dem.length;k++) dem[k]=px[k*4];
+  scDem=dem;
+  scLaden('Dijken en water…', .7);
+  return dijken;
+}
+async function openSim(){
+  if(MOBIEL && !window.maplibregl){ /* ook op de telefoon, als het lukt */ }
+  $('sc').hidden=false; document.body.classList.add('sc-open');
+  if(scKaart){ scKaart.resize(); return; }
+  $('scLaden').hidden=false;
+  let dijken;
+  try{ await d3Laad(); dijken=await scData(); }
+  catch(e){ scLaden('SimRegio werkt alleen op de website (de gegevens konden niet worden geladen).', 0); return; }
+  const gl=document.createElement('canvas'); if(!(gl.getContext('webgl2')||gl.getContext('webgl'))){ scLaden('Deze computer kan geen 3D tonen (WebGL).', 0); return; }
+  const R=REGIO_GRENS;
+  // achtergrond in SimCity-kleuren: gras, blauw water, grijze wegen
+  const bg = DATA.regiostijl.layers.filter(l=>!['straatnamen','Gebouw'].includes(l.id)).map(l=>{
+    const q=JSON.parse(JSON.stringify(l)); q.id='bg-'+l.id; q.paint=q.paint||{};
+    const sl=l['source-layer'];
+    if(l.type==='background') q.paint={'background-color':'#7cb85a'};
+    else if(sl==='nederland') q.paint={'fill-color':'#86c062'};
+    else if(sl==='waterdeelvlak') q.paint={'fill-color':'#3d8fe0'};
+    else if(sl==='terreinvlak') q.paint={'fill-color':['match',['get','vistext'],'bos','#3f8a3c','bos: dras, moeras, riet','#4c9440','grasland: dras, moeras, riet','#9cc56a','#8cc463']};
+    else if(sl==='wegdeelvlak') q.paint={'fill-color':'#8b8b86'};
+    else if(sl==='wegdeellijn'){ if(l.id.includes('contour')) q.paint={...q.paint, 'line-color':'#5f5f5a'}; else q.paint={...q.paint, 'line-color':['match',['get','vistext'],['autosnelweg','autosnelweg op brug','autosnelweg oprit/afrit'],'#5d5d5d',['hoofdweg','regionale weg','hoofdweg op brug','regionale weg op brug'],'#7a7a76','#9c9c96']}; }
+    else if(sl==='spoorbaandeellijn') q.paint={...q.paint, 'line-color':'#6b4b3a'};
+    else if(sl==='registratiefgebiedlijn') q.layout={...(q.layout||{}), visibility:'none'};
+    return q; });
+  const M=scMeta.maaiveld;
+  scKaart = new maplibregl.Map({container:'scKaart', attributionControl:false, maxPitch:80, antialias:true,
+    bounds:[[R.getWest(),R.getSouth()],[R.getEast(),R.getNorth()]], fitBoundsOptions:{padding:40},
+    style:{version:8, glyphs:DATA.regiostijl.glyphs, sources:{...DATA.regiostijl.sources,
+      geb:{type:'geojson', data:scGeb, buffer:16, tolerance:0.2},
+      dijk:{type:'geojson', data:dijken},
+      boom:{type:'geojson', data:{type:'FeatureCollection', features:[]}},
+      mast:{type:'geojson', data:{type:'FeatureCollection', features:[]}},
+      vloed:{type:'image', url:scVloedBeeld(-99), coordinates:M.hoeken}},
+      layers:[...bg,
+        {id:'vloed', type:'raster', source:'vloed', paint:{'raster-opacity':0.82, 'raster-fade-duration':0, 'raster-resampling':'nearest'}},
+        {id:'dijk', type:'fill-extrusion', source:'dijk', paint:{'fill-extrusion-color':'#6f9a3e', 'fill-extrusion-height':['match',['get','c'],'primair',5,'regionaal',3,1.6], 'fill-extrusion-opacity':1}},
+        {id:'stam', type:'fill-extrusion', source:'boom', minzoom:12.5, filter:['==',['get','d'],'stam'], paint:{'fill-extrusion-color':'#6b4a2b','fill-extrusion-height':['get','h'],'fill-extrusion-base':0}},
+        {id:'kruin', type:'fill-extrusion', source:'boom', minzoom:12.5, filter:['==',['get','d'],'kruin'], paint:{'fill-extrusion-color':['match',['%',['get','r'],3],0,'#2f7d32',1,'#3b8f3a','#2a6e2e'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b']}},
+        {id:'mast', type:'fill-extrusion', source:'mast', minzoom:12, paint:{'fill-extrusion-color':'#9aa0a6','fill-extrusion-height':38}},
+        {id:'geb', type:'fill-extrusion', source:'geb', paint:{'fill-extrusion-color':scKleur(0), 'fill-extrusion-height':['get','h'], 'fill-extrusion-base':0, 'fill-extrusion-opacity':1, 'fill-extrusion-vertical-gradient':true}},
+      ]}});
+  scKaart.addControl(new maplibregl.NavigationControl({visualizePitch:true}), 'bottom-right');
+  scKaart.on('error', ()=>{});
+  // start zodra de stijl er is ('load' kan uitblijven als achtergrondtegels niet laden)
+  let scKlaar=false; const scStart=()=>{ if(scKlaar || !scKaart.isStyleLoaded()) return; scKlaar=true;
+    scKaart.easeTo({pitch:55, bearing:-20, zoom:scKaart.getZoom()+0.6, duration:0});
+    scZetTijd(+$('scTijd').value); scZetWater(+$('scWater').value); scLaden('', 1); setTimeout(()=>{ $('scLaden').hidden=true; }, 250);
+    scBomen(); };
+  scKaart.on('load', scStart); scKaart.on('idle', scStart);
+  const scWacht=setInterval(()=>{ if(scKlaar) clearInterval(scWacht); else scStart(); }, 300);
+  scKaart.on('moveend', ()=>{ clearTimeout(scBoomTimer); scBoomTimer=setTimeout(scBomen, 250); });
+  scKaart.on('sourcedata', e=>{ if(e.sourceId==='brt' && e.isSourceLoaded){ clearTimeout(scBoomTimer); scBoomTimer=setTimeout(scBomen, 400); } });
+  scPop = new maplibregl.Popup({closeButton:false, closeOnClick:false, className:'sc-pop', offset:10});
+  scKaart.on('mousemove','geb', e=>{ const p=e.features[0].properties;
+    scPop.setLngLat(e.lngLat).setHTML(`Gebouw · ${nl1.format(p.h)} m hoog<br>staat op ${nl1.format(Math.abs(p.mv))} m ${p.mv<0?'onder':'boven'} NAP`).addTo(scKaart); });
+  scKaart.on('mouseleave','geb', ()=>scPop.remove());
+  scKaart.on('mousemove','dijk', e=>{ const p=e.features[0].properties;
+    scPop.setLngLat(e.lngLat).setHTML(`${esc(p.n||'Dijk')}<br>${p.c} · kruin ± ${nl1.format(p.k)} m NAP`).addTo(scKaart); });
+  scKaart.on('mouseleave','dijk', ()=>scPop.remove());
+  for(const ev of ['mousedown','touchstart','wheel']) scKaart.getCanvasContainer().addEventListener(ev, ()=>scZetDraai(false), {passive:true});
+}
+// bomen en hoogspanningsmasten: gemaakt uit de bossen en masten in de BRT-tegels die in beeld zijn
+function scBomen(){
+  if(!scKaart || scKaart.getZoom()<12.5){ if(scKaart && scKaart.getSource('boom')) scKaart.getSource('boom').setData({type:'FeatureCollection', features:[]}); return; }
+  const b=scKaart.getBounds(), uit=[], gezien=new Set();
+  const vierkant=(lon,lat,m)=>{ const dl=m/111320/Math.cos(lat*Math.PI/180), db=m/111320; return [[[lon-dl,lat-db],[lon+dl,lat-db],[lon+dl,lat+db],[lon-dl,lat+db],[lon-dl,lat-db]]]; };
+  const binnen=(pt,ring)=>{ let c=false; for(let i=0,j=ring.length-1;i<ring.length;j=i++){ const [xi,yi]=ring[i],[xj,yj]=ring[j]; if((yi>pt[1])!==(yj>pt[1]) && pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi) c=!c; } return c; };
+  let n=0;
+  for(const f of scKaart.querySourceFeatures('brt',{sourceLayer:'terreinvlak', filter:['in',['get','vistext'],['literal',['bos','bos: dras, moeras, riet']]]})){
+    const id=f.properties.objectid+':'+JSON.stringify(f.geometry.coordinates[0]?.[0]); if(gezien.has(id)) continue; gezien.add(id);
+    const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[];
+    for(const poly of polys){ const ring=poly[0]; let x0=180,x1=-180,y0=90,y1=-90; for(const [x,y] of ring){ x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y); }
+      if(x1<b.getWest()||x0>b.getEast()||y1<b.getSouth()||y0>b.getNorth()) continue;
+      const opp=(x1-x0)*111320*Math.cos(y0*Math.PI/180)*(y1-y0)*111320, aantal=Math.min(400, Math.max(1, Math.round(opp/220)));
+      let s=(f.properties.objectid||1)*9301+49297;
+      const rnd=()=>{ s=(s*9301+49297)%233280; return s/233280; };
+      for(let k=0;k<aantal*2 && n<9000;k++){ const pt=[x0+rnd()*(x1-x0), y0+rnd()*(y1-y0)]; if(!binnen(pt,ring)) continue;
+        const h=8+rnd()*7, r=Math.floor(rnd()*30);
+        uit.push({type:'Feature', geometry:{type:'Polygon', coordinates:vierkant(pt[0],pt[1],0.6)}, properties:{d:'stam', h:h*0.45}});
+        uit.push({type:'Feature', geometry:{type:'Polygon', coordinates:vierkant(pt[0],pt[1],2.2+rnd()*1.2)}, properties:{d:'kruin', b:h*0.35, h, r}});
+        n++; }
+    }
+  }
+  scKaart.getSource('boom').setData({type:'FeatureCollection', features:uit});
+  const masten=[]; for(const f of scKaart.querySourceFeatures('brt',{sourceLayer:'inrichtingselementpunt', filter:['==',['get','vistext'],'hoogspanningsmast']})){
+    const [lon,lat]=f.geometry.coordinates; masten.push({type:'Feature', geometry:{type:'Polygon', coordinates:vierkant(lon,lat,2.5)}, properties:{}}); }
+  scKaart.getSource('mast').setData({type:'FeatureCollection', features:masten});
+}
+// water: vanaf de rivieren (code 253) alle cellen lager dan het water; 254 = buiten de regio, 255 = water/gebouw zonder meting
+function scVloed(niveau){
+  const M=scMeta.maaiveld, W=M.b, H=M.h, dem=scDem, grens=Math.round((niveau+10)*10), nat=new Uint8Array(W*H);
+  if(niveau<=-7) return nat;
+  const dijken=$('scDijken').checked, rij=new Int32Array(W*H); let kop=0, staart=0;
+  if(!dijken){ for(let k=0;k<dem.length;k++){ const d=dem[k]; if(d<grens || d===253) nat[k]=1; } return nat; }
+  for(let k=0;k<dem.length;k++) if(dem[k]===253){ nat[k]=1; rij[staart++]=k; }
+  while(kop<staart){ const k=rij[kop++], r=(k/W)|0, c=k-r*W;
+    const buren=[c>0?k-1:-1, c<W-1?k+1:-1, r>0?k-W:-1, r<H-1?k+W:-1];
+    for(const q of buren){ if(q<0||nat[q]) continue; const d=dem[q]; if(d===254) continue; if(d<grens || d===255 || d===253){ nat[q]=1; rij[staart++]=q; } } }
+  return nat;
+}
+function scVloedBeeld(niveau, nat){
+  const M=scMeta.maaiveld, cv=document.createElement('canvas'); cv.width=M.b; cv.height=M.h;
+  if(niveau>-7 && nat){ const cx=cv.getContext('2d'), im=cx.createImageData(M.b,M.h), d=im.data;
+    for(let k=0;k<nat.length;k++) if(nat[k] && scDem[k]!==253){ const diep=scDem[k]===255 ? .5 : Math.min(1,Math.max(0,(niveau-(scDem[k]/10-10))/6));
+      d[k*4]=30-diep*20; d[k*4+1]=110-diep*60; d[k*4+2]=215-diep*40; d[k*4+3]=200; }
+    cx.putImageData(im,0,0); }
+  return cv.toDataURL();
+}
+function scZetWater(niveau){
+  $('scWaterW').textContent = niveau<=-7 ? 'uit' : (niveau>0?'+':niveau<0?'−':'')+nl1.format(Math.abs(niveau))+' m NAP';
+  if(!scKaart || !scMeta) return;
+  clearTimeout(scVloedTimer);
+  scVloedTimer=setTimeout(()=>{
+    const nat=scVloed(niveau);
+    scKaart.getSource('vloed').updateImage({url:scVloedBeeld(niveau, nat), coordinates:scMeta.maaiveld.hoeken});
+    if(niveau<=-7){ $('scWaterStat').textContent='Schuif naar rechts en kijk welke polders vollopen.'; return; }
+    let natG=0; for(const c of scGeb.cellen) if(c>=0 && c<nat.length && nat[c]) natG++;
+    let natC=0, land=0; for(let k=0;k<nat.length;k++){ const d=scDem[k]; if(d===254||d===253) continue; land++; if(nat[k]) natC++; }
+    $('scWaterStat').innerHTML=`<b>${nl0.format(Math.round(natC/land*100))}%</b> van de regio onder water · <b>${nl0.format(natG)}</b> van ${nl0.format(scGeb.features.length)} gebouwen nat`;
+  }, 60);
+}
+function scZetTijd(t){
+  const uur=Math.floor(t), min=Math.round((t-uur)*60); $('scTijdW').textContent=`${String(uur%24).padStart(2,'0')}:${String(min).padStart(2,'0')}`;
+  if(!scKaart || !scKaart.getLayer('geb')) return;
+  // zon: op om 7, onder om 19; nacht = 1
+  const zon=Math.sin(Math.max(0,Math.min(1,(t-6.5)/13))*Math.PI), nacht=Math.max(0,Math.min(1,(0.25-zon)/0.25));
+  const lucht=scMeng(scMeng('#7fb4d8','#f0a35e', Math.max(0,1-zon*3)*(1-nacht)), '#141a33', nacht);
+  $('sc').style.background=lucht; $('sc').classList.toggle('nacht', nacht>0.5);
+  scKaart.setLight({anchor:'map', position:[1.3, 90+ (t-12)*15, 90-Math.max(8,zon*70)], color:scMeng('#fff4e0','#8090c0',nacht), intensity:0.35+0.3*zon});
+  scKaart.setPaintProperty('geb','fill-extrusion-color', scKleur(nacht));
+  const donker=(c)=>scMeng(c,'#10152a',nacht*0.72);
+  for(const l of scKaart.getStyle().layers){ if(!l.id.startsWith('bg-')) continue;
+    if(l.type==='background') scKaart.setPaintProperty(l.id,'background-color',donker('#7cb85a'));
+    else if(l.id==='bg-Onderlegger Nederland') scKaart.setPaintProperty(l.id,'fill-color',donker('#86c062'));
+    else if(l.id==='bg-waterdeelvlak') scKaart.setPaintProperty(l.id,'fill-color',donker('#3d8fe0'));
+    else if(l.id==='bg-Bodemgebruik') scKaart.setPaintProperty(l.id,'fill-color',['match',['get','vistext'],'bos',donker('#3f8a3c'),'bos: dras, moeras, riet',donker('#4c9440'),'grasland: dras, moeras, riet',donker('#9cc56a'),donker('#8cc463')]);
+    else if(l.id==='bg-wegdeelvlak') scKaart.setPaintProperty(l.id,'fill-color',donker('#8b8b86')); }
+  scKaart.setPaintProperty('dijk','fill-extrusion-color',donker('#6f9a3e'));
+  scKaart.setPaintProperty('kruin','fill-extrusion-color',['match',['%',['get','r'],3],0,donker('#2f7d32'),1,donker('#3b8f3a'),donker('#2a6e2e')]);
+}
+function scZetSpeel(aan){
+  $('scSpeel').setAttribute('aria-pressed',aan); $('scSpeel').classList.toggle('aan',aan); $('scSpeel').textContent=aan?'❚❚':'▶';
+  cancelAnimationFrame(scSpeelRaf);
+  if(aan){ let vorig=performance.now(); const stap=nu=>{ const t=(+$('scTijd').value + (nu-vorig)/1000*0.8)%24; vorig=nu; $('scTijd').value=t; scZetTijd(t); scSpeelRaf=requestAnimationFrame(stap); }; scSpeelRaf=requestAnimationFrame(stap); }
+}
+function scZetDraai(aan){
+  $('scDraai').setAttribute('aria-pressed',aan); $('scDraai').classList.toggle('aan',aan); cancelAnimationFrame(scDraaiRaf);
+  if(aan && scKaart){ const stap=()=>{ scKaart.setBearing(scKaart.getBearing()+0.15); scDraaiRaf=requestAnimationFrame(stap); }; scDraaiRaf=requestAnimationFrame(stap); }
+}
+function sluitSim(){ $('sc').hidden=true; document.body.classList.remove('sc-open'); scZetSpeel(false); scZetDraai(false); if(scPop) scPop.remove(); }
+$('scDicht').addEventListener('click', sluitSim);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('sc').hidden) sluitSim(); });
+$('scWater').addEventListener('input', e=>scZetWater(+e.target.value));
+$('scDijken').addEventListener('change', ()=>scZetWater(+$('scWater').value));
+$('scTijd').addEventListener('input', e=>{ scZetSpeel(false); scZetTijd(+e.target.value); });
+$('scSpeel').addEventListener('click', ()=>scZetSpeel($('scSpeel').getAttribute('aria-pressed')!=='true'));
+$('scDraai').addEventListener('click', ()=>scZetDraai($('scDraai').getAttribute('aria-pressed')!=='true'));
+for(const [id,lagen] of [['scGebouwen',['geb']],['scBomen',['stam','kruin']],['scWallen',['dijk']],['scMasten',['mast']]])
+  $(id).addEventListener('change', e=>{ if(scKaart) for(const l of lagen) scKaart.setLayoutProperty(l,'visibility', e.target.checked?'visible':'none'); });
+$('scNaar').innerHTML = '<option value="">Vlieg naar…</option><option value="regio">Hele regio</option>' + Object.entries(GM).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')
+  + [['Gouda, Markt',4.7108,52.0117],['Schoonhoven',4.8475,51.9475],['Reeuwijkse Plassen',4.7380,52.0490]].map(([n,x,y])=>`<option value="p:${x}:${y}">${esc(n)}</option>`).join('') + '<option value="laag">Laagste plek van de regio</option>';
+$('scNaar').addEventListener('change', e=>{ const v=e.target.value; e.target.value=''; if(!scKaart||!v) return; scZetDraai(false);
+  if(v==='regio'){ const R=REGIO_GRENS; scKaart.fitBounds([[R.getWest(),R.getSouth()],[R.getEast(),R.getNorth()]],{padding:40, pitch:55, bearing:-20, duration:2500}); return; }
+  if(v==='laag'){ const M=scMeta.maaiveld; let min=999, kk=-1; for(let k=0;k<scDem.length;k++){ const d=scDem[k]; if(d<min){ min=d; kk=k; } }
+    const r=(kk/M.b)|0, c=kk-r*M.b, [x,y]=rdNaarWgs(M.linksboven[0]+(c+.5)*M.cel, M.linksboven[1]-(r+.5)*M.cel);
+    scKaart.flyTo({center:[x,y], zoom:15, pitch:60, duration:3500});
+    $('scWaterStat').innerHTML=`Laagste plek in de gegevens: <b>${nl1.format(10-min/10)} m onder NAP</b> (gemiddelde van een vak van 25 bij 25 m).`; return; }
+  if(v.startsWith('p:')){ const [,x,y]=v.split(':'); scKaart.flyTo({center:[+x,+y], zoom:15.6, pitch:62, bearing:scKaart.getBearing()-30, duration:3500}); return; }
+  const f=gemeenten.features.find(g=>g.properties.gemeentecode===v), b=L.geoJSON(f).getBounds();
+  scKaart.fitBounds([[b.getWest(),b.getSouth()],[b.getEast(),b.getNorth()]],{padding:60, pitch:58, bearing:scKaart.getBearing(), duration:3000}); });
+
 
 /* ---------- Brede welvaart: regiothermometer (data/bw.json, scripts/brede_welvaart.py) en thermostaat ----------
    Thermometer = hoe het inwoners vergaat: 11 dimensies (RaboResearch), score 0–5 t.o.v. alle Nederlandse gemeenten.

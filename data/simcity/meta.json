@@ -1,0 +1,37 @@
+{
+ "gebouwen": 115809,
+ "oorsprong": [
+  97000,
+  433500
+ ],
+ "maaiveld": {
+  "b": 920,
+  "h": 1044,
+  "cel": 25,
+  "linksboven": [
+   97000,
+   459600
+  ],
+  "hoeken": [
+   [
+    4.540298,
+    52.121573
+   ],
+   [
+    4.876123,
+    52.123506
+   ],
+   [
+    4.87879,
+    51.888923
+   ],
+   [
+    4.544718,
+    51.887003
+   ]
+  ]
+ },
+ "dijken": 287,
+ "bron": "3D BAG (TU Delft, CC BY 4.0), AHN (Rijkswaterstaat/PDOK), waterkeringen (waterschappen/PDOK)",
+ "opgehaald": "2026-12-21"
+}
