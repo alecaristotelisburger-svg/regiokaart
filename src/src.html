@@ -1440,7 +1440,7 @@
       <h3>Tijd</h3>
       <div class="sc-rij"><input type="range" id="scTijd" min="0" max="24" step="0.25" value="14" aria-label="Tijd van de dag"><span class="sc-waarde" id="scTijdW">14:00</span><button type="button" class="sc-knop" id="scSpeel" aria-pressed="false" title="Laat de dag lopen">▶</button></div>
       <h3>Laten zien</h3>
-      <div class="sc-vinkjes"><label><input type="checkbox" id="scGebouwen" checked> Gebouwen</label><label><input type="checkbox" id="scBomen" checked> Bomen</label><label><input type="checkbox" id="scWallen" checked> Dijken</label><label><input type="checkbox" id="scMasten" checked> Hoogspanning</label></div>
+      <div class="sc-vinkjes"><label><input type="checkbox" id="scGebouwen" checked> Gebouwen</label><label><input type="checkbox" id="scBomen" checked> Bomen</label><label><input type="checkbox" id="scWallen" checked> Dijken</label><label><input type="checkbox" id="scMasten" checked> Hoogspanning</label><label><input type="checkbox" id="scVerkeer" checked> Verkeer en mensen</label><label><input type="checkbox" id="scLucht" checked> Vliegtuig en ballon</label></div>
       <h3>Vliegen</h3>
       <div class="sc-rij"><select id="scNaar" aria-label="Vlieg naar"></select><button type="button" class="sc-knop" id="scDraai" aria-pressed="false">Rondje</button></div>
       <p class="sc-noot" id="scNoot">Ruwe schatting voor de lol, geen overstromingsberekening: maaiveld per 25 m (AHN), water komt binnen via Lek, Hollandse IJssel en Oude Rijn.</p>
@@ -4614,7 +4614,7 @@ async function scData(){
 async function openSim(){
   if(MOBIEL && !window.maplibregl){ /* ook op de telefoon, als het lukt */ }
   $('sc').hidden=false; document.body.classList.add('sc-open');
-  if(scKaart){ scKaart.resize(); return; }
+  if(scKaart){ scKaart.resize(); scBeweegStart(); return; }
   $('scLaden').hidden=false;
   let dijken;
   try{ await d3Laad(); dijken=await scData(); }
@@ -4642,7 +4642,8 @@ async function openSim(){
       dijk:{type:'geojson', data:dijken},
       boom:{type:'geojson', data:{type:'FeatureCollection', features:[]}},
       mast:{type:'geojson', data:{type:'FeatureCollection', features:[]}},
-      vloed:{type:'image', url:scVloedBeeld(-99), coordinates:M.hoeken}},
+      vloed:{type:'image', url:scVloedBeeld(-99), coordinates:M.hoeken},
+      beweeg:{type:'geojson', data:{type:'FeatureCollection', features:[]}, buffer:4, tolerance:0}},
       layers:[...bg,
         {id:'vloed', type:'raster', source:'vloed', paint:{'raster-opacity':0.82, 'raster-fade-duration':0, 'raster-resampling':'nearest'}},
         {id:'dijk', type:'fill-extrusion', source:'dijk', paint:{'fill-extrusion-color':'#6f9a3e', 'fill-extrusion-height':['match',['get','c'],'primair',5,'regionaal',3,1.6], 'fill-extrusion-opacity':1}},
@@ -4650,6 +4651,7 @@ async function openSim(){
         {id:'kruin', type:'fill-extrusion', source:'boom', minzoom:12.5, filter:['==',['get','d'],'kruin'], paint:{'fill-extrusion-color':['match',['%',['get','r'],3],0,'#2f7d32',1,'#3b8f3a','#2a6e2e'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b']}},
         {id:'mast', type:'fill-extrusion', source:'mast', minzoom:12, paint:{'fill-extrusion-color':'#9aa0a6','fill-extrusion-height':38}},
         {id:'geb', type:'fill-extrusion', source:'geb', paint:{'fill-extrusion-color':scKleur(0), 'fill-extrusion-height':['get','h'], 'fill-extrusion-base':0, 'fill-extrusion-opacity':1, 'fill-extrusion-vertical-gradient':true}},
+        {id:'beweeg', type:'fill-extrusion', source:'beweeg', paint:{'fill-extrusion-color':['get','c'], 'fill-extrusion-height':['get','h'], 'fill-extrusion-base':['get','b'], 'fill-extrusion-opacity':1, 'fill-extrusion-vertical-gradient':false}},
       ]}});
   scKaart.addControl(new maplibregl.NavigationControl({visualizePitch:true}), 'bottom-right');
   scKaart.on('error', ()=>{});
@@ -4657,10 +4659,10 @@ async function openSim(){
   let scKlaar=false; const scStart=()=>{ if(scKlaar || !scKaart.isStyleLoaded()) return; scKlaar=true;
     scKaart.easeTo({pitch:55, bearing:-20, zoom:scKaart.getZoom()+0.6, duration:0});
     scZetTijd(+$('scTijd').value); scZetWater(+$('scWater').value); scLaden('', 1); setTimeout(()=>{ $('scLaden').hidden=true; }, 250);
-    scBomen(); };
+    scBomen(); scBeweegStart(); };
   scKaart.on('load', scStart); scKaart.on('idle', scStart);
   const scWacht=setInterval(()=>{ if(scKlaar) clearInterval(scWacht); else scStart(); }, 300);
-  scKaart.on('moveend', ()=>{ clearTimeout(scBoomTimer); scBoomTimer=setTimeout(scBomen, 250); });
+  scKaart.on('moveend', ()=>{ clearTimeout(scBoomTimer); scBoomTimer=setTimeout(()=>{ scBomen(); scWegenVerversen(); }, 250); });
   scKaart.on('sourcedata', e=>{ if(e.sourceId==='brt' && e.isSourceLoaded){ clearTimeout(scBoomTimer); scBoomTimer=setTimeout(scBomen, 400); } });
   scPop = new maplibregl.Popup({closeButton:false, closeOnClick:false, className:'sc-pop', offset:10});
   scKaart.on('mousemove','geb', e=>{ const p=e.features[0].properties;
@@ -4759,7 +4761,96 @@ function scZetDraai(aan){
   $('scDraai').setAttribute('aria-pressed',aan); $('scDraai').classList.toggle('aan',aan); cancelAnimationFrame(scDraaiRaf);
   if(aan && scKaart){ const stap=()=>{ scKaart.setBearing(scKaart.getBearing()+0.15); scDraaiRaf=requestAnimationFrame(stap); }; scDraaiRaf=requestAnimationFrame(stap); }
 }
-function sluitSim(){ $('sc').hidden=true; document.body.classList.remove('sc-open'); scZetSpeel(false); scZetDraai(false); if(scPop) scPop.remove(); }
+/* ---- SimRegio: dingen die bewegen. Auto's en bussen (vanaf zoom 14,5), mensen (vanaf 16), treinen (vanaf 12),
+   altijd een vliegtuigje en een luchtballon. Alles als kleine blokjes in één bron 'beweeg', ± 20 keer per seconde.
+   Wegen komen uit de BRT-tegels in beeld, bus- en spoorlijnen uit de kaartdata. ---- */
+const SC_O=[4.7,52.0], SC_MX=111320*Math.cos(52*Math.PI/180), SC_MY=111320;
+const scM=([lon,lat])=>[(lon-SC_O[0])*SC_MX, (lat-SC_O[1])*SC_MY];
+const scG=([x,y])=>[SC_O[0]+x/SC_MX, SC_O[1]+y/SC_MY];
+let scBeweegRaf=0, scWegen=[], scStraten=[], scBusLijnen=null, scSpoor=null, scAuto=[], scMens=[], scBus=[], scTrein=[], scVorigeTik=0, scKlok=0;
+function scLijn(coords){ const pts=coords.map(scM), cum=[0]; for(let i=1;i<pts.length;i++) cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+  return cum[cum.length-1]>20 ? {pts, cum, len:cum[cum.length-1]} : null; }
+function scOpLijn(L, s){ // positie en richting op afstand s
+  s=Math.max(0,Math.min(L.len-0.01,s)); let lo=0, hi=L.cum.length-1; while(hi-lo>1){ const m=(lo+hi)>>1; if(L.cum[m]<=s) lo=m; else hi=m; }
+  const a=L.pts[lo], b=L.pts[lo+1], t=(s-L.cum[lo])/((L.cum[lo+1]-L.cum[lo])||1), dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy)||1;
+  return {x:a[0]+dx*t, y:a[1]+dy*t, ux:dx/d, uy:dy/d}; }
+function scBlok(x, y, ux, uy, lang, breed){ // rechthoek in meters -> ring in lon/lat
+  const lx=ux*lang/2, ly=uy*lang/2, bx=-uy*breed/2, by=ux*breed/2;
+  const r=[[x+lx+bx,y+ly+by],[x+lx-bx,y+ly-by],[x-lx-bx,y-ly-by],[x-lx+bx,y-ly+by]].map(scG); r.push(r[0]); return [r]; }
+function scVeelhoek(x, y, r, n){ const ring=[]; for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2; ring.push(scG([x+Math.cos(a)*r, y+Math.sin(a)*r])); } return [ring]; }
+const scF=(coords, c, b, h)=>({type:'Feature', geometry:{type:'Polygon', coordinates:coords}, properties:{c, b, h}});
+const SC_AUTO_KLEUR=['#d32f2f','#1565c0','#f5f5f5','#212121','#fbc02d','#2e7d32','#9e9e9e','#6a1b9a','#ef6c00'];
+const SC_MENS_KLEUR=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#fb8c00','#00897b','#f06292'];
+const SC_SNEL={straat:7,'straat op brug':7,'lokale weg':11,'lokale weg op brug':11,'regionale weg':17,'regionale weg op brug':17,hoofdweg:20,'hoofdweg op brug':20,autosnelweg:28,'autosnelweg op brug':28,'autosnelweg oprit/afrit':18,'hoofdweg oprit/afrit':14};
+function scWegenVerversen(){
+  if(!scKaart) return; const z=scKaart.getZoom(), b=scKaart.getBounds(), uit=new Set();
+  scWegen=[]; scStraten=[];
+  if(z>=14.5){
+    for(const f of scKaart.querySourceFeatures('brt',{sourceLayer:'wegdeellijn'})){
+      const v=f.properties.vistext; if(!(v in SC_SNEL)) continue;
+      const delen=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.type==='MultiLineString'?f.geometry.coordinates:[];
+      for(const c of delen){ const k=v+JSON.stringify(c[0])+c.length; if(uit.has(k)) continue; uit.add(k);
+        if(!c.some(([x,y])=>b.contains([x,y]))) continue;
+        const L=scLijn(c); if(!L) continue; L.v=SC_SNEL[v]; scWegen.push(L); if(v==='straat'||v==='lokale weg') scStraten.push(L); } }
+  }
+  const totaal=scWegen.reduce((a,L)=>a+L.len,0), kies=lijst=>{ const t=lijst.reduce((a,L)=>a+L.len,0); let r=Math.random()*t; for(const L of lijst){ r-=L.len; if(r<=0) return L; } return lijst[0]; };
+  // auto's: ongeveer één per 120 m weg, hoogstens 260
+  const nAuto=scWegen.length ? Math.min(260, Math.round(totaal/120)) : 0;
+  scAuto=[]; for(let i=0;i<nAuto;i++){ const L=kies(scWegen); scAuto.push({L, s:Math.random()*L.len, r:Math.random()<.5?1:-1, v:L.v*(0.8+Math.random()*0.4), c:SC_AUTO_KLEUR[i%SC_AUTO_KLEUR.length]}); }
+  const nMens=z>=16 && scStraten.length ? Math.min(220, Math.round(scStraten.reduce((a,L)=>a+L.len,0)/45)) : 0;
+  scMens=[]; for(let i=0;i<nMens;i++){ const L=kies(scStraten); scMens.push({L, s:Math.random()*L.len, r:Math.random()<.5?1:-1, v:0.9+Math.random()*0.8, kant:Math.random()<.5?1:-1, c:SC_MENS_KLEUR[i%SC_MENS_KLEUR.length], f:Math.random()*6}); }
+  // bussen op de echte buslijnen in beeld
+  if(!scBusLijnen){ scBusLijnen=[]; for(const f of DATA.buslines.features){ const delen=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates; for(const c of delen){ const L=scLijn(c); if(L){ L.bron=c; scBusLijnen.push(L); } } } }
+  scBus=[]; if(z>=14){ const inBeeld=scBusLijnen.filter(L=>L.bron.some(p=>b.contains(p))); for(let i=0;i<Math.min(30, inBeeld.length*2);i++){ const L=inBeeld[i%inBeeld.length];
+    let s=Math.random()*L.len; for(let k=0;k<20;k++){ const q=scG([scOpLijn(L,s).x, scOpLijn(L,s).y]); if(b.contains(q)) break; s=Math.random()*L.len; }
+    scBus.push({L, s, r:Math.random()<.5?1:-1, v:11}); } }
+}
+function scTreinenMaken(){
+  scSpoor=[]; for(const f of DATA.rail.features){ const delen=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates; for(const c of delen){ const L=scLijn(c); if(L && L.len>800) scSpoor.push(L); } }
+  scTrein=[]; scSpoor.forEach((L,i)=>{ const n=Math.max(1, Math.min(3, Math.round(L.len/6000))); for(let k=0;k<n;k++) scTrein.push({L, s:Math.random()*L.len, r:(i+k)%2?1:-1, v:28+Math.random()*10, wagons:3+((i+k)%4), ic:(i+k)%3===0}); });
+}
+function scBeweegStart(){ if(!scKaart || scBeweegRaf) return; if(!scSpoor) scTreinenMaken(); scWegenVerversen(); scVorigeTik=performance.now(); scBeweegRaf=requestAnimationFrame(scTik); }
+function scLoop(m, dt, terug){ m.s+=m.r*m.v*dt; if(m.s<0||m.s>m.L.len){ if(terug){ m.r=-m.r; m.s=Math.max(0,Math.min(m.L.len,m.s)); } else return false; } return true; }
+function scTik(nu){
+  scBeweegRaf=requestAnimationFrame(scTik);
+  if(nu-scVorigeTik<50) return;            // ± 20 beelden per seconde
+  const dt=Math.min(0.2,(nu-scVorigeTik)/1000); scVorigeTik=nu; scKlok+=dt;
+  if($('sc').hidden || !scKaart.getSource('beweeg')) return;
+  const z=scKaart.getZoom(), uit=[], verkeer=$('scVerkeer').checked, lucht=$('scLucht').checked;
+  if(verkeer){
+    if(z>=14.5) for(let i=0;i<scAuto.length;i++){ const m=scAuto[i];
+      if(!scLoop(m, dt, false)){ const L=scWegen[(Math.random()*scWegen.length)|0]; if(!L) continue; Object.assign(m,{L, s:Math.random()*L.len, v:L.v*(0.8+Math.random()*0.4)}); continue; }
+      const p=scOpLijn(m.L,m.s), ux=p.ux*m.r, uy=p.uy*m.r, x=p.x-uy*1.7, y=p.y+ux*1.7;   // rechts rijden
+      uit.push(scF(scBlok(x,y,ux,uy,4.3,1.8), m.c, 0, 1.4)); uit.push(scF(scBlok(x-ux*.3,y-uy*.3,ux,uy,2.2,1.6), '#cfe3f0', 1.4, 2.0)); }
+    if(z>=14) for(const m of scBus){ scLoop(m, dt, true); const p=scOpLijn(m.L,m.s), ux=p.ux*m.r, uy=p.uy*m.r, x=p.x-uy*1.8, y=p.y+ux*1.8;
+      uit.push(scF(scBlok(x,y,ux,uy,12,2.5), '#f4c20d', 0, 2.6)); uit.push(scF(scBlok(x,y,ux,uy,11.6,2.55), '#2a4a6b', 1.3, 2.2)); }
+    if(z>=16) for(const m of scMens){
+      if(!scLoop(m, dt, false)){ const L=scStraten[(Math.random()*scStraten.length)|0]; if(!L) continue; Object.assign(m,{L, s:Math.random()*L.len}); continue; }
+      const p=scOpLijn(m.L,m.s), ux=p.ux*m.r, uy=p.uy*m.r, x=p.x-uy*4.5*m.kant, y=p.y+ux*4.5*m.kant, hup=Math.abs(Math.sin((scKlok+m.f)*8))*0.12;
+      uit.push(scF(scBlok(x,y,ux,uy,0.45,0.55), '#3b3b4f', hup, hup+0.9)); uit.push(scF(scBlok(x,y,ux,uy,0.5,0.6), m.c, hup+0.9, hup+1.5)); uit.push(scF(scBlok(x,y,ux,uy,0.3,0.3), '#f1c9a5', hup+1.5, hup+1.8)); }
+    if(z>=12) for(const m of scTrein){ scLoop(m, dt, true);
+      for(let w=0;w<m.wagons;w++){ const p=scOpLijn(m.L, m.s - m.r*w*27); const ux=p.ux*m.r, uy=p.uy*m.r;
+        uit.push(scF(scBlok(p.x,p.y,ux,uy,26,3), m.ic?'#ffd200':'#f4f4f4', 0.6, 4.2)); uit.push(scF(scBlok(p.x,p.y,ux,uy,25.6,3.05), m.ic?'#003082':'#1b3f8b', 2.2, 3.0)); } }
+  }
+  if(lucht){
+    // vliegtuigje: grote ronde boven de regio
+    const a=scKlok*0.035, R=7000, cx=800, cy=1500, x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R, ux=-Math.sin(a), uy=Math.cos(a), k=z<13?3:1.5, H=420;
+    uit.push(scF(scBlok(x,y,ux,uy,38*k,4*k), '#fafafa', H, H+4*k));
+    uit.push(scF(scBlok(x+ux*2*k,y+uy*2*k,ux,uy,6*k,34*k), '#e0e0e0', H+1*k, H+2*k));
+    uit.push(scF(scBlok(x-ux*16*k,y-uy*16*k,ux,uy,4*k,12*k), '#e0e0e0', H+2*k, H+3*k));
+    uit.push(scF(scBlok(x-ux*17*k,y-uy*17*k,ux,uy,4*k,0.8*k), '#c62828', H+3*k, H+9*k));
+    // luchtballon: drijft langzaam boven Gouda
+    const bx=scM([4.712,52.016])[0]+Math.sin(scKlok*0.02)*900, by=scM([4.712,52.016])[1]+Math.cos(scKlok*0.013)*600, bh=140+Math.sin(scKlok*0.3)*6;
+    uit.push(scF(scVeelhoek(bx,by,1.6,8), '#8d6e63', bh, bh+1.6));
+    uit.push(scF(scVeelhoek(bx,by,6,12), '#e53935', bh+5, bh+8));
+    uit.push(scF(scVeelhoek(bx,by,9,12), '#fdd835', bh+8, bh+13));
+    uit.push(scF(scVeelhoek(bx,by,10,12), '#e53935', bh+13, bh+19));
+    uit.push(scF(scVeelhoek(bx,by,8.5,12), '#1e88e5', bh+19, bh+23));
+    uit.push(scF(scVeelhoek(bx,by,5,12), '#e53935', bh+23, bh+25.5));
+  }
+  scKaart.getSource('beweeg').setData({type:'FeatureCollection', features:uit});
+}
+function sluitSim(){ $('sc').hidden=true; document.body.classList.remove('sc-open'); scZetSpeel(false); scZetDraai(false); if(scPop) scPop.remove(); cancelAnimationFrame(scBeweegRaf); scBeweegRaf=0; }
 $('scDicht').addEventListener('click', sluitSim);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('sc').hidden) sluitSim(); });
 $('scWater').addEventListener('input', e=>scZetWater(+e.target.value));
