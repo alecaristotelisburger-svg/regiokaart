@@ -32,6 +32,8 @@ with sync_playwright() as p:
     st2 = pg.evaluate("$('scWaterStat').textContent"); check(st2 != st, 'zonder dijken een andere uitkomst: ' + st2)
     pg.evaluate("$('scTijd').value=22; $('scTijd').dispatchEvent(new Event('input'))"); pg.wait_for_timeout(500)
     check(pg.evaluate("$('sc').classList.contains('nacht')"), "om 22:00 is het nacht")
+    pg.evaluate("scKaart.jumpTo({center:[4.7065,52.0170], zoom:14.6, pitch:60})"); pg.wait_for_timeout(8000)
+    check(pg.evaluate("scTrein.length>5 && scBus.length>0 && scKaart.getSource('beweeg')._data.features.length>20"), 'treinen, bussen, vliegtuig en ballon bewegen')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     check(pg.evaluate("$('sc').hidden"), 'Esc sluit de laag')
     check(not err, f'geen JS-fouten {err[:3]}')
