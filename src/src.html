@@ -1185,7 +1185,7 @@
       <div class="layer"><input type="checkbox" id="lyrRail"><label for="lyrRail"><span class="t"><span class="sw2" style="background:#f2893a"></span>Treinverbindingen</span><span class="d">7 stations, 5 intercity- en 9 sprinterseries die in de regio stoppen, plus het Nachtnet. Dikte = aantal series op dat stuk spoor (OpenStreetMap).</span></label></div>
       <div class="layer"><input type="checkbox" id="lyrOv"><label for="lyrOv"><span class="t"><span class="sw2" style="background:#efbd4f"></span>Buslijnen en haltes</span><span class="d" id="ovD"></span></label></div>
       <div class="layer"><input type="checkbox" id="lyrRoads"><label for="lyrRoads"><span class="t"><span class="sw2" style="background:#9c7a93"></span>Hoofdwegennet</span><span class="d">Snelwegen (A12, A20), autowegen en provinciale en lokale hoofdwegen, met wegnummer en beheerder (OpenStreetMap). Dikte = wegtype.</span></label></div>
-      <div class="layer"><input type="checkbox" id="lyrVz"><label for="lyrVz"><span class="t">Voorzieningen</span><span class="d" id="vzD">Scholen, zorgpunten, sportaccommodaties en maatschappelijke voorzieningen (OpenStreetMap). Kies hieronder welke.</span></label></div>
+      <div class="layer"><input type="checkbox" id="lyrVz"><label for="lyrVz"><span class="t">Voorzieningen</span><span class="d" id="vzD">Scholen (DUO), huisartsen en apotheken (ZorgkaartNederland), sport en maatschappelijke voorzieningen (OpenStreetMap), nagelopen in december 2026. Kies hieronder welke.</span></label></div>
       <div class="vzcats" id="vzcats">
         <label><input type="checkbox" data-c="onderwijs" checked><span class="dot" style="background:#6b8fd6"></span>Onderwijs</label>
         <label><input type="checkbox" data-c="zorg" checked><span class="dot" style="background:#e0607e"></span>Zorg</label>
@@ -1253,6 +1253,7 @@
         <li>Natuurnetwerk Nederland: Provincie Zuid-Holland (publiek domein)</li>
         <li>Natura 2000: RVO, via PDOK</li>
         <li>Wegen, treinlijnen, voorzieningen: © OpenStreetMap-bijdragers (ODbL)</li>
+        <li>Voorzieningen (laag): scholen uit de schoolvestigingen van DUO; huisartsen en apotheken uit ZorgkaartNederland (Patiëntenfederatie Nederland), adressen via de PDOK Locatieserver; overige uit OpenStreetMap. Elk punt nagelopen op 21-12-2026 (verkeerde soorten, dubbele en verdwenen punten verbeterd)</li>
         <li>Netcongestie: capaciteitskaart elektriciteitsnet, Netbeheer Nederland (indicatief, momentopname)</li>
         <li>Rijksmonumenten en beschermde gezichten: Rijksdienst voor het Cultureel Erfgoed, via PDOK</li>
         <li>Bouwjaar van gebouwen: Basisregistratie Adressen en Gebouwen (BAG), Kadaster, via PDOK</li>
@@ -2109,12 +2110,12 @@ const railLayer = L.layerGroup([railLines, railStations]);
 $('lyrRail').addEventListener('change', e=>{ if(e.target.checked) railLayer.addTo(map); else map.removeLayer(railLayer); });
 const VZC={onderwijs:'#6b8fd6',zorg:'#e0607e',sport:'#4fae9f',maatsch:'#e0a040'};
 const vzGroups={}; for(const c in VZC) vzGroups[c]=L.layerGroup();
-$('vzD').textContent = `${nl0.format(DATA.voorz.features.length)} scholen, zorgpunten, sportaccommodaties en maatschappelijke voorzieningen in de regio (OpenStreetMap). Kies hieronder welke.`;
+$('vzD').textContent = `${nl0.format(DATA.voorz.features.length)} voorzieningen in de regio: scholen (DUO), huisartsen en apotheken (ZorgkaartNederland), sport en maatschappelijke voorzieningen (OpenStreetMap). Elk punt is in december 2026 nagelopen. Kies hieronder welke.`;
 for(const f of DATA.voorz.features){
   const p=f.properties, [x,y]=f.geometry.coordinates;
   const m=L.circleMarker([y,x],{pane:'ov',radius:5.5,color:'#fff',weight:1.5,fillColor:VZC[p.c],fillOpacity:1});
   m.bindTooltip(`${p.n||p.t}`,{className:'hover-tip'});
-  m.on('click',e=>{ e.originalEvent._buurt=true; L.popup().setLatLng(e.latlng).setContent(`<div class="pop"><h3>${p.n||p.t}</h3><div class="sub">${p.t} · ${p.gm}</div><table>${p.a?`<tr><td>Adres</td><td>${p.a}</td></tr>`:''}${p.o?`<tr><td>Organisatie</td><td>${p.o}</td></tr>`:''}</table></div>`).openOn(map); });
+  m.on('click',e=>{ e.originalEvent._buurt=true; L.popup().setLatLng(e.latlng).setContent(`<div class="pop"><h3>${p.n||p.t}</h3><div class="sub">${p.t} · ${p.gm}</div>${p.a?`<p style="margin:6px 0 0">${p.a}</p>`:''}${p.o?`<p style="margin:4px 0 0">${p.o}</p>`:''}${p.b?`<p class="note" style="margin:6px 0 0;white-space:normal">Bron: ${p.b}</p>`:''}</div>`).openOn(map); });
   vzGroups[p.c].addLayer(m);
 }
 // buurtvenster: scroll naar de regel van het gekozen thema (de lijst is lang)
@@ -4796,8 +4797,14 @@ function nwCatalogus(){
     if(!$('lyrFill').checked){ $('lyrFill').checked=true; $('lyrFill').dispatchEvent(new Event('change')); } });
 }
 function nwChip(){ $('nwThemaKnop').textContent = (hasTheme() ? currentTheme().label : 'Kies een thema') + ' ▾'; if(nwOpen==='themas') nwCatalogus(); }
+// alle pagina's (Gemeenten, Voorzieningen, Bodemdaling, Vergelijk, Welvaart, Verhalen, 3D) dicht: elke knop in de menubalk werkt zo vanaf elke pagina
+function sluitPaginas(){
+  try{ for(const [,[id,,dicht]] of Object.entries(NW_PAGINAS)) if(!$(id).hidden) dicht(); }catch(e){}
+  if($('verhaal') && !$('verhaal').hidden) sluitVerhaal();
+}
 function nwPaneel(k){
   if(k && nwOpen===k) k=null; nwOpen=k;
+  if(k) sluitPaginas();
   document.querySelectorAll('#nwRail [data-p]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.p===k));
   $('nwPaneel').hidden=!k; document.body.classList.toggle('nw-paneel-open', !!k);
   document.querySelectorAll('#nwPanelen .nw-inhoud').forEach(d=>d.hidden=d.dataset.p!==k);
@@ -4862,7 +4869,7 @@ function naarStart(){
   setTimeout(()=>{ clearTimeout(hashTimer); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} hashKlaar=true; }, 1400);
 }
 document.querySelectorAll('#nwRail [data-p]').forEach(b=>b.onclick=()=>nwPaneel(b.dataset.p));
-$('nwTeken').onclick=()=>{ nwPaneel(null); $('btnTekenen').click(); };
+$('nwTeken').onclick=()=>{ nwPaneel(null); const pagina=Object.values(NW_PAGINAS).some(([id])=>!$(id).hidden) || !$('verhaal').hidden; sluitPaginas(); if(!pagina || !$('wissel').classList.contains('tekenen')) $('btnTekenen').click(); };
 $('nwPaneelX').onclick=()=>nwPaneel(null);
 $('nwThemaKnop').onclick=()=>nwPaneel('themas');
 $('theme').addEventListener('change', nwChip);
@@ -5035,6 +5042,8 @@ function nwPaginaKnop(knop){
   const [id, open, dicht] = NW_PAGINAS[knop];
   if(!$(id).hidden){ dicht(); return; }
   for(const [k,[id2,,dicht2]] of Object.entries(NW_PAGINAS)) if(k!==knop && !$(id2).hidden) dicht2();
+  if(!$('verhaal').hidden) sluitVerhaal();
+  if(typeof dataView!=='undefined' && dataView){ zetWeergave(false); $('nwTabel').setAttribute('aria-pressed', false); }
   nwPaneel(null); open();
 }
 for(const k of Object.keys(NW_PAGINAS)) $(k).onclick=()=>nwPaginaKnop(k);
@@ -6558,7 +6567,7 @@ document.addEventListener('keydown', e=>{ if(e.key!=='Escape') return; if(!$('ve
 $('vhKiesSluit').onclick=sluitVerhalen;
 
 /* ---------- Tabel in de nieuwe huisstijl: de databalk van de dataweergave (zonder lagen te verhuizen) ---------- */
-$('nwTabel').onclick=()=>{ nwPaneel(null); zetWeergave(!dataView); $('nwTabel').setAttribute('aria-pressed', dataView); };
+$('nwTabel').onclick=()=>{ nwPaneel(null); const pagina=Object.values(NW_PAGINAS).some(([id])=>!$(id).hidden) || !$('verhaal').hidden; sluitPaginas(); zetWeergave(pagina ? true : !dataView); $('nwTabel').setAttribute('aria-pressed', dataView); };
 
 $('presLogo').src=DATA.logo;
 new MutationObserver(()=>document.body.classList.toggle('presMaken', !$('presPaneel').hidden)).observe($('presPaneel'), {attributes:true, attributeFilter:['hidden']});

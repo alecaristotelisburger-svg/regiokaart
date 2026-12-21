@@ -1,0 +1,926 @@
+{
+ "opgehaald": "2026-12-21",
+ "bron": "ZorgkaartNederland (Patiëntenfederatie Nederland), per plaats in de regio; adres naar coördinaten via PDOK Locatieserver; correcties na controle op het web staan in het veld bron",
+ "locaties": [
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk WadVitaal",
+   "adres": "Souburghlaan 10 B",
+   "postcode": "2741 EL",
+   "plaats": "Waddinxveen",
+   "lon": 4.65797,
+   "lat": 52.04635,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Smithuis en Diez Canseco",
+   "adres": "Prins Mauritsstraat 1 A",
+   "postcode": "2805 AT",
+   "plaats": "Gouda",
+   "lon": 4.71836,
+   "lat": 52.01877,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Coöperatie Medisch Centrum Reeuwijk",
+   "adres": "Kaarde 13 A",
+   "postcode": "2811 RW",
+   "plaats": "Reeuwijk",
+   "lon": 4.73015,
+   "lat": 52.04569,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk I.L. Pardijs",
+   "adres": "Schoolstraat 3",
+   "postcode": "2912 CP",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.60913,
+   "lat": 51.96848,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Van den Dries",
+   "adres": "Zuidplaslaan 434 438",
+   "postcode": "2743 KE",
+   "plaats": "Waddinxveen",
+   "lon": 4.63728,
+   "lat": 52.03629,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Heerkens",
+   "adres": "Willem Barentszlaan 24",
+   "postcode": "2803 XP",
+   "plaats": "Gouda",
+   "lon": 4.69777,
+   "lat": 52.02401,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartspraktijk Lüling",
+   "adres": "Souburghlaan 10C",
+   "postcode": "2741 EL",
+   "plaats": "Waddinxveen",
+   "lon": 4.65777,
+   "lat": 52.04608,
+   "bron": "Zorgkaart noemt nog Limaweg 55E; praktijk is verhuisd naar Gezondheidscentrum De Stuurman (praktijkluling.praktijkinfo.nl)"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Driebruggen",
+   "adres": "Burgemeester Doormanstraat 25",
+   "postcode": "3465 KD",
+   "plaats": "Driebruggen",
+   "lon": 4.79892,
+   "lat": 52.04476,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Het Zorgstation, Huisartsenpraktijk Nguyen",
+   "adres": "Stationsplein 5",
+   "postcode": "2411 EH",
+   "plaats": "Bodegraven",
+   "lon": 4.7458,
+   "lat": 52.08169,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Gouda Binnenstad",
+   "adres": "Lem Dulstraat 91",
+   "postcode": "2801 EP",
+   "plaats": "Gouda",
+   "lon": 4.71265,
+   "lat": 52.01372,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartspraktijk van Breugel",
+   "adres": "Dorpsstraat 93",
+   "postcode": "2761 AA",
+   "plaats": "Zevenhuizen",
+   "lon": 4.58084,
+   "lat": 52.01173,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Beeker Huisartsenzorg",
+   "adres": "Kastanjelaan 63",
+   "postcode": "2743 BX",
+   "plaats": "Waddinxveen",
+   "lon": 4.64743,
+   "lat": 52.0404,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Therapeuticum Calendula, Huisartsen",
+   "adres": "Krugerlaan 79",
+   "postcode": "2806 EC",
+   "plaats": "Gouda",
+   "lon": 4.72312,
+   "lat": 52.01198,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Ruting en Ybema",
+   "adres": "Blekerssingel 41",
+   "postcode": "2806 AB",
+   "plaats": "Gouda",
+   "lon": 4.7125,
+   "lat": 52.01467,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Sterrenlaan",
+   "adres": "Sterrenlaan 18",
+   "postcode": "2743 LS",
+   "plaats": "Waddinxveen",
+   "lon": 4.6321,
+   "lat": 52.03511,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsen Gouda Centrum, Custers & Vlug",
+   "adres": "Nieuwehaven 201",
+   "postcode": "2801 CW",
+   "plaats": "Gouda",
+   "lon": 4.70611,
+   "lat": 52.01171,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "BENU Apotheek Grendel, locatie Dunantsingel",
+   "adres": "Dunantsingel 27",
+   "postcode": "2806 JA",
+   "plaats": "Gouda",
+   "lon": 4.72967,
+   "lat": 52.01266,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Weijer",
+   "adres": "Ronsseweg 1",
+   "postcode": "2803 ZA",
+   "plaats": "Gouda",
+   "lon": 4.70777,
+   "lat": 52.0202,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Stoffer en Blackstone",
+   "adres": "Willem en Marialaan 70",
+   "postcode": "2805 AS",
+   "plaats": "Gouda",
+   "lon": 4.7177,
+   "lat": 52.01909,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Medisch Centrum West",
+   "adres": "Mozartlaan 2-4",
+   "postcode": "2742 BN",
+   "plaats": "Waddinxveen",
+   "lon": 4.64609,
+   "lat": 52.04725,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Van der Gaag",
+   "adres": "Oranjeplaats 21 C",
+   "postcode": "2871 TL",
+   "plaats": "Schoonhoven",
+   "lon": 4.84675,
+   "lat": 51.94583,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Stalman en Teunissen",
+   "adres": "Stadhouderslaan 1 a",
+   "postcode": "2805 EN",
+   "plaats": "Gouda",
+   "lon": 4.71848,
+   "lat": 52.01984,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Hackeng",
+   "adres": "Van Hogendorpplein 37",
+   "postcode": "2805 BM",
+   "plaats": "Gouda",
+   "lon": 4.70941,
+   "lat": 52.02149,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "BENU Apotheek Waddinxveen",
+   "adres": "Limaweg 55 B",
+   "postcode": "2743 CC",
+   "plaats": "Waddinxveen",
+   "lon": 4.64756,
+   "lat": 52.03971,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsencentrum Klein Iterson",
+   "adres": "De La Reylaan 45",
+   "postcode": "2806 DA",
+   "plaats": "Gouda",
+   "lon": 4.7229,
+   "lat": 52.00965,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsencentrum Westergouwe",
+   "adres": "Ijsseloogwal 75",
+   "postcode": "2809 SM",
+   "plaats": "Gouda",
+   "lon": 4.68792,
+   "lat": 52.00063,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Blokland",
+   "adres": "Ooievaardreef 48",
+   "postcode": "2841 PC",
+   "plaats": "Moordrecht",
+   "lon": 4.66643,
+   "lat": 51.99406,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "HOED Nieuwerkerk a/d IJssel, praktijk Oranjepad, Terheijden en Beemsterboer",
+   "adres": "Oranjepad 12",
+   "postcode": "2911 AP",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.61752,
+   "lat": 51.96522,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartspraktijk van Breugel, locatie Zevenhuizen",
+   "adres": "Dorpsstraat 93",
+   "postcode": "2761 AA",
+   "plaats": "Zevenhuizen",
+   "lon": 4.58084,
+   "lat": 52.01173,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Van Gils en Mulder",
+   "adres": "Willem de Zwijgerstraat 9",
+   "postcode": "2411 VT",
+   "plaats": "Bodegraven",
+   "lon": 4.74868,
+   "lat": 52.08807,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk de Sniep",
+   "adres": "Limaweg 55 E",
+   "postcode": "2743 CC",
+   "plaats": "Waddinxveen",
+   "lon": 4.64756,
+   "lat": 52.03971,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Erkelens en den Besten",
+   "adres": "Schoolstraat 3",
+   "postcode": "2912 CP",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.60913,
+   "lat": 51.96848,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Lempers",
+   "adres": "Leeuwenburg 12",
+   "postcode": "2804 WN",
+   "plaats": "Gouda",
+   "lon": 4.70615,
+   "lat": 52.03223,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk de Gouwe",
+   "adres": "Oranjelaan 9",
+   "postcode": "2741 EP",
+   "plaats": "Waddinxveen",
+   "lon": 4.65739,
+   "lat": 52.04546,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Daniels en Spaargaren",
+   "adres": "Willem de Zwijgerstraat 9",
+   "postcode": "2411 VT",
+   "plaats": "Bodegraven",
+   "lon": 4.74868,
+   "lat": 52.08807,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk C. Vroom",
+   "adres": "Weidezoom 50",
+   "postcode": "2742 EV",
+   "plaats": "Waddinxveen",
+   "lon": 4.64272,
+   "lat": 52.05498,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Oranjelaan",
+   "adres": "Souburghlaan 10C",
+   "postcode": "2741 EL",
+   "plaats": "Waddinxveen",
+   "lon": 4.65777,
+   "lat": 52.04608,
+   "bron": "Zorgkaart noemt nog Oranjelaan 7B; adres volgens CZ Zorgvinder"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "HOED Nieuwerkerk a/d IJssel, praktijk Hermanns en Verheij",
+   "adres": "Oranjepad 6",
+   "postcode": "2911 AP",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.61732,
+   "lat": 51.96509,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Onderwater",
+   "adres": "Dorpsstraat 87",
+   "postcode": "2761 AA",
+   "plaats": "Zevenhuizen",
+   "lon": 4.58128,
+   "lat": 52.01182,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk van der Sanden",
+   "adres": "Burgemeester van de Willigenstraat 86",
+   "postcode": "2941 ES",
+   "plaats": "Lekkerkerk",
+   "lon": 4.6851,
+   "lat": 51.89645,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Groepspraktijk Stolwijk-Berkenwoude",
+   "adres": "Stolwaardplein 1",
+   "postcode": "2821 WD",
+   "plaats": "Stolwijk",
+   "lon": 4.77268,
+   "lat": 51.97495,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk De Triangel",
+   "adres": "Parklaan 2 A",
+   "postcode": "2742 MG",
+   "plaats": "Waddinxveen",
+   "lon": 4.64301,
+   "lat": 52.03212,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Moerkapelle",
+   "adres": "Weideplantsoen 20",
+   "postcode": "2751 CB",
+   "plaats": "Moerkapelle",
+   "lon": 4.57405,
+   "lat": 52.04493,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Meenks en Schoof",
+   "adres": "Wilhelminastraat 2 C",
+   "postcode": "2941 CB",
+   "plaats": "Lekkerkerk",
+   "lon": 4.68871,
+   "lat": 51.89656,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Dienstapotheek Midden-Holland",
+   "adres": "Bleulandweg 10",
+   "postcode": "2803 HH",
+   "plaats": "Gouda",
+   "lon": 4.70576,
+   "lat": 52.02081,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Het Zorgstation, Huisartsenpraktijk Wiesenhaan",
+   "adres": "Stationsplein 5",
+   "postcode": "2411 EH",
+   "plaats": "Bodegraven",
+   "lon": 4.7458,
+   "lat": 52.08169,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Gezondheidscentrum de Hoeksteen, Huisartsenpraktijk Gieteling en Verwoerd",
+   "adres": "Burgemeester Brandtstraat 56 B",
+   "postcode": "2841 XD",
+   "plaats": "Moordrecht",
+   "lon": 4.67195,
+   "lat": 51.98743,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Praktijk De Huisarts",
+   "adres": "Willem Barentszlaan 32",
+   "postcode": "2803 XP",
+   "plaats": "Gouda",
+   "lon": 4.69763,
+   "lat": 52.02416,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Service Apotheek Zevenhuizen-Moerkapelle",
+   "adres": "Dorpsstraat 91",
+   "postcode": "2761 AA",
+   "plaats": "Zevenhuizen",
+   "lon": 4.58103,
+   "lat": 52.01174,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Korte Akkeren",
+   "adres": "Constantijn Huygensstraat 121 B",
+   "postcode": "2802 LV",
+   "plaats": "Gouda",
+   "lon": 4.70142,
+   "lat": 52.00534,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Oteman",
+   "adres": "Oranjeplaats 21 E",
+   "postcode": "2871 TL",
+   "plaats": "Schoonhoven",
+   "lon": 4.84675,
+   "lat": 51.94583,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartspraktijk van Gestel",
+   "adres": "Limaweg 55",
+   "postcode": "2743 CC",
+   "plaats": "Waddinxveen",
+   "lon": 4.64756,
+   "lat": 52.03971,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Dorrestein",
+   "adres": "Dorrestein 15",
+   "postcode": "2912 BC",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.60675,
+   "lat": 51.9661,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk De Smet",
+   "adres": "Blekerssingel 41",
+   "postcode": "2806 AB",
+   "plaats": "Gouda",
+   "lon": 4.7125,
+   "lat": 52.01467,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Neumann",
+   "adres": "Lem Dulstraat 91",
+   "postcode": "2801 EP",
+   "plaats": "Gouda",
+   "lon": 4.71265,
+   "lat": 52.01372,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsengroepspraktijk Bloemendaal",
+   "adres": "Lekkenburg 8",
+   "postcode": "2804 XC",
+   "plaats": "Gouda",
+   "lon": 4.70582,
+   "lat": 52.03096,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "HOED Nieuwerkerk a/d IJssel, praktijk Petersen en Mallegrom",
+   "adres": "Oranjepad 8",
+   "postcode": "2911 AP",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.61736,
+   "lat": 51.96511,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Gezondheidscentrum de Hoeksteen, Huisartsenpraktijk Het Veer",
+   "adres": "Burg Brandtstraat 56",
+   "postcode": "2841 XD",
+   "plaats": "Moordrecht",
+   "lon": 4.67195,
+   "lat": 51.98743,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Haastrecht",
+   "adres": "Concordiaplein 3",
+   "postcode": "2851 VV",
+   "plaats": "Haastrecht",
+   "lon": 4.7758,
+   "lat": 52.00021,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Joh. Rond",
+   "adres": "Lekkenburg 4",
+   "postcode": "2804 XC",
+   "plaats": "Gouda",
+   "lon": 4.70583,
+   "lat": 52.03076,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Schoonhovense Apotheek",
+   "adres": "Oranjeplaats 33",
+   "postcode": "2871 TL",
+   "plaats": "Schoonhoven",
+   "lon": 4.84706,
+   "lat": 51.9461,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Renes en Wouterson",
+   "adres": "Raadhuisplein 41",
+   "postcode": "2914 KM",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.61781,
+   "lat": 51.96717,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Ouderkerk",
+   "adres": "Kerkweg 82 A",
+   "postcode": "2935 AK",
+   "plaats": "Ouderkerk aan den IJssel",
+   "lon": 4.63816,
+   "lat": 51.93199,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk E. Oostendorp",
+   "adres": "Kranepoort 4",
+   "postcode": "2831 AK",
+   "plaats": "Gouderak",
+   "lon": 4.6757,
+   "lat": 51.98462,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartspraktijk van Breugel, locatie Waddinxveen",
+   "adres": "Parklaan 136",
+   "postcode": "2742 MG",
+   "plaats": "Waddinxveen",
+   "lon": 4.64805,
+   "lat": 52.02745,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsencentrum Klein Iterson, 2e locatie Oosterwei",
+   "adres": "Dunantsingel 29",
+   "postcode": "2806 JA",
+   "plaats": "Gouda",
+   "lon": 4.72984,
+   "lat": 52.01267,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Gezondheidscentrum Goverwelle, Huisartsen",
+   "adres": "Middenmolenplein 1",
+   "postcode": "2807 GW",
+   "plaats": "Gouda",
+   "lon": 4.74252,
+   "lat": 52.01106,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "BENU Apotheek Het Zorgstation",
+   "adres": "Stationsplein 5",
+   "postcode": "2411 EH",
+   "plaats": "Bodegraven",
+   "lon": 4.7458,
+   "lat": 52.08169,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Gouda Noord",
+   "adres": "Willem en Marialaan 78",
+   "postcode": "2805 AS",
+   "plaats": "Gouda",
+   "lon": 4.71779,
+   "lat": 52.01909,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Het Zorgstation, Huisartsenpraktijk Bouma",
+   "adres": "Stationsplein 5",
+   "postcode": "2411 EH",
+   "plaats": "Bodegraven",
+   "lon": 4.7458,
+   "lat": 52.08169,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Dokter aan de Lek",
+   "adres": "De Markt 104-106",
+   "postcode": "2931 EC",
+   "plaats": "Krimpen aan de Lek",
+   "lon": 4.62804,
+   "lat": 51.89386,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk K.J. van den Nieuwendijk",
+   "adres": "Noordstraat 48",
+   "postcode": "2411 BK",
+   "plaats": "Bodegraven",
+   "lon": 4.74968,
+   "lat": 52.08491,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk J.H. van Dobben",
+   "adres": "Vrije Nesse 44",
+   "postcode": "2411 GP",
+   "plaats": "Bodegraven",
+   "lon": 4.74328,
+   "lat": 52.08005,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk De Stamboom",
+   "adres": "Limaweg 55 e",
+   "postcode": "2743 CC",
+   "plaats": "Waddinxveen",
+   "lon": 4.64756,
+   "lat": 52.03971,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Service Apotheek Lekkerkerk",
+   "adres": "Burgemeester van der Willigenstraat 92",
+   "postcode": "2941 ES",
+   "plaats": "Lekkerkerk",
+   "lon": 4.68491,
+   "lat": 51.89642,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Alphega apotheek Goverwelle",
+   "adres": "Middenmolenplein 1",
+   "postcode": "2807 GW",
+   "plaats": "Gouda",
+   "lon": 4.74252,
+   "lat": 52.01106,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Gezondheidscentrum Dokter aan de Lek",
+   "adres": "De Markt 104 106",
+   "postcode": "2931 EC",
+   "plaats": "Krimpen aan de Lek",
+   "lon": 4.62804,
+   "lat": 51.89386,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Goudse Rak",
+   "adres": "Kranepoort 4",
+   "postcode": "2831 AK",
+   "plaats": "Gouderak",
+   "lon": 4.6757,
+   "lat": 51.98462,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk De Heer en Van Gorcum",
+   "adres": "IJslandsmos 4",
+   "postcode": "2914 SH",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.6105,
+   "lat": 51.96963,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek West-Gouwe",
+   "adres": "Kerkweg-West 64",
+   "postcode": "2742 BE",
+   "plaats": "Waddinxveen",
+   "lon": 4.64552,
+   "lat": 52.04626,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Moordrecht",
+   "adres": "De Smidse 35",
+   "postcode": "2841 XW",
+   "plaats": "Moordrecht",
+   "lon": 4.66869,
+   "lat": 51.98653,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "BENU Apotheek Bodegraven",
+   "adres": "Willem de Zwijgerstraat 9 A",
+   "postcode": "2411 VT",
+   "plaats": "Bodegraven",
+   "lon": 4.74868,
+   "lat": 52.08807,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Reigerhof",
+   "adres": "Reigerhof 48",
+   "postcode": "2914 KC",
+   "plaats": "Nieuwerkerk aan den IJssel",
+   "lon": 4.61741,
+   "lat": 51.96814,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Apotheekhoudend Huisartsenpraktijk Bax",
+   "adres": "Meidoornstraat 3C",
+   "postcode": "2861 VH",
+   "plaats": "Bergambacht",
+   "lon": 4.7893,
+   "lat": 51.93324,
+   "bron": "Zorgkaart noemt nog Hoofdstraat 85; adres volgens de praktijk (bax.praktijkinfo.nl)"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk Hollands",
+   "adres": "Oranjeplaats 21 F",
+   "postcode": "2871 TL",
+   "plaats": "Schoonhoven",
+   "lon": 4.84675,
+   "lat": 51.94583,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "BENU Apotheek Grendel, locatie Constantijn Huygensstraat",
+   "adres": "Constantijn Huygensstraat 121 A",
+   "postcode": "2802 LV",
+   "plaats": "Gouda",
+   "lon": 4.70142,
+   "lat": 52.00534,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Reeuwijk Apotheek",
+   "adres": "Kaarde 13 B",
+   "postcode": "2811 RW",
+   "plaats": "Reeuwijk",
+   "lon": 4.73015,
+   "lat": 52.04569,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Apotheek Bergambacht",
+   "adres": "Meidoornstraat 3 C",
+   "postcode": "2861 VH",
+   "plaats": "Bergambacht",
+   "lon": 4.7893,
+   "lat": 51.93324,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Artsenpraktijk de SPIL",
+   "adres": "Kerkweg 82 B",
+   "postcode": "2935 AK",
+   "plaats": "Ouderkerk aan den IJssel",
+   "lon": 4.63816,
+   "lat": 51.93199,
+   "bron": "ZorgkaartNederland"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Apotheekhoudende Huisartsenpraktijk Nieuwerbrug",
+   "adres": "Gravin Jacobastraat 24",
+   "postcode": "2415 AX",
+   "plaats": "Nieuwerbrug aan den Rijn",
+   "lon": 4.81475,
+   "lat": 52.07603,
+   "bron": "ZorgkaartNederland (huisarts in Nieuwerbrug) en OpenStreetMap"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Huisartsenpraktijk De Hefbrug",
+   "adres": "Souburghlaan 10C",
+   "postcode": "2741 EL",
+   "plaats": "Waddinxveen",
+   "lon": 4.65777,
+   "lat": 52.04608,
+   "bron": "praktijkluling.praktijkinfo.nl en OpenStreetMap"
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Medisch Centrum Reeuwijk, locatie Dorpsweg",
+   "adres": "Dorpsweg 26a",
+   "postcode": "2811 KH",
+   "plaats": "Reeuwijk",
+   "lon": 4.69204,
+   "lat": 52.05517,
+   "bron": "omgevingsvergunning huisartsenpraktijk Dorpsweg 26a (Gemeenteblad 2025, 45429) en OpenStreetMap"
+  }
+ ]
+}
